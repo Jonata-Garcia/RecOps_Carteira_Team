@@ -1269,7 +1269,8 @@ button.me-op:hover{ background:rgba(255,255,255,.04); }
 .rel-btn .rel-n{ min-width:20px; padding:1px 6px; border-radius:10px; background:rgba(43,212,106,.16); color:#5BE08F; font-size:11.5px; font-style:normal; text-align:center; }
 .rel-btn .rel-s{ position:absolute; top:5px; right:5px; width:8px; height:8px; border-radius:50%; background:#9FA8F5; box-shadow:0 0 0 2px var(--bg); }
 .rel-btn[aria-expanded="true"]{ border-color:rgba(43,212,106,.5); }
-.btn.act.rel-on{ border-color:var(--mottu-green-line); }
+.btn.act.rel-act{ border-color:rgba(245,185,74,.45); }
+.btn.act.rel-act.rel-on{ border-color:#F5B94A; background:rgba(245,185,74,.1); }
 .rp, .rw{
   --rv-bg:#0F1311; --rv-s1:#151A17; --rv-s2:#1B211D; --rv-s3:#232A25; --rv-line:rgba(255,255,255,.06); --rv-line2:rgba(255,255,255,.10);
   --rv-t1:rgba(255,255,255,.92); --rv-t2:rgba(255,255,255,.64); --rv-t3:rgba(255,255,255,.42);
@@ -1367,7 +1368,9 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
 .pf .pf-tx small{ font-size:11.5px; color:rgba(255,255,255,.55); }
 .pf .pf-tx small em{ font-style:normal; color:#5BE08F; font-weight:800; }
 .pf .pf-s{ position:absolute; top:4px; left:34px; width:9px; height:9px; border-radius:50%; background:#9FA8F5; box-shadow:0 0 0 2px #0B0C0B; }
-.pf .cs-ch{ opacity:.6; }
+.pf .cs-ch{ opacity:.7; transform:rotate(90deg); transition:transform .3s cubic-bezier(.3,1.4,.5,1), opacity .2s; }
+.pf:hover .cs-ch{ opacity:1; }
+.pf[aria-expanded="true"] .cs-ch{ transform:rotate(-90deg); opacity:1; color:#5BE08F; }
 .pf.q{ border-color:rgba(255,196,0,.5); }
 .pf.q .av{ background:#2A2F2C; color:#fff; }
 .pf.q .pf-tx small{ color:#FFC400; }
@@ -3911,9 +3914,14 @@ async function __iniciarAppComDados(__payload) {
     if (!a) return `<span class="av">?</span><span class="pf-tx"><b>Quem é você?</b><small>Toque para entrar</small></span>${ic("chevDown", "cs-ch")}`;
     return `<span class="av" style="--ac:${a.cor}">${a.ini}</span>${sg ? `<i class="pf-s" title="${sg} sugestão(ões)"></i>` : ""}<span class="pf-tx"><b>${esc(a.curto)}</b><small><em>${n}</em> ${n === 1 ? "moto hoje" : "motos hoje"}</small></span>${ic("chevDown", "cs-ch")}`;
   }
+  function relBtnPinta(b) {
+    const h = relBtnHTML();
+    if (b.dataset.h !== h) { b.innerHTML = h; b.dataset.h = h; }
+    b.classList.toggle("q", !relEu());
+  }
   function relRender() {
     const b = document.getElementById("perfilBtn");
-    if (b) { b.innerHTML = relBtnHTML(); b.setAttribute("aria-expanded", String(relAberto)); b.classList.toggle("q", !relEu()); }
+    if (b) { relBtnPinta(b); b.setAttribute("aria-expanded", String(relAberto)); }
     const p = document.getElementById("relPanel"), c = document.getElementById("relPanelC");
     if (p) { p.classList.toggle("open", relAberto); if (relAberto && c) c.innerHTML = relPainelHTML(); }
     document.body.classList.toggle("rel-aberto", relAberto);
@@ -3949,7 +3957,7 @@ async function __iniciarAppComDados(__payload) {
     try { await relOp({ op: "salvar", analista: eu, placa, campos: { origem: "manual", ...campos } }); toast(`${placa} adicionada ao relatório do dia`); if (typeof renderTable === "function") renderTable(); }
     catch (err) { toast(`Não deu para adicionar: ${err.message}`); }
   }
-  const relBotaoHTML = d => { const eu = relEu(), tem = eu && relTem(eu, d.placa); return `<button class="btn act ai ${tem ? "rel-on" : ""}" style="--ac:var(--mottu-green);--af:#7CE38F" type="button" data-action="rel-add" data-placa="${d.placa}">${ic(tem ? "check" : "plus")}${tem ? "No relatório do dia" : "Relatório do dia"}</button>`; };
+  const relBotaoHTML = d => { const eu = relEu(), tem = eu && relTem(eu, d.placa); return `<button class="btn act ai rel-act ${tem ? "rel-on" : ""}" style="--ac:#F5B94A;--af:#FFC861" type="button" data-action="rel-add" data-placa="${d.placa}">${ic(tem ? "check" : "plus")}${tem ? "No relatório do dia" : "Relatório do dia"}</button>`; };
   const relIdsVer = () => relVer === "todos" ? REL_ANALISTAS.map((a => a.id)) : [ relVer ];
   const relPodeEditar = id => relVer !== "todos" && id === relEu();
   function relTodosItens() { return relIdsVer().flatMap((id => relItens(id).map((i => ({ id, i }))))); }
@@ -4054,7 +4062,7 @@ async function __iniciarAppComDados(__payload) {
         if (!j.ok) throw new Error(j.erro || "conflito ao gravar");
         const s2 = document.querySelector("[data-rel-salvo]"); if (s2) s2.innerHTML = `${ic("check")}Salvo agora`;
         relIndexar();
-        const b = document.getElementById("perfilBtn"); if (b) b.innerHTML = relBtnHTML();
+        const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b);
         if (relAberto) document.getElementById("relPanelC").innerHTML = relPainelHTML();
       } catch (err) { const s2 = document.querySelector("[data-rel-salvo]"); if (s2) s2.textContent = `Não salvou: ${err.message}`; }
     }), 900);
@@ -4254,7 +4262,7 @@ async function __iniciarAppComDados(__payload) {
   }
   function renderMe() {
     const pb = document.getElementById("perfilBtn");
-    if (pb && typeof relBtnHTML === "function") { pb.innerHTML = relBtnHTML(); pb.classList.toggle("q", !relEu()); }
+    if (pb && typeof relBtnPinta === "function") relBtnPinta(pb);
     const b = document.getElementById("hubMeBtn"), q = document.getElementById("hubMeQuem");
     if (!b || typeof relEu !== "function") return;
     const eu = relEu(), a = eu && REL_POR_ID[eu];
