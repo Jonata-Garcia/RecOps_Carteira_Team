@@ -2107,7 +2107,29 @@ const I18N_MOTIVO = { "ocorrência":"incidencia", "apreensão":"decomiso", "mau 
 const KEY = "recops_lang", ATTRS = ["title", "placeholder", "aria-label", "alt"];
 const SKIP = "script,style,textarea,select,svg,[data-no-i18n]", SKIP_EL = "script,style,svg,[data-no-i18n]";
 const D = Object.assign({}, I18N_D, {
-  "Ping ativo": "Ping activo", "Último ping": "Último ping", "Motivo ·": "Motivo ·", "Cel: último": "Cel: último"
+  "Ping ativo": "Ping activo", "Último ping": "Último ping", "Motivo ·": "Motivo ·", "Cel: último": "Cel: último",
+  "· só neste navegador": "· solo en este navegador", "ENVIADA PARA": "ENVIADA A", "RESERVADA PARA": "RESERVADA PARA",
+  "A empresa ainda está com a placa na planilha. Avise para ela parar de atuar.": "La empresa todavía tiene la placa en la planilla. Avísale para que deje de actuar.",
+  "Ver e avisar": "Ver y avisar", "Avisar empresas": "Avisar a las empresas", "Copiar aviso": "Copiar aviso", "Marcar como avisado": "Marcar como avisado",
+  "Placas enviadas numa planilha que saíram da carteira antes de o envio vencer. Copie o aviso, mande para a empresa e marque como avisado.": "Placas enviadas en una planilla que salieron de la cartera antes de que venciera el envío. Copia el aviso, envíalo a la empresa y márcalo como avisado.",
+  "Nenhum aviso pendente. Tudo em dia.": "Ningún aviso pendiente. Todo al día.",
+  "Ocorrência aberta": "Incidencia abierta",
+  "Escrever": "Escribir", "Prévia": "Vista previa", "Exatamente o que será copiado": "Exactamente lo que se copiará",
+  "para escrever": "por escribir", "Copie quando todas estiverem prontas": "Copia cuando todas estén listas",
+  "Próxima": "Siguiente", "próxima": "siguiente", "trocar de placa ·": "cambiar de placa ·", "Salvo agora": "Guardado ahora",
+  "Tirar do relatório": "Quitar del informe", "adicionada por você": "agregada por ti",
+  "Em andamento": "En curso", "Sem sucesso": "Sin éxito", "sem sucesso": "sin éxito", "Sem empresa": "Sin empresa",
+  "Escrever relatório": "Escribir informe", "Arraste uma placa da carteira para cá": "Arrastra una placa de la cartera hasta aquí",
+  "Fica salvo neste navegador. Dá para trocar depois.": "Queda guardado en este navegador. Puedes cambiarlo después.",
+  "Você · relatório do dia": "Tú · informe del día", "Trocar analista": "Cambiar analista",
+  "Inserir no texto": "Insertar en el texto", "Nenhuma placa ainda": "Ninguna placa todavía",
+  "Acionamento que você criar hoje entra sozinho. Para tratativas por conta própria, arraste a placa ou use": "El despacho que crees hoy entra solo. Para gestiones propias, arrastra la placa o usa",
+  "na placa aberta.": "en la placa abierta.", "No relatório do dia": "En el informe del día",
+  "O que foi feito e descoberto nesta placa hoje…": "Qué se hizo y qué se descubrió hoy con esta placa…",
+  "Atualizar": "Actualizar", "Relatório copiado": "Informe copiado", "Nada para copiar ainda": "Nada para copiar todavía",
+  "Escolha quem é você para montar o relatório": "Elige quién eres para armar el informe",
+  "Nenhum histórico de tratativa RecOps registrado.": "Ningún historial de gestión RecOps registrado.",
+  "Nenhuma recusa de campo registrada.": "Ningún rechazo de campo registrado.", "colunas": "columnas", "dias": "días"
 });
 const UN = { dia:"día", dias:"días", "mês":"mes", meses:"meses", hora:"hora", horas:"horas", minuto:"minuto", minutos:"minutos", min:"min" };
 const PL = { dia:"día", dias:"días", placa:"placa", placas:"placas", pessoa:"persona", pessoas:"personas", acesso:"acceso", acessos:"accesos", conta:"cuenta", contas:"cuentas", "comentário":"comentario", "comentários":"comentarios", "recusas de campo":"rechazos de campo", meses:"meses", hora:"hora", horas:"horas", celulares:"celulares", "mês":"mes" };
@@ -2116,6 +2138,41 @@ const T = s => { const r = tr(norm(s)); return r == null ? s : r; };
 const M = s => I18N_MOTIVO[String(s).toLowerCase()] || s;
 const SCORE = [["eventos c/ sinal forte", "eventos c/ señal fuerte"], ["GPS ativo força Alta", "GPS activo fuerza Alta"], ["Inadimplência", "Morosidad"], ["Sem atuação", "Sin actuación"], ["sem atuação", "sin actuación"]];
 const R = [
+  [/^(\d+) placas? enviadas? sa(?:í|i)(?:ram|u) da carteira$/, m => `${m[1]} ${m[1] === "1" ? "placa enviada salió" : "placas enviadas salieron"} de la cartera`],
+  [/^(\d+) placas? para avisar$/, m => `${m[1]} ${m[1] === "1" ? "placa" : "placas"} por avisar`],
+  [/^(\d+) placas? para escrever$/, m => `${m[1]} ${m[1] === "1" ? "placa" : "placas"} por escribir`],
+  [/^enviada em (\d\d\/\d\d)$/, m => `enviada el ${m[1]}`],
+  [/^recuperada pela própria (.+)$/, m => `recuperada por la propia ${m[1]}`],
+  [/^saiu da carteira(?: · (.+?))?(?: · (\d\d\/\d\d))?$/, m => `salió de la cartera${m[1] ? " · " + T(m[1]) : ""}${m[2] ? " · " + m[2] : ""}`],
+  [/^📤 Enviada à (.+?) em (\d\d\/\d\d)(?: · (.+))?$/, m => `📤 Enviada a ${m[1]} el ${m[2]}${m[3] ? " · " + T(m[3]) : ""}`],
+  [/^Enviado para (.+?) em (\d\d\/\d\d) · vale até (\d\d\/\d\d)$/, m => `Enviado a ${m[1]} el ${m[2]} · válido hasta ${m[3]}`],
+  [/^Reservada para (.+?) em (\d\d\/\d\d) · só organização, fica neste navegador\. Some quando a placa for enviada\.$/, m => `Reservada para ${m[1]} el ${m[2]} · solo organización, queda en este navegador. Desaparece cuando la placa se envíe.`],
+  [/^Separa a placa para a próxima planilha da (.+?) · fica só neste navegador$/, m => `Separa la placa para la próxima planilla de ${m[1]} · queda solo en este navegador`],
+  [/^Já enviada para (.+) em (\d\d\/\d\d)$/, m => `Ya enviada a ${m[1]} el ${m[2]}`],
+  [/^Liberar: tirar de (.+)$/, m => `Liberar: quitar de ${m[1]}`],
+  [/^Reserva de (.+) retirada$/, m => `Reserva de ${m[1]} quitada`],
+  [/^Envio de (.+) retirado$/, m => `Envío de ${m[1]} quitado`],
+  [/^(.+) já foi enviada para (.+)$/, m => `${m[1]} ya fue enviada a ${m[2]}`],
+  [/^(.+) liberada e marcada para (.+)$/, m => `${m[1]} liberada y marcada para ${m[2]}`],
+  [/^(.+) está com (.+) até (\d\d\/\d\d) · clique no cadeado para liberar$/, m => `${m[1]} está con ${m[2]} hasta ${m[3]} · haz clic en el candado para liberar`],
+  [/^Não deu para tirar o envio: (.+)$/, m => `No se pudo quitar el envío: ${m[1]}`],
+  [/^Não deu para (adicionar|dispensar|marcar|tirar|reservar): (.+)$/, m => `No se pudo ${({ adicionar: "agregar", dispensar: "descartar", marcar: "marcar", tirar: "quitar", reservar: "reservar" })[m[1]]}: ${m[2]}`],
+  [/^Planilha gerada · (\d+) placas(?: · (\d+) já estavam com outra empresa e ficaram fora)?$/, m => `Planilla generada · ${m[1]} placas${m[2] ? ` · ${m[2]} ya estaban con otra empresa y quedaron fuera` : ""}`],
+  [/^(\d+) placas? marcadas? como avisadas? para (.+)$/, m => `${m[1]} ${m[1] === "1" ? "placa marcada como avisada" : "placas marcadas como avisadas"} para ${m[2]}`],
+  [/^Para escrever · (\d+)$/, m => `Por escribir · ${m[1]}`],
+  [/^Prontas · (\d+)$/, m => `Listas · ${m[1]}`],
+  [/^Escrever relatório · (\d+) pendentes?$/, m => `Escribir informe · ${m[1]} ${m[1] === "1" ? "pendiente" : "pendientes"}`],
+  [/^Você comentou hoje · (.+)$/, m => `Comentaste hoy · ${m[1]}`],
+  [/^(.+) · (\d+) placas? · atualizado (\d\d:\d\d)$/, m => `${m[1]} · ${m[2]} ${m[2] === "1" ? "placa" : "placas"} · actualizado ${m[3]}`],
+  [/^(.+) · (\d+) placas? \(você\)$/, m => `${m[1]} · ${m[2]} ${m[2] === "1" ? "placa" : "placas"} (tú)`],
+  [/^(Hoje|Ontem) (\d\d:\d\d)$/, m => `${m[1] === "Hoje" ? "Hoy" : "Ayer"} ${m[2]}`],
+  [/^No relatório do dia de (.+)$/, m => `En el informe del día de ${m[1]}`],
+  [/^(\d+) sugestão\(ões\)$/, m => `${m[1]} ${m[1] === "1" ? "sugerencia" : "sugerencias"}`],
+  [/^(.+) adicionada ao relatório do dia$/, m => `${m[1]} agregada al informe del día`],
+  [/^(.+) já está no seu relatório de hoje$/, m => `${m[1]} ya está en tu informe de hoy`],
+  [/^(.+) saiu do relatório do dia$/, m => `${m[1]} salió del informe del día`],
+  [/^(Ocorrência|Recolhimento): foi para (.+)$/, m => `${m[1] === "Ocorrência" ? "Incidencia" : "Recolección"}: pasó a ${T(m[2])}`],
+  [/^(Sem empresa|[^·]+?) · (\d+) dias?$/, m => `${T(m[1])} · ${m[2]} ${m[2] === "1" ? "día" : "días"}`],
   [/^([A-Z]{3}-?\d[A-Z0-9]\d{2}|\d{4}[A-Z]\d|\d{2}[A-Z]{3}\d) · (.+)$/, m => `${m[1]} · ${T(m[2])}`],
   [/^(.+?): último há (\S+) \(fora da janela\)$/, m => `${T(m[1])}: último hace ${m[2]} (fuera de la ventana)`],
   [/^(.+?): sem sinal$/, m => `${T(m[1])}: sin señal`],
@@ -3685,7 +3742,7 @@ async function __iniciarAppComDados(__payload) {
     const emp = Object.keys(EMPRESA_NOME).filter((k => por[k])).sort(((a, b) => (b === avisoFoco) - (a === avisoFoco)));
     box.innerHTML = emp.length ? emp.map((k => `<section class="av-bloco" data-av-emp="${k}"><header><b>${esc(EMPRESA_NOME[k])}</b><span>${por[k].length} placa${por[k].length === 1 ? "" : "s"} para avisar</span></header>
       <div class="av-linhas">${por[k].map((i => `<div class="av-linha"><b class="mv-placa">${esc(i.placa)}</b><span>enviada em ${envioDia(i.e)}</span><span class="av-q">${esc(saidaQuem(i.e, i.s))}${i.s.data ? ` · ${ddmmIso(i.s.data)}` : ""}</span></div>`)).join("")}</div>
-      <pre class="av-msg">${esc(avisoMensagem(k, por[k]))}</pre>
+      <pre class="av-msg" data-no-i18n>${esc(avisoMensagem(k, por[k]))}</pre>
       <div class="av-acoes"><button class="av-copiar" type="button" data-aviso-copiar="${k}">${ic("copy")}Copiar aviso</button><button class="av-feito" type="button" data-aviso-feito="${k}">${ic("check")}Marcar como avisado</button></div></section>`)).join("") : `<div class="empty-note">Nenhum aviso pendente. Tudo em dia.</div>`;
   }
   function abrirAvisos(empresa) {
@@ -4038,7 +4095,7 @@ async function __iniciarAppComDados(__payload) {
       if (state.gestores && !d.aprovadaViaSolicitacaoGestores) return false;
       if (state.facematch && !(d.facematchTemFalso && !d.facematchDescartado)) return false;
       if (state.tagsFiltro.length || state.tagsSemTags) {
-        const t = d.tags || [];
+        const t = tagsComEnvio(d);
         if (!(state.tagsSemTags && t.length === 0 || state.tagsFiltro.some((k => t.includes(k))))) return false;
       }
       if (state.sinaisFiltro.length && !state.sinaisFiltro.some((k => SINAIS_FILTRO.find((s => s.key === k)).match(d)))) return false;
@@ -5453,11 +5510,18 @@ async function __iniciarAppComDados(__payload) {
     perdida: "❌"
   };
   const faixaContagemTag = n => n === 0 ? "zero" : n <= 10 ? "baixo" : n <= 30 ? "medio" : n <= 60 ? "alto" : "critico";
+  function tagsComEnvio(d) {
+    const e = envioDe(d.placa), r = reservaDe(d.placa), t = d.tags || [];
+    return e || r ? [ ...t, ...(e ? [ `__env_${e.empresa}` ] : []), ...(r ? [ `__res_${r.empresa}` ] : []) ] : t;
+  }
   function tagsFiltroMenuHTML() {
-    const l = escopo(), cnt = k => l.filter((d => (d.tags || []).includes(k))).length;
+    const l = escopo(), cnt = k => l.filter((d => tagsComEnvio(d).includes(k))).length;
     const chip = (attr, ativo, rotulo, n) => `<button class="tf-chip" type="button" data-opt-tag="${attr}" aria-pressed="${ativo}">${rotulo} <span class="tf-n ${faixaContagemTag(n)}">(${n})</span>${ic("check", "ck")}</button>`;
     const grupos = TAG_CATEGORIAS.map((cat => `<div class="tf-cluster"><div class="tf-cat">${cat}</div><div class="tf-box">${Object.entries(TAG_OPCOES).filter((([, t]) => t.categoria === cat)).map((([k, t]) => chip(k, state.tagsFiltro.includes(k), `<span>${TAG_ICONE[k] || ""}</span>${t.label}`, cnt(k)))).join("")}</div></div>`)).join("");
-    return `<div class="sf-head">Filtrar por tag</div>${grupos}<div class="tf-sem">${chip("__sem__", state.tagsSemTags, "Sem tags", l.filter((d => !(d.tags || []).length)).length)}</div>\n    <button class="tf-clear" type="button" data-opt-tag="__clear__">${ic("x")}Todas as tags</button>`;
+    const empresas = (pre, ico) => Object.entries(EMPRESA_NOME).map((([k, n]) => chip(`${pre}${k}`, state.tagsFiltro.includes(`${pre}${k}`), `<span>${ico}</span>${n}`, cnt(`${pre}${k}`)))).join("");
+    const temRes = Object.keys(EMPRESA_NOME).some((k => cnt(`__res_${k}`) || state.tagsFiltro.includes(`__res_${k}`)));
+    const envio = `<div class="tf-cluster"><div class="tf-cat">ENVIADA PARA</div><div class="tf-box">${empresas("__env_", "📤")}</div></div>${temRes ? `<div class="tf-cluster"><div class="tf-cat">RESERVADA PARA <span class="tf-priv">· só neste navegador</span></div><div class="tf-box">${empresas("__res_", "🔖")}</div></div>` : ""}`;
+    return `<div class="sf-head">Filtrar por tag</div>${envio}${grupos}<div class="tf-sem">${chip("__sem__", state.tagsSemTags, "Sem tags", l.filter((d => !tagsComEnvio(d).length)).length)}</div>\n    <button class="tf-clear" type="button" data-opt-tag="__clear__">${ic("x")}Todas as tags</button>`;
   }
   function rowTagsMenuHTML(placa) {
     const d = DATA_BY_PLACA[placa], atuais = d.tags || [];
