@@ -1269,6 +1269,11 @@ button.me-op:hover{ background:rgba(255,255,255,.04); }
 .rel-btn .rel-n{ min-width:20px; padding:1px 6px; border-radius:10px; background:rgba(43,212,106,.16); color:#5BE08F; font-size:11.5px; font-style:normal; text-align:center; }
 .rel-btn .rel-s{ position:absolute; top:5px; right:5px; width:8px; height:8px; border-radius:50%; background:#9FA8F5; box-shadow:0 0 0 2px var(--bg); }
 .rel-btn[aria-expanded="true"]{ border-color:rgba(43,212,106,.5); }
+.mv-regra{ display:flex; flex-direction:column; gap:4px; margin:0 0 12px; padding:12px 14px; border-radius:12px; background:rgba(245,185,74,.08); border:1px solid rgba(245,185,74,.4); font-size:13px; line-height:1.45; color:var(--text-secondary); }
+.mv-regra > b{ color:#F5B94A; font-size:13.5px; }
+.mv-regra span b{ color:var(--text-primary); }
+.nota.mv.r120{ border-color:rgba(245,185,74,.45); }
+.mv-r120{ display:inline-flex; align-self:flex-start; margin:2px 0 6px; padding:3px 9px; border-radius:8px; background:rgba(245,185,74,.14); color:#F5B94A; font-size:11.5px; font-weight:700; }
 .btn.act.rel-act{ border-color:rgba(245,185,74,.45); }
 .btn.act.rel-act.rel-on{ border-color:#F5B94A; background:rgba(245,185,74,.1); }
 .rp, .rw{
@@ -1577,7 +1582,7 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
   <a class="brand" href="#/geral" aria-label="Carteira RecOps — visão geral"><svg id="mottu-logo-header" aria-label="Mottu" role="img" width="57.44" height="54.06" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -2 356 335"><defs><linearGradient id="mlg-h-g1" x1="280.3" y1="46.21" x2="335.1" y2="357.15" gradientUnits="userSpaceOnUse"><stop offset="0.37" stop-color="#00b131"/><stop offset="1" stop-color="#008c30"/></linearGradient><linearGradient id="mlg-h-g2" x1="42.36" y1="195.87" x2="82.74" y2="-5.32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00b131"/><stop offset="1" stop-color="#008c30"/></linearGradient></defs><path fill="#008c30" d="M10.3,312.68a22,22,0,0,0,17.37-8.47h0l17.59-22.81L248.73,12.23a27.67,27.67,0,0,1,48.37,9.28A22,22,0,0,0,271,28.15h0L253.38,51,108.21,243,49.9,320.12a27.66,27.66,0,0,1-48.36-9.27A22,22,0,0,0,10.3,312.68Z"/><path fill="url(#mlg-h-g1)" d="M348.94,301.57l-.17-.89L297.79,24a27.73,27.73,0,0,0-47.44-13.63,22.62,22.62,0,0,1,8.77,2.32,22,22,0,0,1,11.64,15.42h0l5.34,28.3L322.4,303.7l.4.52h0a22,22,0,0,0,26.14,6.64c-.1.34-.23.67-.34,1h0S350.2,308.45,348.94,301.57Z"/><path fill="url(#mlg-h-g2)" d="M27.13,304.16h0l5-28.36L80.07,25l-1.68-.22-.9-.12-6.77-6.45L58.61,15.57l-5.23,5.94L18.13,203.38.39,298.46A27.67,27.67,0,0,0,39.84,328a22,22,0,0,1-12.71-23.79Z"/><path fill="#00b131" d="M340.17,312.68a22,22,0,0,1-17.37-8.47h0l-17.58-22.81L101.75,12.23a27.67,27.67,0,0,0-48.37,9.28,22,22,0,0,1,26.13,6.64h0L97.1,51,242.26,243l58.31,77.16a27.67,27.67,0,0,0,48.37-9.27A22.09,22.09,0,0,1,340.17,312.68Z"/></svg><div class="brand-word">Carteira<span>RecOps</span></div></a>
   <nav class="cs" id="hubNav" aria-label="Carteiras por analista"></nav>
   <span class="hub-sp"></span>
-  <button class="mov-pill ai" id="fabMov" type="button" title="Movimentação do ciclo: entraram / saíram por situação / saíram por 150 dias — clique para ir (de novo para a próxima seção)"></button>
+  <button class="mov-pill ai" id="fabMov" type="button" title="Movimentação do ciclo: entraram / saíram por situação / saíram pelo limite de dias — clique para ir (de novo para a próxima seção)"></button>
   <button class="exp-btn hub-ic ai" id="expBtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Exportar · montar planilha" aria-label="Exportar"><span class="li" data-icon="download"></span></button>
   <div class="fresh ai" id="fresh"></div>
   <button class="pf ai" id="perfilBtn" type="button" data-rel-btn aria-controls="relPanel" aria-expanded="false" title="Seu relatório do dia"></button>
@@ -2143,7 +2148,7 @@ const KEY = "recops_lang", ATTRS = ["title", "placeholder", "aria-label", "alt"]
 const SKIP = "script,style,textarea,select,svg,[data-no-i18n]", SKIP_EL = "script,style,svg,[data-no-i18n]";
 const D = Object.assign({}, I18N_D, {
   "Ping ativo": "Ping activo", "Último ping": "Último ping", "Motivo ·": "Motivo ·", "Cel: último": "Cel: último",
-  "· só neste navegador": "· solo en este navegador", "moto hoje": "moto hoy", "motos hoje": "motos hoy", "Toque para entrar": "Toca para entrar", "Suas placas de hoje": "Tus placas de hoy", "Escolha uma vez · fica salvo neste navegador": "Elige una vez · queda guardado en este navegador", "Seu relatório do dia": "Tu informe del día", "Relatório de hoje": "Informe de hoy", "atualizando…": "actualizando…", "Abrir relatório do dia": "Abrir informe del día", "ENVIADA PARA": "ENVIADA A", "RESERVADA PARA": "RESERVADA PARA",
+  "· só neste navegador": "· solo en este navegador", "Saíram — passaram para Pós Ocorrência": "Salieron — pasaron a Pós Ocorrência", "📌 Nova regra desde 01/12": "📌 Nueva regla desde el 01/12", "Pós Ocorrência": "Pós Ocorrência", "Nenhuma saída pelo limite de dias neste mês.": "Ninguna salida por límite de días en este mes.", "recuperada após a saída": "recuperada después de la salida", "recuperadas após a saída": "recuperadas después de la salida", "Passou para o time de Pós Ocorrência: desde 01/12 o RecOps atua até 120 dias de inadimplência": "Pasó al equipo de Pós Ocorrência: desde el 01/12 RecOps actúa hasta 120 días de mora", "passou para o time de Pós Ocorrência (121 dias)": "pasó al equipo de Pós Ocorrência (121 días)", "RecOps": "RecOps", "moto hoje": "moto hoy", "motos hoje": "motos hoy", "Toque para entrar": "Toca para entrar", "Suas placas de hoje": "Tus placas de hoy", "Escolha uma vez · fica salvo neste navegador": "Elige una vez · queda guardado en este navegador", "Seu relatório do dia": "Tu informe del día", "Relatório de hoje": "Informe de hoy", "atualizando…": "actualizando…", "Abrir relatório do dia": "Abrir informe del día", "ENVIADA PARA": "ENVIADA A", "RESERVADA PARA": "RESERVADA PARA",
   "A empresa ainda está com a placa na planilha. Avise para ela parar de atuar.": "La empresa todavía tiene la placa en la planilla. Avísale para que deje de actuar.",
   "Ver e avisar": "Ver y avisar", "Avisar empresas": "Avisar a las empresas", "Copiar aviso": "Copiar aviso", "Marcar como avisado": "Marcar como avisado",
   "Placas enviadas numa planilha que saíram da carteira antes de o envio vencer. Copie o aviso, mande para a empresa e marque como avisado.": "Placas enviadas en una planilla que salieron de la cartera antes de que venciera el envío. Copia el aviso, envíalo a la empresa y márcalo como avisado.",
@@ -2202,6 +2207,13 @@ const R = [
   [/^(.+) · (\d+) placas? \(você\)$/, m => `${m[1]} · ${m[2]} ${m[2] === "1" ? "placa" : "placas"} (tú)`],
   [/^Relatório de hoje · (.+)$/, m => `Informe de hoy · ${T(m[1])}`],
   [/^atualizado (\d\d:\d\d)$/, m => `actualizado ${m[1]}`],
+  [/^Saíram — limite de dias \(BR (\d+) · MX (\d+)\)$/, m => `Salieron — límite de días (BR ${m[1]} · MX ${m[2]})`],
+  [/^📌 Nova regra · RecOps até (\d+) dias$/, m => `📌 Nueva regla · RecOps hasta ${m[1]} días`],
+  [/^No Brasil, o RecOps atua até (\d+) dias de inadimplência\. Com (\d+) dias a placa passa para o time de Pós Ocorrência\. (\d+) placas? deste mês sa(?:iu|íram) por essa regra\.$/, m => `En Brasil, RecOps actúa hasta ${m[1]} días de mora. Con ${m[2]} días la placa pasa al equipo de Pós Ocorrência. ${m[3]} ${m[3] === "1" ? "placa salió" : "placas salieron"} este mes por esta regla.`],
+  [/^Apropriação indébita até (\d+) dias \(México: menos de (\d+)\), ou aprovadas via Solicitação de Gestores · últimas 72h$/, m => `Apropiación indebida hasta ${m[1]} días (México: menos de ${m[2]}), o aprobadas por Solicitud de Gestores · últimas 72h`],
+  [/^(\d+) de (\d+) dias — com (\d+) passa para o time de Pós Ocorrência$/, m => `${m[1]} de ${m[2]} días — con ${m[3]} pasa al equipo de Pós Ocorrência`],
+  [/^Brasil: placas com (\d+)–(\d+) dias \(com (\d+) passam para o time de Pós Ocorrência\) · México: (\d+)–(\d+) dias \(saem ao completar (\d+)\)(?: · (\d+)% do total)?$/, m => `Brasil: placas con ${m[1]}–${m[2]} días (con ${m[3]} pasan al equipo de Pós Ocorrência) · México: ${m[4]}–${m[5]} días (salen al cumplir ${m[6]})${m[7] ? ` · ${m[7]}% del total` : ""}`],
+  [/^(\d+) dias — passou de (\d+) e segue na carteira pela tag Não Desvinculada$/, m => `${m[1]} días — pasó de ${m[2]} y sigue en la cartera por la etiqueta No desvinculada`],
   [/^(Hoje|Ontem) (\d\d:\d\d)$/, m => `${m[1] === "Hoje" ? "Hoy" : "Ayer"} ${m[2]}`],
   [/^No relatório do dia de (.+)$/, m => `En el informe del día de ${m[1]}`],
   [/^(\d+) sugestão\(ões\)$/, m => `${m[1]} ${m[1] === "1" ? "sugerencia" : "sugerencias"}`],
@@ -2239,7 +2251,7 @@ const R = [
   [/^\(último uso em (.+)\)\.$/, m => `(último uso el ${T(m[1])}).`],
   [/^Aprovado · matchLevel (.+)$/, m => `Aprobado · matchLevel ${m[1]}`],
   [/^Falha · matchLevel (.+)$/, m => `Fallo · matchLevel ${m[1]}`],
-  [/^Chegam a (\d+)$/, m => `Llegan a ${m[1]}`],
+  [/^Chegam a (\d+(?:\/\d+)?)$/, m => `Llegan a ${m[1]}`],
   [/^em até (\d+) dias$/, m => `en hasta ${m[1]} días`],
   [/^Colunas \((\d+) de (\d+)\)$/, m => `Columnas (${m[1]} de ${m[2]})`],
   [/^Completou (\d+) dias de inadimplência e saiu da carteira RecOps\.$/, m => `Cumplió ${m[1]} días de mora y salió de la cartera RecOps.`],
@@ -2590,6 +2602,9 @@ async function __iniciarAppComDados(__payload) {
     ticket: 1
   };
   const LIMITE_DIAS_CARTEIRA = 150;
+  // regra de 01/12/2026: no Brasil o RecOps atua até 120 dias; com 121 a placa passa para o time de Pós Ocorrência (México segue 150)
+  const REGRA120_DESDE = "2026-12-01", LIMITE_BR = 120;
+  const regra120 = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date) >= REGRA120_DESDE;
   const FM_PING_DEFASADO_MIN = 30;
   const TAG_CATEGORIAS = [ "ANDAMENTO", "NEGOCIAÇÃO", "LOCATÁRIO", "PENDÊNCIA", "FINALIZAÇÃO" ];
   const TAG_OPCOES = {
@@ -3354,6 +3369,7 @@ async function __iniciarAppComDados(__payload) {
   const MX_UF_SET = new Set([ "AGS", "BC", "BCS", "CAMP", "CHIS", "CHIH", "CDMX", "COAH", "COL", "DGO", "GTO", "GRO", "HGO", "JAL", "MEX", "MICH", "MOR", "NAY", "NL", "OAX", "PUE", "QRO", "QROO", "SLP", "SIN", "SON", "TAB", "TAMS", "TLAX", "VER", "YUC", "ZAC" ].concat(typeof MX_UFS_DATA !== "undefined" && Array.isArray(MX_UFS_DATA) ? MX_UFS_DATA : []));
   const ehMxUf = uf => MX_UF_SET.has(uf);
   const ehMx = d => ehMxUf(d.uf);
+  const maxDias = d => ehMx(d) || !regra120() ? LIMITE_DIAS_CARTEIRA - 1 : LIMITE_BR;
   const BANDEIRA_MX = `<svg viewBox="0 0 36 36" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="12" height="36" fill="#006847"/><rect x="12" width="12" height="36" fill="#fff"/><rect x="24" width="12" height="36" fill="#CE1126"/><circle cx="18" cy="17" r="4" fill="#8C5A2B"/><path d="M13.2 20.2q4.8 4.4 9.6 0" stroke="#3A7D3A" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
   const flagMx = () => `<span class="flag-mx" role="img" aria-label="México">${BANDEIRA_MX}</span>`;
   const ufMxTag = uf => ehMxUf(uf) ? `<span class="mxt">MX</span>` : "";
@@ -3596,8 +3612,8 @@ async function __iniciarAppComDados(__payload) {
   function inadHTML(d) {
     const v = d.dias_inadimplencia;
     if (v == null) return `<span class="dias" style="color:var(--text-faint)">—</span>`;
-    const r = 15, c = 2 * Math.PI * r, len = Math.min(v, LIMITE_DIAS_CARTEIRA) / LIMITE_DIAS_CARTEIRA * c, cor = corInad(v);
-    const tit = v >= LIMITE_DIAS_CARTEIRA && d.naoDesvinculada ? `${v} dias — passou de ${LIMITE_DIAS_CARTEIRA} e segue na carteira pela tag Não Desvinculada` : `${v} de ${LIMITE_DIAS_CARTEIRA} dias — sai da carteira ao completar ${LIMITE_DIAS_CARTEIRA}`;
+    const max = maxDias(d), r = 15, c = 2 * Math.PI * r, len = Math.min(v, max + 1) / (max + 1) * c, cor = corInad(v);
+    const tit = v > max && d.naoDesvinculada ? `${v} dias — passou de ${max} e segue na carteira pela tag Não Desvinculada` : max === LIMITE_BR ? `${v} de ${LIMITE_BR} dias — com ${LIMITE_BR + 1} passa para o time de Pós Ocorrência` : `${v} de ${LIMITE_DIAS_CARTEIRA} dias — sai da carteira ao completar ${LIMITE_DIAS_CARTEIRA}`;
     return `<span class="gauge" title="${tit}"><svg width="38" height="38"><circle cx="19" cy="19" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="4"/><circle cx="19" cy="19" r="${r}" fill="none" stroke="${cor}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${len} ${c}" style="filter:drop-shadow(0 0 4px ${cor})"/></svg>\n    <span class="gv"><span class="dias" style="color:${cor};${v > 90 ? "font-weight:800" : ""}">${v}d</span></span></span>`;
   }
   function gpsAtivoHTML(d) {
@@ -3744,7 +3760,7 @@ async function __iniciarAppComDados(__payload) {
     const nome = EMPRESA_NOME[e.empresa], por = s.recuperada_por;
     if (s.motivo === "recuperada") return por ? por.empresa === e.empresa ? `recuperada pela própria ${nome}` : `recuperada por ${por.nome}${por.desfecho === "pago" ? " (pagamento)" : ""}` : "recuperada sem acionamento de apoio";
     if (por && por.desfecho === "pago") return `pagou no acionamento de ${por.empresa === e.empresa ? nome : por.nome}`;
-    return s.motivo === "150dias" ? "saiu por 150 dias de inadimplência" : `saiu da carteira · ${s.motivo_label || "mudança de situação"}`;
+    return s.motivo === "120dias" ? "passou para o time de Pós Ocorrência (121 dias)" : s.motivo === "150dias" ? "saiu por 150 dias de inadimplência" : `saiu da carteira · ${s.motivo_label || "mudança de situação"}`;
   }
   function saidaParaEmpresa(s) {
     const dia = ddmmIso(s.data);
@@ -4287,7 +4303,7 @@ async function __iniciarAppComDados(__payload) {
     c: "var(--status-info)"
   }, {
     k: "v150",
-    l: "Chegam a 150",
+    get l() { return `Chegam a ${rotLimite()}`; },
     c: "var(--status-critical)"
   }, {
     k: "ping",
@@ -4340,7 +4356,7 @@ async function __iniciarAppComDados(__payload) {
       e.removeAttribute("data-h");
     }))))));
     compAnimado = true;
-    return `<div class="card kpi kpi-total" style="--kc:var(--mottu-green)"><span class="stk-ttl">${ic("pie")}Atenção<small class="comp-tot"><b>${c.total}</b> placas</small></span>\n    <div class="vb-chart">${col("nat", "nat", "var(--status-info)", "Sem atuação", "do RecOps", state.semAtuacao)}${col("v150", "150", "var(--status-critical)", `Chegam a ${LIMITE_DIAS_CARTEIRA}`, `em até ${AVISO_150_DIAS} dias`, state.vence150)}${col("ping", "ping", "var(--mottu-green-70)", "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"))}</div></div>`;
+    return `<div class="card kpi kpi-total" style="--kc:var(--mottu-green)"><span class="stk-ttl">${ic("pie")}Atenção<small class="comp-tot"><b>${c.total}</b> placas</small></span>\n    <div class="vb-chart">${col("nat", "nat", "var(--status-info)", "Sem atuação", "do RecOps", state.semAtuacao)}${col("v150", "150", "var(--status-critical)", `Chegam a ${rotLimite()}`, `em até ${AVISO_150_DIAS} dias`, state.vence150)}${col("ping", "ping", "var(--mottu-green-70)", "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"))}</div></div>`;
   }
   function compReguaHTML(l, c) {
     const anima = !compAnimado, flags = l.map(compFlags);
@@ -4349,7 +4365,7 @@ async function __iniciarAppComDados(__payload) {
       return `<button class="rg" type="button" data-comp-filtro="${f}" style="--c:${cor}" aria-pressed="${ativo}" title="${c[k]} de ${c.total} placas"><b class="rg-n">${c[k]}</b><span class="rg-top"><span class="rg-nome">${nome}</span>${sub ? `<span class="rg-sub">${sub}</span>` : ""}<i>${pct(c[k], c.total)}%</i></span><span class="rg-ticks">${ticks}</span></button>`;
     };
     compAnimado = true;
-    return `<div class="card kpi kpi-total" style="--kc:var(--mottu-green)"><span class="stk-ttl">${ic("pie")}Atenção<small class="comp-tot"><b>${c.total}</b> placas · | = 1 placa</small></span>\n    <div class="rg-list">${linha("nat", "nat", "var(--status-info)", "Sem atuação", "", state.semAtuacao)}${linha("v150", "150", "var(--status-critical)", `Chegam a ${LIMITE_DIAS_CARTEIRA}`, `em até ${AVISO_150_DIAS} dias`, state.vence150)}${linha("ping", "ping", "var(--mottu-green-70)", "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"))}</div></div>`;
+    return `<div class="card kpi kpi-total" style="--kc:var(--mottu-green)"><span class="stk-ttl">${ic("pie")}Atenção<small class="comp-tot"><b>${c.total}</b> placas · | = 1 placa</small></span>\n    <div class="rg-list">${linha("nat", "nat", "var(--status-info)", "Sem atuação", "", state.semAtuacao)}${linha("v150", "150", "var(--status-critical)", `Chegam a ${rotLimite()}`, `em até ${AVISO_150_DIAS} dias`, state.vence150)}${linha("ping", "ping", "var(--mottu-green-70)", "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"))}</div></div>`;
   }
   function compNivelHTML(c) {
     const anima = !compAnimado;
@@ -4362,12 +4378,12 @@ async function __iniciarAppComDados(__payload) {
       e.removeAttribute("data-h");
     }))))));
     compAnimado = true;
-    return `<div class="card kpi kpi-total" style="--kc:var(--mottu-green)"><span class="stk-ttl">${ic("pie")}Atenção<small class="comp-tot"><b>${c.total}</b> placas</small></span>\n    <div class="lq-grid">${lq("nat", "var(--status-info)", c.nat, "Sem atuação", "", state.semAtuacao)}${lq("150", "var(--status-critical)", c.v150, `Chegam a ${LIMITE_DIAS_CARTEIRA}`, `em até ${AVISO_150_DIAS} dias`, state.vence150)}${lq("ping", "var(--mottu-green-70)", c.ping, "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"))}</div></div>`;
+    return `<div class="card kpi kpi-total" style="--kc:var(--mottu-green)"><span class="stk-ttl">${ic("pie")}Atenção<small class="comp-tot"><b>${c.total}</b> placas</small></span>\n    <div class="lq-grid">${lq("nat", "var(--status-info)", c.nat, "Sem atuação", "", state.semAtuacao)}${lq("150", "var(--status-critical)", c.v150, `Chegam a ${rotLimite()}`, `em até ${AVISO_150_DIAS} dias`, state.vence150)}${lq("ping", "var(--mottu-green-70)", c.ping, "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"))}</div></div>`;
   }
   function compHTML(l) {
     const c = compContagens(l);
     const btn = (f, cor, n, nome, sub, ativo, extra = "") => `<button class="comp-chip" type="button" data-comp-filtro="${f}" ${extra} style="--c:${cor}" aria-pressed="${ativo}"><b>${n}</b><span class="cc-tx"><span>${nome}</span>${sub ? `<em>${sub}</em>` : ""}</span></button>`;
-    const chips = btn("nat", "var(--status-info)", c.nat, "Sem atuação", "", state.semAtuacao, 'data-comp="nat"') + btn("150", "var(--status-critical)", c.v150, `Chegam a ${LIMITE_DIAS_CARTEIRA}`, `em até ${AVISO_150_DIAS} dias`, state.vence150, 'data-comp="v150"') + btn("ping", "var(--mottu-green-70)", c.ping, "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"), 'data-comp="ping"');
+    const chips = btn("nat", "var(--status-info)", c.nat, "Sem atuação", "", state.semAtuacao, 'data-comp="nat"') + btn("150", "var(--status-critical)", c.v150, `Chegam a ${rotLimite()}`, `em até ${AVISO_150_DIAS} dias`, state.vence150, 'data-comp="v150"') + btn("ping", "var(--mottu-green-70)", c.ping, "Pingando", "ping ≤ 48h", state.sinaisFiltro.includes("ping"), 'data-comp="ping"');
     if (COMP_MODO === "nivel") return compNivelHTML(c);
     if (COMP_MODO === "regua") return compReguaHTML(l, c);
     if (COMP_MODO === "barras") return compBarrasHTML(c);
@@ -4693,12 +4709,14 @@ async function __iniciarAppComDados(__payload) {
   }
   const AVISO_150_DIAS = 30;
   const sem30 = d => d.dias_sem_atuacao != null && d.dias_sem_atuacao >= 30;
-  const vence150 = d => d.dias_inadimplencia != null && d.dias_inadimplencia >= LIMITE_DIAS_CARTEIRA - AVISO_150_DIAS && d.dias_inadimplencia < LIMITE_DIAS_CARTEIRA;
+  const vence150 = d => { const v = d.dias_inadimplencia, max = maxDias(d); return v != null && v > max - AVISO_150_DIAS && v <= max; };
+  const rotLimite = l => { const lista = l || escopo(), mx = lista.some(ehMx), br = lista.some((d => !ehMx(d))); return !regra120() ? String(LIMITE_DIAS_CARTEIRA) : mx && br ? `${LIMITE_BR}/${LIMITE_DIAS_CARTEIRA}` : mx || soMexico() ? String(LIMITE_DIAS_CARTEIRA) : String(LIMITE_BR); };
+  const dicaLimite = () => regra120() ? `Brasil: placas com ${LIMITE_BR - AVISO_150_DIAS + 1}–${LIMITE_BR} dias (com ${LIMITE_BR + 1} passam para o time de Pós Ocorrência) · México: ${LIMITE_DIAS_CARTEIRA - AVISO_150_DIAS}–${LIMITE_DIAS_CARTEIRA - 1} dias (saem ao completar ${LIMITE_DIAS_CARTEIRA})` : dicaLimite();
   function ovKpis(l) {
     const nat = l.filter((d => d.ainda_nao_atuada)).length;
     const vence = l.filter(vence150).length;
     const cel = (cor, n, nome, sub, title) => `<span class="ov-k ${n ? "" : "zero"}" style="--c:${cor}" title="${title} · ${pct(n, l.length)}% do total"><b>${n}</b><small>${nome}</small>${sub ? `<em>${sub}</em>` : ""}</span>`;
-    return `<div class="ov-ks">${cel("var(--status-info)", nat, "Sem atuação", "", "Placas sem nenhuma atuação do RecOps desde a entrada em inadimplência")}${cel("var(--status-critical)", vence, `Chegam a ${LIMITE_DIAS_CARTEIRA}`, `em até ${AVISO_150_DIAS} dias`, `Placas com ${LIMITE_DIAS_CARTEIRA - AVISO_150_DIAS}–${LIMITE_DIAS_CARTEIRA - 1} dias de inadimplência: saem da carteira ao completar ${LIMITE_DIAS_CARTEIRA}`)}${cel("var(--mottu-green-70)", l.filter((d => d.evt_ping)).length, "Pingando", "ping ≤ 48h", "Motos com ping do rastreador nas últimas 48h")}</div>`;
+    return `<div class="ov-ks">${cel("var(--status-info)", nat, "Sem atuação", "", "Placas sem nenhuma atuação do RecOps desde a entrada em inadimplência")}${cel("var(--status-critical)", vence, `Chegam a ${rotLimite(l)}`, `em até ${AVISO_150_DIAS} dias`, dicaLimite())}${cel("var(--mottu-green-70)", l.filter((d => d.evt_ping)).length, "Pingando", "ping ≤ 48h", "Motos com ping do rastreador nas últimas 48h")}</div>`;
   }
   const ufsAbertas = new Set;
   const ufsOff = {};
@@ -5413,9 +5431,10 @@ async function __iniciarAppComDados(__payload) {
   };
   function renderMov() {
     const mx = soMexico();
-    let ent = movEscopo(ENTRADAS), d150 = movEscopo(SAIDAS_150_HIST || SAIDAS.filter((s => s.motivo === "150dias")));
+    const porLimite = s => s.motivo === "150dias" || s.motivo === "120dias";
+    let ent = movEscopo(ENTRADAS), d150 = movEscopo(SAIDAS_150_HIST || SAIDAS.filter(porLimite));
     const saiu150Em = {};
-    for (const s of SAIDAS_150_HIST || SAIDAS.filter((x => x.motivo === "150dias"))) {
+    for (const s of SAIDAS_150_HIST || SAIDAS.filter(porLimite)) {
       const d = s.data_evento || isoDeBR(s.data_saida);
       if (s.placa && d && (!saiu150Em[s.placa] || d < saiu150Em[s.placa])) saiu150Em[s.placa] = d;
     }
@@ -5423,12 +5442,14 @@ async function __iniciarAppComDados(__payload) {
       const d150 = saiu150Em[s.placa], d = s.data_evento || isoDeBR(s.data_saida);
       return !!d150 && (!d || d >= d150);
     };
-    const sit = movEscopo(SAIDAS).filter((s => s.motivo !== "150dias" && !jaSaiuPor150(s)));
+    const sit = movEscopo(SAIDAS).filter((s => !porLimite(s) && !jaSaiuPor150(s)));
     const entEx = MOV_EXEMPLOS && !mx && !ent.length, d150Ex = MOV_EXEMPLOS && !mx && !d150.length;
     if (entEx) ent = MOV_EXEMPLO.entradas;
     if (d150Ex) d150 = MOV_EXEMPLO.d150;
     const selo = ex => ex ? `<span class="stk-ex" title="Cards de exemplo: não há dados reais desta seção no snapshot">exemplo</span>` : "";
     const recup = d150.filter((s => s.recuperada_pos_150));
+    const n120 = d150.filter((s => s.regra120)).length, hMx = d150.some((s => ehMxUf(s.uf))), hBr = d150.some((s => !ehMxUf(s.uf)));
+    const titulo150 = !regra120() || (mx && !hBr) ? "Saíram — completaram 150 dias" : hMx && hBr ? `Saíram — limite de dias (BR ${LIMITE_BR} · MX ${LIMITE_DIAS_CARTEIRA})` : "Saíram — passaram para Pós Ocorrência";
     const mesRef = new Intl.DateTimeFormat("pt-BR", {
       timeZone: TZ_SP,
       month: "long",
@@ -5438,11 +5459,11 @@ async function __iniciarAppComDados(__payload) {
     const head = (placa, dias, uf, data) => `<div class="mv-head"><b class="mv-placa">${esc(placa)}</b><span class="mv-dias">${diasInad(dias)}</span><span class="uf">${esc(uf || "")}${ufMxTag(uf)}</span><span class="mv-dt">${esc(data)}</span></div>`;
     const motivo = (titulo, texto) => `<div class="mv-mot"><small>Motivo${titulo ? ` · <b>${esc(titulo)}</b>` : ""}</small><p>${esc(texto)}</p></div>`;
     const fluxo = (de, para) => `<div class="mv-flow"><span class="de">${esc(de || "Apropriação Indébita")}</span>${ic("arrowRight")}<span class="para">${esc(para || "—")}</span></div>`;
-    const sec = (id, cor, icon, titulo, sub, lista, card, vazio, extra = "") => {
+    const sec = (id, cor, icon, titulo, sub, lista, card, vazio, extra = "", topo = "") => {
       const aberto = movAberto.has(id);
-      return `<div class="card mov-sec" id="${id}" style="--mc:${cor}">\n      <button class="mov-sec-head ai" type="button" data-mov="${id}" aria-expanded="${aberto}" ${lista.length ? "" : "disabled"}><span class="ic">${ic(icon)}</span><span class="tt"><b>${titulo}</b><span>${sub}</span></span>${extra}<span class="mov-count">${lista.length}</span>${lista.length ? `<span class="mov-chev">${ic("chevDown")}</span>` : ""}</button>\n      ${lista.length ? `<div class="mov-body" ${aberto ? "" : "hidden"}><div class="notas">${lista.map(card).join("")}</div></div>` : `<div class="mov-body"><div class="empty-note">${vazio}</div></div>`}\n    </div>`;
+      return `<div class="card mov-sec" id="${id}" style="--mc:${cor}">\n      <button class="mov-sec-head ai" type="button" data-mov="${id}" aria-expanded="${aberto}" ${lista.length ? "" : "disabled"}><span class="ic">${ic(icon)}</span><span class="tt"><b>${titulo}</b><span>${sub}</span></span>${extra}<span class="mov-count">${lista.length}</span>${lista.length ? `<span class="mov-chev">${ic("chevDown")}</span>` : ""}</button>\n      ${lista.length ? `<div class="mov-body" ${aberto ? "" : "hidden"}>${topo}<div class="notas">${lista.map(card).join("")}</div></div>` : `<div class="mov-body"><div class="empty-note">${vazio}</div></div>`}\n    </div>`;
     };
-    $("#mov").innerHTML = sec("movEntradas", "var(--status-critical)", "trendUp", "Entraram na carteira", "Apropriação indébita < 150 dias, ou aprovadas via Solicitação de Gestores · últimas 72h", ent, (e => `<div class="nota mv">${head(e.placa, e.dias_inadimplencia, e.uf, ddmm(e.data_evento || isoDeBR(e.data_entrada)))}\n        ${motivo(e.motivo_label, e.o_que_aconteceu || (DATA_BY_PLACA[e.placa] && DATA_BY_PLACA[e.placa].aprovadaViaSolicitacaoGestores ? ORIGEM_SOLICITACAO_GESTORES_TEXTO : e.origem || "Entrou em Apropriação Indébita com menos de 150 dias de inadimplência."))}</div>`), "Nenhuma placa entrou na carteira.", selo(entEx)) + sec("movSituacao", "var(--mottu-green-70)", "trendDown", "Saíram — mudança de situação", "Deixaram de estar em Apropriação Indébita · últimas 72h", sit, (s => `<div class="nota mv">${head(s.placa, s.dias_inadimplencia, s.uf, dataRecente(s.data_evento || isoDeBR(s.data_saida), s.quando))}\n        ${envioSaidaHTML(s.placa)}${fluxo(s.situacao_anterior, s.situacao_nova)}${motivo(s.motivo_label, s.o_que_aconteceu || `Mudou de ${s.situacao_anterior} para ${s.situacao_nova}.`)}</div>`), "Nenhuma saída por mudança de situação.") + sec("mov150", "var(--status-warning)", "timer", "Saíram — completaram 150 dias", `Histórico de ${mesRef}`, d150, (s => `<div class="nota mv">${head(s.placa, s.dias_inadimplencia, s.uf, ddmm(s.data_evento || isoDeBR(s.data_saida)))}\n        ${envioSaidaHTML(s.placa)}${s.recuperada_pos_150 ? `<span class="mv-tag">${ic("check")}Recuperada após a saída da carteira${s.recuperada_pos_150.data ? ` · ${esc(ddmm(s.recuperada_pos_150.data))}` : ""}</span>` : ""}\n        ${motivo(s.motivo_label || "150 dias", s.o_que_aconteceu || "Completou 150 dias de inadimplência e saiu da carteira RecOps.")}</div>`), "Nenhuma saída por 150 dias neste mês.", selo(d150Ex) + (d150.length ? `<span class="mov-recup" title="Placas que saíram por 150 dias neste mês e depois foram recuperadas"><b>${recup.length}</b> recuperada${recup.length === 1 ? "" : "s"} após 150 dias</span>` : ""));
+    $("#mov").innerHTML = sec("movEntradas", "var(--status-critical)", "trendUp", "Entraram na carteira", `Apropriação indébita ${regra120() ? `até ${LIMITE_BR} dias (México: menos de ${LIMITE_DIAS_CARTEIRA})` : `< ${LIMITE_DIAS_CARTEIRA} dias`}, ou aprovadas via Solicitação de Gestores · últimas 72h`, ent, (e => `<div class="nota mv">${head(e.placa, e.dias_inadimplencia, e.uf, ddmm(e.data_evento || isoDeBR(e.data_entrada)))}\n        ${motivo(e.motivo_label, e.o_que_aconteceu || (DATA_BY_PLACA[e.placa] && DATA_BY_PLACA[e.placa].aprovadaViaSolicitacaoGestores ? ORIGEM_SOLICITACAO_GESTORES_TEXTO : e.origem || "Entrou em Apropriação Indébita com menos de 150 dias de inadimplência."))}</div>`), "Nenhuma placa entrou na carteira.", selo(entEx)) + sec("movSituacao", "var(--mottu-green-70)", "trendDown", "Saíram — mudança de situação", "Deixaram de estar em Apropriação Indébita · últimas 72h", sit, (s => `<div class="nota mv">${head(s.placa, s.dias_inadimplencia, s.uf, dataRecente(s.data_evento || isoDeBR(s.data_saida), s.quando))}\n        ${envioSaidaHTML(s.placa)}${fluxo(s.situacao_anterior, s.situacao_nova)}${motivo(s.motivo_label, s.o_que_aconteceu || `Mudou de ${s.situacao_anterior} para ${s.situacao_nova}.`)}</div>`), "Nenhuma saída por mudança de situação.") + sec("mov150", "var(--status-warning)", "timer", titulo150, `Histórico de ${mesRef}`, d150, (s => `<div class="nota mv ${s.regra120 ? "r120" : ""}">${head(s.placa, s.dias_inadimplencia, s.uf, ddmm(s.data_evento || isoDeBR(s.data_saida)))}\n        ${s.regra120 ? `<span class="mv-r120">📌 Nova regra · RecOps até ${LIMITE_BR} dias</span>${fluxo("RecOps", "Pós Ocorrência")}` : ""}${envioSaidaHTML(s.placa)}${s.recuperada_pos_150 ? `<span class="mv-tag">${ic("check")}Recuperada após a saída da carteira${s.recuperada_pos_150.data ? ` · ${esc(ddmm(s.recuperada_pos_150.data))}` : ""}</span>` : ""}\n        ${motivo(s.motivo_label || "150 dias", s.o_que_aconteceu || "Completou 150 dias de inadimplência e saiu da carteira RecOps.")}</div>`), "Nenhuma saída pelo limite de dias neste mês.", selo(d150Ex) + (d150.length ? `<span class="mov-recup" title="Placas que saíram pelo limite de dias neste mês e depois foram recuperadas"><b>${recup.length}</b> recuperada${recup.length === 1 ? "" : "s"} após a saída</span>` : ""), n120 ? `<div class="mv-regra"><b>📌 Nova regra desde 01/12</b><span>No Brasil, o RecOps atua até ${LIMITE_BR} dias de inadimplência. Com ${LIMITE_BR + 1} dias a placa passa para o time de Pós Ocorrência. ${n120} placa${n120 === 1 ? "" : "s"} deste mês ${n120 === 1 ? "saiu" : "saíram"} por essa regra.</span></div>` : "");
     $("#fabMov").innerHTML = `${ic("arrowRightLeft")}<b style="color:var(--status-critical)">${ent.length}</b><span class="sep">/</span><b style="color:var(--mottu-green-70)">${sit.length}</b><span class="sep">/</span><b style="color:var(--status-warning)">${d150.length}</b>`;
   }
   function renderAll() {
@@ -5522,7 +5543,7 @@ async function __iniciarAppComDados(__payload) {
   function prioMenuHTML() {
     const l = escopo();
     const opt = (k, lb, c, icon, ativo, n) => `<button class="opt ai" type="button" style="--sc:${c}" data-opt-prio="${k}" aria-pressed="${ativo}"><span class="oi">${ic(icon)}</span><b class="olb">${lb}</b><span class="n pn">(${n})</span>${ic("check", "ck")}</button>`;
-    return `<div class="sf-head">Filtrar por prioridade</div><div class="menu-group"><div class="menu-grid">${[ [ "alta", "Alta", "var(--status-critical)", "flame" ], [ "atencao", "Média", "var(--status-warning)", "badge" ], [ "normal", "Baixa", "var(--status-normal)", "gauge" ] ].map((([k, lb, c, icon]) => opt(k, lb, c, icon, state.prioridades.includes(k), l.filter((d => d.prioridade === k)).length))).join("")}</div></div>\n    <div class="menu-group"><div class="menu-grid">${opt("__nat__", "Sem atuação", "var(--status-info)", "hourglass", state.semAtuacao, l.filter((d => d.ainda_nao_atuada)).length)}${opt("__30__", "30 dias sem atuação", "var(--status-warning)", "clock", state.sem30, l.filter(sem30).length)}${opt("__150__", `Chegam a ${LIMITE_DIAS_CARTEIRA}`, "var(--status-critical)", "timer", state.vence150, l.filter(vence150).length)}</div></div>\n    <div class="menu-foot"><span>Prioridades combinam com OU · os de baixo restringem</span><button class="link-btn" type="button" data-opt-prio="__clear__">Limpar</button></div>`;
+    return `<div class="sf-head">Filtrar por prioridade</div><div class="menu-group"><div class="menu-grid">${[ [ "alta", "Alta", "var(--status-critical)", "flame" ], [ "atencao", "Média", "var(--status-warning)", "badge" ], [ "normal", "Baixa", "var(--status-normal)", "gauge" ] ].map((([k, lb, c, icon]) => opt(k, lb, c, icon, state.prioridades.includes(k), l.filter((d => d.prioridade === k)).length))).join("")}</div></div>\n    <div class="menu-group"><div class="menu-grid">${opt("__nat__", "Sem atuação", "var(--status-info)", "hourglass", state.semAtuacao, l.filter((d => d.ainda_nao_atuada)).length)}${opt("__30__", "30 dias sem atuação", "var(--status-warning)", "clock", state.sem30, l.filter(sem30).length)}${opt("__150__", `Chegam a ${rotLimite()}`, "var(--status-critical)", "timer", state.vence150, l.filter(vence150).length)}</div></div>\n    <div class="menu-foot"><span>Prioridades combinam com OU · os de baixo restringem</span><button class="link-btn" type="button" data-opt-prio="__clear__">Limpar</button></div>`;
   }
   const SINAIS_MENU_ORDEM = [ "multa", "cbd", "ping", "cel", "ticket", "bo", "disp", "face" ];
   function sinaisMenuHTML() {
