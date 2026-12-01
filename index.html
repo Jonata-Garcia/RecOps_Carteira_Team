@@ -1256,6 +1256,9 @@ td > .plate{ vertical-align:middle; }
 .me-quem b{ display:block; font-size:14px; font-weight:600; } .me-quem small{ font-size:12px; color:rgba(255,255,255,.42); }
 .me-op{ display:flex; align-items:center; gap:10px; width:100%; padding:10px; border:0; border-radius:10px; background:none; color:rgba(255,255,255,.92); font:inherit; font-size:14px; text-align:left; cursor:pointer; }
 button.me-op:hover{ background:rgba(255,255,255,.04); }
+.me-rel{ color:#7CE38F !important; font-weight:600; }
+.me-rel .li{ --is:16px; }
+.me-rel .me-go{ margin-left:auto; font-size:18px; opacity:.7; }
 .me-op > div{ margin-left:auto; }
 .lang-sw.me{ margin:0; }
 .tag.envio.res{ border-style:dashed; }
@@ -1338,6 +1341,37 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
 .rp-vazio b{ color:var(--rv-t1); font-size:14px; font-weight:600; }
 .rp-vazio em{ font-style:normal; color:var(--rv-brand); }
 .rp-foot{ padding:14px 20px 18px; }
+.rp-c{ display:contents; }
+.rp-cfg{ display:flex; align-items:center; gap:10px; padding:10px 20px 12px; border-top:1px solid var(--rv-line); font-size:12.5px; color:var(--rv-t3); }
+.rp-cfg > div{ margin-left:auto; }
+.rp-id{ display:flex; align-items:center; gap:12px; padding:18px 12px 14px 20px; border-bottom:1px solid var(--rv-line); }
+.rp-id .av{ display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--ac); color:#0B0C0B; font-weight:800; font-size:14px; font-family:var(--font-display); flex:none; }
+.rp-id .av.q{ background:#2A2F2C; color:#fff; }
+.rp-id .nm{ flex:1; min-width:0; }
+.rp-id .nm b{ display:block; font-size:15px; font-weight:650; line-height:1.25; }
+.rp-id .nm small{ display:block; margin-top:2px; font-size:12px; color:var(--rv-t3); }
+.rp-id .rp-tr{ border:1px solid var(--rv-line2); background:none; color:var(--rv-t2); border-radius:9px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+.rp-id .rp-tr:hover{ border-color:var(--rv-brand); color:var(--rv-t1); }
+.rp-kpi{ display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; gap:6px; padding:14px 20px 6px; }
+.rp-kpi > div{ padding:10px; border-radius:12px; background:var(--rv-bg); border:1px solid var(--rv-line); font-size:11px; color:var(--rv-t3); line-height:1.25; }
+.rp-kpi b{ display:block; font-size:20px; color:var(--rv-t1); font-weight:750; margin-bottom:2px; }
+.rp-kpi .main{ background:rgba(43,212,106,.09); border-color:rgba(43,212,106,.35); }
+.rp-kpi .main b{ font-size:28px; color:#5BE08F; }
+.rp-kpi .pend b{ color:#F5B94A; }
+.rp-ld{ padding:8px 20px 4px; font-size:11px; letter-spacing:.12em; color:var(--rv-t3); font-weight:700; text-transform:uppercase; }
+.pf{ position:relative; display:flex; align-items:center; gap:10px; height:46px; padding:0 12px 0 5px; border-radius:999px; border:1px solid var(--line-2); background:rgba(255,255,255,.03); color:#fff; cursor:pointer; font-family:var(--font-body); flex:none; --is:14px; }
+.pf:hover, .pf[aria-expanded="true"]{ border-color:rgba(43,212,106,.55); background:rgba(43,212,106,.06); }
+.pf .av{ display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--ac); color:#0B0C0B; font-weight:800; font-size:12.5px; font-family:var(--font-display); flex:none; }
+.pf .pf-tx{ display:flex; flex-direction:column; line-height:1.15; text-align:left; }
+.pf .pf-tx b{ font-size:13.5px; font-weight:650; }
+.pf .pf-tx small{ font-size:11.5px; color:rgba(255,255,255,.55); }
+.pf .pf-tx small em{ font-style:normal; color:#5BE08F; font-weight:800; }
+.pf .pf-s{ position:absolute; top:4px; left:34px; width:9px; height:9px; border-radius:50%; background:#9FA8F5; box-shadow:0 0 0 2px #0B0C0B; }
+.pf .cs-ch{ opacity:.6; }
+.pf.q{ border-color:rgba(255,196,0,.5); }
+.pf.q .av{ background:#2A2F2C; color:#fff; }
+.pf.q .pf-tx small{ color:#FFC400; }
+@media (max-width: 900px){ .pf .pf-tx{ display:none; } }
 .rp-cta{ width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:12px; border:1px solid var(--rv-brand-line); background:var(--rv-brand-soft); color:var(--rv-brand); font-size:14px; font-weight:650; cursor:pointer; --is:15px; }
 .rp-cta:hover{ background:rgba(43,212,106,.18); }
 .rp-cta.off{ border-color:var(--rv-line2); background:none; color:var(--rv-t2); }
@@ -1541,11 +1575,9 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
   <nav class="cs" id="hubNav" aria-label="Carteiras por analista"></nav>
   <span class="hub-sp"></span>
   <button class="mov-pill ai" id="fabMov" type="button" title="Movimentação do ciclo: entraram / saíram por situação / saíram por 150 dias — clique para ir (de novo para a próxima seção)"></button>
-  <button class="exp-btn rel-btn ai" id="relBtn" type="button" data-rel-btn aria-controls="relPanel" aria-expanded="false" title="Relatório do dia"><span class="t">Hoje</span></button>
   <button class="exp-btn hub-ic ai" id="expBtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Exportar · montar planilha" aria-label="Exportar"><span class="li" data-icon="download"></span></button>
   <div class="fresh ai" id="fresh"></div>
-  <div class="me" id="hubMe"><button class="me-btn" type="button" id="hubMeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Você e preferências"></button>
-    <div class="me-menu" role="menu"><div class="me-quem" id="hubMeQuem"></div><div class="me-sep"></div><div class="me-op"><span>Idioma</span><div id="hubMeLang"></div></div><button class="me-op" type="button" data-me-trocar>Trocar analista</button></div></div>
+  <button class="pf ai" id="perfilBtn" type="button" data-rel-btn aria-controls="relPanel" aria-expanded="false" title="Seu relatório do dia"></button>
 </header>
 
 <main>
@@ -1553,7 +1585,7 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
   <section class="overview" id="overview" aria-label="Carteiras por analista"></section>
   <section class="kpis" id="kpis" aria-label="Indicadores"></section>
   <div class="card aviso-bar" id="avisoBar" role="status" hidden></div>
-  <aside class="rp" id="relPanel" aria-label="Relatório do dia"></aside>
+  <aside class="rp" id="relPanel" aria-label="Relatório do dia"><div class="rp-c" id="relPanelC"></div><div class="rp-cfg"><span>Idioma</span><div id="hubMeLang"></div></div></aside>
 
   <div class="card toolbar" id="toolbar">
     <label class="search ai"><span class="li li-search" data-icon="search"></span>
@@ -2108,7 +2140,7 @@ const KEY = "recops_lang", ATTRS = ["title", "placeholder", "aria-label", "alt"]
 const SKIP = "script,style,textarea,select,svg,[data-no-i18n]", SKIP_EL = "script,style,svg,[data-no-i18n]";
 const D = Object.assign({}, I18N_D, {
   "Ping ativo": "Ping activo", "Último ping": "Último ping", "Motivo ·": "Motivo ·", "Cel: último": "Cel: último",
-  "· só neste navegador": "· solo en este navegador", "ENVIADA PARA": "ENVIADA A", "RESERVADA PARA": "RESERVADA PARA",
+  "· só neste navegador": "· solo en este navegador", "moto hoje": "moto hoy", "motos hoje": "motos hoy", "Toque para entrar": "Toca para entrar", "Suas placas de hoje": "Tus placas de hoy", "Escolha uma vez · fica salvo neste navegador": "Elige una vez · queda guardado en este navegador", "Seu relatório do dia": "Tu informe del día", "Relatório de hoje": "Informe de hoy", "atualizando…": "actualizando…", "Abrir relatório do dia": "Abrir informe del día", "ENVIADA PARA": "ENVIADA A", "RESERVADA PARA": "RESERVADA PARA",
   "A empresa ainda está com a placa na planilha. Avise para ela parar de atuar.": "La empresa todavía tiene la placa en la planilla. Avísale para que deje de actuar.",
   "Ver e avisar": "Ver y avisar", "Avisar empresas": "Avisar a las empresas", "Copiar aviso": "Copiar aviso", "Marcar como avisado": "Marcar como avisado",
   "Placas enviadas numa planilha que saíram da carteira antes de o envio vencer. Copie o aviso, mande para a empresa e marque como avisado.": "Placas enviadas en una planilla que salieron de la cartera antes de que venciera el envío. Copia el aviso, envíalo a la empresa y márcalo como avisado.",
@@ -2165,6 +2197,8 @@ const R = [
   [/^Você comentou hoje · (.+)$/, m => `Comentaste hoy · ${m[1]}`],
   [/^(.+) · (\d+) placas? · atualizado (\d\d:\d\d)$/, m => `${m[1]} · ${m[2]} ${m[2] === "1" ? "placa" : "placas"} · actualizado ${m[3]}`],
   [/^(.+) · (\d+) placas? \(você\)$/, m => `${m[1]} · ${m[2]} ${m[2] === "1" ? "placa" : "placas"} (tú)`],
+  [/^Relatório de hoje · (.+)$/, m => `Informe de hoy · ${T(m[1])}`],
+  [/^atualizado (\d\d:\d\d)$/, m => `actualizado ${m[1]}`],
   [/^(Hoje|Ontem) (\d\d:\d\d)$/, m => `${m[1] === "Hoje" ? "Hoy" : "Ayer"} ${m[2]}`],
   [/^No relatório do dia de (.+)$/, m => `En el informe del día de ${m[1]}`],
   [/^(\d+) sugestão\(ões\)$/, m => `${m[1]} ${m[1] === "1" ? "sugerencia" : "sugerencias"}`],
@@ -3873,31 +3907,32 @@ async function __iniciarAppComDados(__payload) {
   const relDiaLongo = iso => new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, weekday: "long", day: "2-digit", month: "2-digit" }).format(new Date(`${iso}T12:00:00-03:00`));
   let relSel = null, relAba = "escrever";
   function relBtnHTML() {
-    const eu = relEu(), n = eu && REL.data === relHoje() ? relItens(eu).length : 0, s = eu ? relSugestoes(eu).length : 0;
-    return `${ic("clipboard")}<span class="t">Hoje</span>${eu ? `<b class="rel-n">${n}</b>` : ""}${s ? `<i class="rel-s" title="${s} sugestão(ões)"></i>` : ""}`;
+    const eu = relEu(), a = eu && REL_POR_ID[eu], n = eu && REL.data === relHoje() ? relItens(eu).length : 0, sg = eu ? relSugestoes(eu).length : 0;
+    if (!a) return `<span class="av">?</span><span class="pf-tx"><b>Quem é você?</b><small>Toque para entrar</small></span>${ic("chevDown", "cs-ch")}`;
+    return `<span class="av" style="--ac:${a.cor}">${a.ini}</span>${sg ? `<i class="pf-s" title="${sg} sugestão(ões)"></i>` : ""}<span class="pf-tx"><b>${esc(a.curto)}</b><small><em>${n}</em> ${n === 1 ? "moto hoje" : "motos hoje"}</small></span>${ic("chevDown", "cs-ch")}`;
   }
   function relRender() {
-    const b = document.getElementById("relBtn");
-    if (b) { b.innerHTML = relBtnHTML(); b.setAttribute("aria-expanded", String(relAberto)); }
-    const p = document.getElementById("relPanel");
-    if (p) { p.classList.toggle("open", relAberto); if (relAberto) p.innerHTML = relPainelHTML(); }
+    const b = document.getElementById("perfilBtn");
+    if (b) { b.innerHTML = relBtnHTML(); b.setAttribute("aria-expanded", String(relAberto)); b.classList.toggle("q", !relEu()); }
+    const p = document.getElementById("relPanel"), c = document.getElementById("relPanelC");
+    if (p) { p.classList.toggle("open", relAberto); if (relAberto && c) c.innerHTML = relPainelHTML(); }
     document.body.classList.toggle("rel-aberto", relAberto);
     if (document.querySelector(".rw")) relTelaLista();
   }
   function relEscolhaHTML() {
-    return `<div class="rp-eu"><b>Quem é você?</b><span>Fica salvo neste navegador. Dá para trocar depois.</span>${REL_ANALISTAS.map((a => `<button type="button" data-rel-sou="${a.id}" style="--ac:${a.cor}"><span class="rv-av">${a.ini}</span>${esc(a.nome)}${a.mx ? ` <em>México</em>` : ""}</button>`)).join("")}</div>`;
+    return `<div class="rp-eu">${REL_ANALISTAS.map((a => `<button type="button" data-rel-sou="${a.id}" style="--ac:${a.cor}"><span class="rv-av">${a.ini}</span>${esc(a.nome)}${a.mx ? ` <em>México</em>` : ""}</button>`)).join("")}</div>`;
   }
   const relSugHTML = sug => sug.length ? `<div class="rv-sugs">${sug.map((s => `<div class="rv-sug"><b>Você comentou hoje · ${esc(s.placa)} <time>${esc(s.hora)}</time></b><p>“${esc(s.texto.length > 120 ? s.texto.slice(0, 120) + "…" : s.texto)}”</p><div class="rv-sug-a"><button type="button" class="rv-b soft" data-rel-sug-add="${s.placa}">Adicionar</button><button type="button" class="rv-b ghost" data-rel-sug-x="${s.placa}">Dispensar</button></div></div>`)).join("")}</div>` : "";
   function relPainelHTML() {
-    const eu = relEu();
+    const eu = relEu(), a = eu && REL_POR_ID[eu];
     const fechar = `<button class="rv-x" type="button" data-rel-fechar aria-label="Fechar">${ic("x")}</button>`;
-    if (!eu) return `<div class="rp-h"><div><h3>Relatório do dia</h3><div class="rp-sub">${esc(relDiaLongo(relHoje()))}</div></div>${fechar}</div>${relEscolhaHTML()}`;
+    if (!a) return `<div class="rp-id"><span class="av q">?</span><div class="nm"><b>Quem é você?</b><small>Escolha uma vez · fica salvo neste navegador</small></div>${fechar}</div>${relEscolhaHTML()}`;
     const hoje = REL.data === relHoje(), itens = hoje ? relItens(eu) : [], sug = hoje ? relSugestoes(eu) : [];
     const falta = itens.filter((i => !relPronta(i))).length, rec = itens.filter((i => relStClasse(i.status) === "ok")).length, sem = itens.filter((i => i.status === "Sem sucesso")).length;
     const info = REL.carregando ? "atualizando…" : REL.erro ? "" : REL.carregado_em ? `atualizado ${relHora(REL.carregado_em)}` : "";
-    const head = `<div class="rp-h"><div><h3>Hoje</h3><div class="rp-sub">${esc(REL_POR_ID[eu].curto)} · ${itens.length} placa${itens.length === 1 ? "" : "s"}${info ? ` · ${info}` : ""}</div></div><button class="rv-ic" type="button" data-rel-atualizar title="Atualizar" aria-label="Atualizar">${ic("refresh")}</button><button class="rv-link" type="button" data-rel-trocar>Trocar</button>${fechar}</div>`;
+    const head = `<div class="rp-id"><span class="av" style="--ac:${a.cor}">${a.ini}</span><div class="nm"><b>${esc(a.nome)}</b><small>Relatório de hoje${info ? ` · ${info}` : ""}</small></div><button class="rv-ic" type="button" data-rel-atualizar title="Atualizar" aria-label="Atualizar">${ic("refresh")}</button><button class="rp-tr" type="button" data-rel-trocar>Trocar</button>${fechar}</div>`;
     const erros = `${REL.erro ? `<div class="rv-err">${esc(REL.erro)}</div>` : ""}${REL.erro_bq ? `<div class="rv-err">Acionamentos automáticos indisponíveis: ${esc(REL.erro_bq)}</div>` : ""}`;
-    const stats = itens.length ? `<div class="rp-stats"><span><b>${rec}</b>recuperada${rec === 1 ? "" : "s"}</span><span><b>${sem}</b>sem sucesso</span><span class="${falta ? "pend" : ""}"><b>${falta}</b>para escrever</span></div>` : "";
+    const stats = `<div class="rp-kpi"><div class="main"><b>${itens.length}</b>${itens.length === 1 ? "moto hoje" : "motos hoje"}</div><div><b>${rec}</b>recuperada${rec === 1 ? "" : "s"}</div><div><b>${sem}</b>sem sucesso</div><div class="${falta ? "pend" : ""}"><b>${falta}</b>para escrever</div></div><div class="rp-ld">Suas placas de hoje</div>`;
     const linha = i => { const conf = relTirar === i.placa; return `<div class="rp-row" data-rel-abrir="${i.placa}" role="button" tabindex="0"><span class="rv-dot ${relStClasse(i.status)}"></span><div class="rp-rt"><b class="rv-pl">${esc(i.placa)}</b><span>${esc(i.empresa || (i.status === "Tratativa telefônica" ? "Tratativa telefônica" : "Sem empresa"))}${i.dias != null && i.dias !== "" ? ` · ${i.dias} dias` : ""}</span></div>${relPronta(i) ? `<span class="rv-ok" title="Texto escrito">${ic("check")}</span>` : `<span class="rv-st ${relStClasse(i.status)}">${esc(relStRotulo(i.status))}</span>`}<button class="rp-x ${conf ? "confirma" : ""}" type="button" data-rel-tirar="${i.placa}" aria-label="Tirar do relatório">${conf ? "Tirar" : ic("x")}</button></div>`; };
     const lista = itens.length ? `<div class="rp-list">${itens.map(linha).join("")}</div>` : `<div class="rp-vazio"><b>Nenhuma placa ainda</b><span>Acionamento que você criar hoje entra sozinho. Para tratativas por conta própria, arraste a placa ou use <em>+ Relatório do dia</em> na placa aberta.</span></div>`;
     return `${head}${erros}${stats}<div class="rp-drop" data-rel-drop>${lista}<div class="rp-alvo">Arraste uma placa da carteira para cá</div></div>${relSugHTML(sug)}<div class="rp-foot"><button class="rp-cta ${itens.length ? "" : "off"}" type="button" data-rel-tela>${ic("clipboard")}${!itens.length ? "Abrir relatório" : falta ? `Escrever relatório · ${falta} pendente${falta === 1 ? "" : "s"}` : "Revisar e copiar relatório"}</button></div>`;
@@ -4019,8 +4054,8 @@ async function __iniciarAppComDados(__payload) {
         if (!j.ok) throw new Error(j.erro || "conflito ao gravar");
         const s2 = document.querySelector("[data-rel-salvo]"); if (s2) s2.innerHTML = `${ic("check")}Salvo agora`;
         relIndexar();
-        const b = document.getElementById("relBtn"); if (b) b.innerHTML = relBtnHTML();
-        if (relAberto) document.getElementById("relPanel").innerHTML = relPainelHTML();
+        const b = document.getElementById("perfilBtn"); if (b) b.innerHTML = relBtnHTML();
+        if (relAberto) document.getElementById("relPanelC").innerHTML = relPainelHTML();
       } catch (err) { const s2 = document.querySelector("[data-rel-salvo]"); if (s2) s2.textContent = `Não salvou: ${err.message}`; }
     }), 900);
   }
@@ -4218,6 +4253,8 @@ async function __iniciarAppComDados(__payload) {
     renderMe();
   }
   function renderMe() {
+    const pb = document.getElementById("perfilBtn");
+    if (pb && typeof relBtnHTML === "function") { pb.innerHTML = relBtnHTML(); pb.classList.toggle("q", !relEu()); }
     const b = document.getElementById("hubMeBtn"), q = document.getElementById("hubMeQuem");
     if (!b || typeof relEu !== "function") return;
     const eu = relEu(), a = eu && REL_POR_ID[eu];
@@ -7490,12 +7527,7 @@ async function __iniciarAppComDados(__payload) {
     if (e.target.closest(".cs-btn")) hubNavEl.classList.toggle("open");
   }));
   hubNavEl.addEventListener("mouseleave", (() => { hubNavEl.classList.remove("fechado", "open"); }));
-  const hubMeEl = document.getElementById("hubMe");
-  hubMeEl.addEventListener("click", (e => {
-    if (e.target.closest("[data-me-trocar]")) { hubMeEl.classList.remove("open"); store.set(REL_EU_KEY, null); renderMe(); relAbrirPainel(true); return; }
-    if (e.target.closest("#hubMeBtn")) { hubMeEl.classList.toggle("open"); document.getElementById("hubMeBtn").setAttribute("aria-expanded", String(hubMeEl.classList.contains("open"))); }
-  }));
-  document.addEventListener("click", (e => { if (!e.target.closest("#hubMe")) hubMeEl.classList.remove("open"); if (!e.target.closest("#hubNav")) hubNavEl.classList.remove("open"); }));
+  document.addEventListener("click", (e => { if (!e.target.closest("#hubNav")) hubNavEl.classList.remove("open"); }));
   document.addEventListener("dragstart", (e => {
     const tr = e.target.closest && e.target.closest("tr.row[data-placa]");
     if (!tr) return;
