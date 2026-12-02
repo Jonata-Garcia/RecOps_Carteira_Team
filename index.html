@@ -1278,8 +1278,19 @@ button.me-op:hover{ background:rgba(255,255,255,.04); }
 .sup-volta{ display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:8px; border:1px solid rgba(255,255,255,.28); background:#0B0C0B; color:#fff; font:700 11.5px var(--font-body); cursor:pointer; white-space:nowrap; }
 .sup-volta:hover{ border-color:var(--mottu-green-line); }
 .sup-veio{ display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:8px; background:rgba(255,255,255,.06); color:rgba(255,255,255,.7); font:600 11px var(--font-body); white-space:nowrap; }
-tr.row.puxada > td:not(:has(.tags)){ opacity:.32; filter:grayscale(.6); }
-tr.row.puxada{ background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 10px, transparent 10px 20px); }
+.grid tbody tr.row.sup-cor{ --pc:var(--sc); --ps:color-mix(in srgb, var(--sc) 15%, transparent); --pl:color-mix(in srgb, var(--sc) 50%, transparent); }
+tr.row.puxada > td:not(.pux-td):not(:has(.tags)) > *{ opacity:.35; filter:grayscale(.6); transition:opacity .2s, filter .2s; }
+tr.row.puxada .tags-pux > :not(.sup-volta):not(.sup-bt){ opacity:.45; filter:grayscale(.5); }
+tr.row.puxada:hover > td:not(.pux-td):not(:has(.tags)) > *{ opacity:.7; filter:grayscale(.2); }
+tr.row.puxada > td.pux-td{ padding-top:8px; padding-bottom:8px; }
+.cortina{ display:flex; align-items:center; gap:12px; min-height:56px; padding:8px 14px; border-radius:14px; background:linear-gradient(90deg, color-mix(in srgb, var(--sc) 8%, rgba(12,14,13,.55)), color-mix(in srgb, var(--sc) 18%, rgba(12,14,13,.8))); border:1px solid color-mix(in srgb, var(--sc) 45%, transparent); font-family:var(--font-body); color:#fff; }
+.cortina .av{ display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--sc); color:#06121A; font-weight:800; font-size:12px; flex:none; }
+.ct-tx{ display:flex; flex-direction:column; min-width:0; }
+.ct-tx b{ font-size:13.5px; font-weight:700; white-space:nowrap; }
+.ct-tx small{ font-size:11.5px; color:rgba(255,255,255,.6); white-space:nowrap; }
+.ct-tags{ display:flex; flex-wrap:wrap; gap:5px; margin-left:auto; }
+.ct-tag{ display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:7px; background:rgba(255,255,255,.08); font-size:11px; color:rgba(255,255,255,.8); white-space:nowrap; }
+.tags-pux .sup-volta{ border-color:color-mix(in srgb, var(--sc) 70%, transparent); }
 .cs-sup-b{ margin-left:6px; padding:1px 7px; border-radius:7px; background:color-mix(in srgb, var(--ac) 18%, transparent); color:var(--ac); font-size:10px; font-style:normal; font-weight:800; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; }
 .sup-kpi-n{ display:flex; align-items:baseline; gap:10px; margin:14px 0 10px; }
 .sup-kpi-n b{ font-family:var(--font-display); font-style:italic; font-size:52px; font-weight:800; color:var(--kc); line-height:1; }
@@ -2183,7 +2194,7 @@ const KEY = "recops_lang", ATTRS = ["title", "placeholder", "aria-label", "alt"]
 const SKIP = "script,style,textarea,select,svg,[data-no-i18n]", SKIP_EL = "script,style,svg,[data-no-i18n]";
 const D = Object.assign({}, I18N_D, {
   "Ping ativo": "Ping activo", "Último ping": "Último ping", "Motivo ·": "Motivo ·", "Cel: último": "Cel: último",
-  "· só neste navegador": "· solo en este navegador", "Sem envio de apoio": "Sin envío de apoyo", "Buscar placa na lista": "Buscar placa en la lista", "Carteira do supervisor": "Cartera del supervisor", "Carteiras dos supervisores": "Carteras de los supervisores", "supervisor": "supervisor", "⤴ Puxar para mim": "⤴ Traer a mi cartera", "COM VOCÊ": "CONTIGO", "↩ Pegar de volta": "↩ Recuperar placa", "Placas puxadas de qualquer carteira": "Placas traídas de cualquier cartera", "Puxadas": "Traídas", "Nenhuma placa puxada": "Ninguna placa traída", "Puxar para a sua carteira?": "¿Traer a tu cartera?", "Pegar a placa de volta?": "¿Recuperar la placa?", "Sim, puxar para mim": "Sí, traer a mi cartera", "Sim, pegar de volta": "Sí, recuperar", "Cancelar": "Cancelar", "Saíram — passaram para Pós Ocorrência": "Salieron — pasaron a Pós Ocorrência", "📌 Nova regra desde 01/12": "📌 Nueva regla desde el 01/12", "Pós Ocorrência": "Pós Ocorrência", "Nenhuma saída pelo limite de dias neste mês.": "Ninguna salida por límite de días en este mes.", "recuperada após a saída": "recuperada después de la salida", "recuperadas após a saída": "recuperadas después de la salida", "Passou para o time de Pós Ocorrência: desde 01/12 o RecOps atua até 120 dias de inadimplência": "Pasó al equipo de Pós Ocorrência: desde el 01/12 RecOps actúa hasta 120 días de mora", "passou para o time de Pós Ocorrência (121 dias)": "pasó al equipo de Pós Ocorrência (121 días)", "RecOps": "RecOps", "moto hoje": "moto hoy", "motos hoje": "motos hoy", "Toque para entrar": "Toca para entrar", "Suas placas de hoje": "Tus placas de hoy", "Escolha uma vez · fica salvo neste navegador": "Elige una vez · queda guardado en este navegador", "Seu relatório do dia": "Tu informe del día", "Relatório de hoje": "Informe de hoy", "atualizando…": "actualizando…", "Abrir relatório do dia": "Abrir informe del día", "ENVIADA PARA": "ENVIADA A", "RESERVADA PARA": "RESERVADA PARA",
+  "· só neste navegador": "· solo en este navegador", "Sem envio de apoio": "Sin envío de apoyo", "Você está tratando esta placa": "Estás gestionando esta placa", "Buscar placa na lista": "Buscar placa en la lista", "Carteira do supervisor": "Cartera del supervisor", "Carteiras dos supervisores": "Carteras de los supervisores", "supervisor": "supervisor", "⤴ Puxar para mim": "⤴ Traer a mi cartera", "COM VOCÊ": "CONTIGO", "↩ Pegar de volta": "↩ Recuperar placa", "Placas puxadas de qualquer carteira": "Placas traídas de cualquier cartera", "Puxadas": "Traídas", "Nenhuma placa puxada": "Ninguna placa traída", "Puxar para a sua carteira?": "¿Traer a tu cartera?", "Pegar a placa de volta?": "¿Recuperar la placa?", "Sim, puxar para mim": "Sí, traer a mi cartera", "Sim, pegar de volta": "Sí, recuperar", "Cancelar": "Cancelar", "Saíram — passaram para Pós Ocorrência": "Salieron — pasaron a Pós Ocorrência", "📌 Nova regra desde 01/12": "📌 Nueva regla desde el 01/12", "Pós Ocorrência": "Pós Ocorrência", "Nenhuma saída pelo limite de dias neste mês.": "Ninguna salida por límite de días en este mes.", "recuperada após a saída": "recuperada después de la salida", "recuperadas após a saída": "recuperadas después de la salida", "Passou para o time de Pós Ocorrência: desde 01/12 o RecOps atua até 120 dias de inadimplência": "Pasó al equipo de Pós Ocorrência: desde el 01/12 RecOps actúa hasta 120 días de mora", "passou para o time de Pós Ocorrência (121 dias)": "pasó al equipo de Pós Ocorrência (121 días)", "RecOps": "RecOps", "moto hoje": "moto hoy", "motos hoje": "motos hoy", "Toque para entrar": "Toca para entrar", "Suas placas de hoje": "Tus placas de hoy", "Escolha uma vez · fica salvo neste navegador": "Elige una vez · queda guardado en este navegador", "Seu relatório do dia": "Tu informe del día", "Relatório de hoje": "Informe de hoy", "atualizando…": "actualizando…", "Abrir relatório do dia": "Abrir informe del día", "ENVIADA PARA": "ENVIADA A", "RESERVADA PARA": "RESERVADA PARA",
   "A empresa ainda está com a placa na planilha. Avise para ela parar de atuar.": "La empresa todavía tiene la placa en la planilla. Avísale para que deje de actuar.",
   "Ver e avisar": "Ver y avisar", "Avisar empresas": "Avisar a las empresas", "Copiar aviso": "Copiar aviso", "Marcar como avisado": "Marcar como avisado",
   "Placas enviadas numa planilha que saíram da carteira antes de o envio vencer. Copie o aviso, mande para a empresa e marque como avisado.": "Placas enviadas en una planilla que salieron de la cartera antes de que venciera el envío. Copia el aviso, envíalo a la empresa y márcalo como avisado.",
@@ -2250,6 +2261,8 @@ const R = [
   [/^Brasil: placas com (\d+)–(\d+) dias \(com (\d+) passam para o time de Pós Ocorrência\) · México: (\d+)–(\d+) dias \(saem ao completar (\d+)\)(?: · (\d+)% do total)?$/, m => `Brasil: placas con ${m[1]}–${m[2]} días (con ${m[3]} pasan al equipo de Pós Ocorrência) · México: ${m[4]}–${m[5]} días (salen al cumplir ${m[6]})${m[7] ? ` · ${m[7]}% del total` : ""}`],
   [/^(\d+) dias — passou de (\d+) e segue na carteira pela tag Não Desvinculada$/, m => `${m[1]} días — pasó de ${m[2]} y sigue en la cartera por la etiqueta No desvinculada`],
   [/^(.+) ESTÁ TRATANDO$/, m => `${m[1]} LO ESTÁ TRATANDO`],
+  [/^(.+) está tratando esta placa$/, m => `${m[1]} está gestionando esta placa`],
+  [/^desde (\d\d\/\d\d \d\d:\d\d) · (\d+)d de inadimplência$/, m => `desde ${m[1]} · ${m[2]}d de mora`],
   [/^↩ Devolver para (.+)$/, m => `↩ Devolver a ${m[1]}`],
   [/^de (.+) · (\d\d\/\d\d \d\d:\d\d)$/, m => `de ${m[1]} · ${m[2]}`],
   [/^desde (\d\d\/\d\d \d\d:\d\d)$/, m => `desde ${m[1]}`],
@@ -4271,12 +4284,18 @@ async function __iniciarAppComDados(__payload) {
     }
     if (!x) return eu ? `<button class="sup-bt" style="--sc:${eu.cor}" type="button" data-sup-puxar="${d.placa}">⤴ Puxar para mim</button>` : "";
     const meu = eu && eu.rel === x.sup, ea = euAnalista();
-    const tag = `<span class="sup-tag" style="--sc:${x.s.cor}" title="${esc(x.s.nome)} puxou em ${supQuando(x)}"><span class="av">${x.s.ini}</span>${meu ? "COM VOCÊ" : `${esc(x.s.curto.toUpperCase())} ESTÁ TRATANDO`}</span>`;
+    const tag = "";
     const volta = ea && dono && ea.id === dono.id ? `<button class="sup-volta" type="button" data-sup-pegar="${d.placa}">↩ Pegar de volta</button>` : "";
     const puxa = eu && !meu ? `<button class="sup-bt" style="--sc:${eu.cor}" type="button" data-sup-puxar="${d.placa}">⤴ Puxar para mim</button>` : "";
     return tag + volta + puxa;
   }
+  function cortinaHTML(d, x) {
+    const eu = euSup(), meu = eu && eu.rel === x.sup;
+    const pills = (d.tags || []).map((k => TAG_OPCOES[k] ? `<span class="ct-tag"><span>${TAG_ICONE[k] || ""}</span>${esc(TAG_OPCOES[k].label)}</span>` : "")).join("");
+    return `<div class="cortina"><span class="av">${x.s.ini}</span><span class="ct-tx"><b>${meu ? "Você está tratando esta placa" : `${esc(x.s.curto)} está tratando esta placa`}</b><small>desde ${supQuando(x)}${d.dias_inadimplencia != null ? ` · ${d.dias_inadimplencia}d de inadimplência` : ""}</small></span>${pills ? `<span class="ct-tags">${pills}</span>` : ""}</div>`;
+  }
   function tagsHTML(d) {
+    if (!supAtual() && puxDe(d.placa)) return `<div class="tags tags-pux" data-tags="${d.placa}">${supPillHTML(d)}${relSeloHTML(d)}${envioPillHTML(d)}<button class="tag-add ai" type="button" data-tagmenu="${d.placa}" title="Editar tags" aria-label="Editar tags de ${d.placa}">${ic("tag")}</button></div>`;
     const pills = (d.tags || []).map((k => {
       const t = TAG_OPCOES[k];
       if (!t) return "";
@@ -5078,8 +5097,8 @@ async function __iniciarAppComDados(__payload) {
     return mottuMarkCache;
   }
   function rowHTML(d, i) {
-    const geral = !carteiraAtual(), a = analistaDaUf[d.uf], open = state.expandedPlaca === d.placa;
-    return `<tr class="row ai p-${d.prioridade} ${open ? "open" : ""} ${puxDe(d.placa) && !supAtual() ? "puxada" : ""}" data-placa="${d.placa}" draggable="true" aria-expanded="${open}" style="animation-delay:${Math.min(i, 12) * 30}ms">\n    <td>${plateHTML(d)}${notaSlotHTML(d.placa)}</td>\n    ${geral ? `<td class="c-analista">${ehMx(d) ? `<span class="who-mini" title="México"><span class="av mx">${BANDEIRA_MX}</span></span>` : a ? `<span class="who-mini" style="--ac:${a.cor}" title="${a.nome}"><span class="av">${a.ini}</span></span>` : `<span class="sinal-off">—</span>`}</td>` : ""}\n    <td>${prioHTML(d)}</td><td>${semAtuacaoHTML(d)}</td><td>${inadHTML(d)}</td>\n    <td>${gpsAtivoHTML(d)}</td><td>${pingHTML(d)}</td><td>${sinaisHTML(d)}</td><td>${tagsHTML(d)}</td>\n    <td class="c-caret">${ic("chevRight")}</td>\n  </tr>${open ? detailHTML(d, "in done") : ""}`;
+    const geral = !carteiraAtual(), a = analistaDaUf[d.uf], open = state.expandedPlaca === d.placa, xx = puxDe(d.placa), px = !supAtual() && xx;
+    return `<tr class="row ai p-${d.prioridade} ${open ? "open" : ""} ${px ? "puxada" : ""} ${xx ? "sup-cor" : ""}" data-placa="${d.placa}" draggable="true" aria-expanded="${open}" style="animation-delay:${Math.min(i, 12) * 30}ms${xx ? `;--sc:${xx.s.cor}` : ""}">\n    <td>${plateHTML(d)}${notaSlotHTML(d.placa)}</td>\n    ${geral ? `<td class="c-analista">${ehMx(d) ? `<span class="who-mini" title="México"><span class="av mx">${BANDEIRA_MX}</span></span>` : a ? `<span class="who-mini" style="--ac:${a.cor}" title="${a.nome}"><span class="av">${a.ini}</span></span>` : `<span class="sinal-off">—</span>`}</td>` : ""}\n    ${px ? `<td colspan="3" class="pux-td">${cortinaHTML(d, px)}</td>` : `<td>${prioHTML(d)}</td><td>${semAtuacaoHTML(d)}</td><td>${inadHTML(d)}</td>`}\n    <td>${gpsAtivoHTML(d)}</td><td>${pingHTML(d)}</td><td>${sinaisHTML(d)}</td><td>${tagsHTML(d)}</td>\n    <td class="c-caret">${ic("chevRight")}</td>\n  </tr>${open ? detailHTML(d, "in done") : ""}`;
   }
   function renderTable() {
     const base = escopo(), lista = ordenar(filtrar(base));
