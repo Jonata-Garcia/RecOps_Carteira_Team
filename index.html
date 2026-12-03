@@ -3890,9 +3890,23 @@ async function __iniciarAppComDados(__payload) {
     const t = Date.parse(x.quando || `${x.data_evento}T23:59:59-03:00`);
     return Number.isFinite(t) && t >= Date.parse(e.em) - 864e5 ? { e, s: { data: x.data_evento, quando: x.quando, motivo: x.motivo, motivo_label: x.motivo_label, recuperada_por: null, local: true } } : null;
   }
+  function ufDoEnvio(placa, e) {
+    const ok = u => typeof u === "string" && u.trim() ? u.trim().toUpperCase() : null;
+    const hist = typeof SAIDAS_150_MES !== "undefined" && Array.isArray(SAIDAS_150_MES) ? SAIDAS_150_MES : [];
+    const achou = l => (l.find((x => x && x.placa === placa && ok(x.uf))) || {}).uf;
+    return ok(e && e.uf) || ok(e && e.saida && e.saida.uf) || ok((DATA_BY_PLACA[placa] || {}).uf) || ok(achou(SAIDAS)) || ok(achou(hist)) || ok(achou(ENTRADAS)) || null;
+  }
+  function avisoDaCarteira(placa, e) {
+    const sp = supAtual();
+    if (sp) return doSup(placa, sp);
+    const a = carteiraAtual();
+    if (!a) return true;
+    const uf = ufDoEnvio(placa, e);
+    return !!uf && a.ufs.includes(uf);
+  }
   function avisosPendentes() {
     const out = [];
-    for (const placa of Object.keys(ENVIOS)) { const v = envioSaida(placa); if (v && !v.e.avisado) out.push({ placa, ...v }); }
+    for (const placa of Object.keys(ENVIOS)) { const v = envioSaida(placa); if (v && !v.e.avisado && avisoDaCarteira(placa, v.e)) out.push({ placa, ...v }); }
     return out.sort(((a, b) => String(b.s.data || "").localeCompare(String(a.s.data || ""))));
   }
   function saidaQuem(e, s) {
@@ -6240,7 +6254,7 @@ async function __iniciarAppComDados(__payload) {
       }
       if (mp.dest !== "nenhuma") {
         btn.textContent = "Registrando envio…";
-        const j = await enviosOp({ op: "enviar", empresa: mp.dest, placas: lista.map((d => d.placa)) });
+        const j = await enviosOp({ op: "enviar", empresa: mp.dest, placas: lista.map((d => d.placa)), ufs: Object.fromEntries(lista.filter((d => d.uf)).map((d => [ d.placa, d.uf ]))) });
         foraTrava = (j.recusadas || []).map((r => r.placa));
         enviosRecebidos(j.envios, lista.map((d => d.placa)).filter((p => !foraTrava.includes(p))));
         lista = lista.filter((d => !foraTrava.includes(d.placa)));
