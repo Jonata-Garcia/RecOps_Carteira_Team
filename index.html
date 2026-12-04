@@ -1283,12 +1283,12 @@ tr.row.puxada > td:not(.pux-td):not(:has(.tags)) > *{ opacity:.35; filter:graysc
 tr.row.puxada .tags-pux > :not(.sup-volta):not(.sup-bt){ opacity:.45; filter:grayscale(.5); }
 tr.row.puxada:hover > td:not(.pux-td):not(:has(.tags)) > *{ opacity:.7; filter:grayscale(.2); }
 tr.row.puxada > td.pux-td{ padding-top:8px; padding-bottom:8px; }
-.cortina{ display:flex; align-items:center; gap:12px; min-height:56px; padding:8px 14px; border-radius:14px; background:linear-gradient(90deg, color-mix(in srgb, var(--sc) 8%, rgba(12,14,13,.55)), color-mix(in srgb, var(--sc) 18%, rgba(12,14,13,.8))); border:1px solid color-mix(in srgb, var(--sc) 45%, transparent); font-family:var(--font-body); color:#fff; }
+.cortina{ display:grid; grid-template-columns:34px minmax(0,1fr); align-items:center; column-gap:12px; row-gap:7px; min-height:56px; padding:9px 14px; border-radius:14px; background:linear-gradient(90deg, color-mix(in srgb, var(--sc) 8%, rgba(12,14,13,.55)), color-mix(in srgb, var(--sc) 18%, rgba(12,14,13,.8))); border:1px solid color-mix(in srgb, var(--sc) 45%, transparent); font-family:var(--font-body); color:#fff; }
 .cortina .av{ display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--sc); color:#06121A; font-weight:800; font-size:12px; flex:none; }
 .ct-tx{ display:flex; flex-direction:column; min-width:0; }
-.ct-tx b{ font-size:13.5px; font-weight:700; white-space:nowrap; }
-.ct-tx small{ font-size:11.5px; color:rgba(255,255,255,.6); white-space:nowrap; }
-.ct-tags{ display:flex; flex-wrap:wrap; gap:5px; margin-left:auto; }
+.ct-tx b{ font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ct-tx small{ font-size:11.5px; color:rgba(255,255,255,.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ct-tags{ grid-column:2; display:flex; flex-wrap:wrap; gap:5px; }
 .ct-tag{ display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:7px; background:rgba(255,255,255,.08); font-size:11px; color:rgba(255,255,255,.8); white-space:nowrap; }
 .tags-pux .sup-volta{ border-color:color-mix(in srgb, var(--sc) 70%, transparent); }
 .cs-sup-b{ margin-left:6px; padding:1px 7px; border-radius:7px; background:color-mix(in srgb, var(--ac) 18%, transparent); color:var(--ac); font-size:10px; font-style:normal; font-weight:800; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; }
@@ -2131,6 +2131,7 @@ const I18N_D = {
 "Descer": "Bajar",
 "Nome do arquivo": "Nombre del archivo",
 "Moto com terceiro?": "¿Moto con tercero?",
+"Tem B.O.?": "¿Tiene denuncia (B.O.)?",
 "Foto do locatário": "Foto del arrendatario",
 "Ver foto": "Ver foto",
 "CPF": "CPF",
@@ -2274,6 +2275,7 @@ const R = [
   [/^(.+) está tratando esta placa\. Se confirmar, ela sai da carteira do (.+) e vem para a sua\.$/, m => `${m[1]} está tratando esta placa. Si confirmas, sale de la cartera de ${m[2]} y pasa a la tuya.`],
   [/^(.+) está tratando esta placa\. Se você confirmar, ela sai da carteira do (.+) e volta a ficar ativa na sua\. (.+) vê que a placa voltou para você\.$/, m => `${m[1]} está tratando esta placa. Si confirmas, sale de la cartera de ${m[2]} y vuelve a estar activa en la tuya. ${m[3]} verá que la placa volvió contigo.`],
   [/^Nenhuma placa com “(.+)” neste filtro$/, m => `Ninguna placa con “${m[1]}” en este filtro`],
+  [/^Sim \((\d\d\/\d\d\/\d{4})\)$/, m => `Sí (${m[1]})`],
   [/^(Hoje|Ontem) (\d\d:\d\d)$/, m => `${m[1] === "Hoje" ? "Hoy" : "Ayer"} ${m[2]}`],
   [/^No relatório do dia de (.+)$/, m => `En el informe del día de ${m[1]}`],
   [/^(\d+) sugestão\(ões\)$/, m => `${m[1]} ${m[1] === "1" ? "sugerencia" : "sugerencias"}`],
@@ -6086,6 +6088,7 @@ async function __iniciarAppComDados(__payload) {
     { k: "filial", l: "Filial", w: 24, get: d => (LOCATARIO_INFO[d.placa] || [])[1] || "" },
     { k: "uf", l: "UF", w: 7, get: d => d.uf || "" },
     { k: "terceiro", l: "Moto com terceiro?", w: 12, get: d => (d.tags || []).includes("com_terceiro") ? "Sim" : "Não" },
+    { k: "bo", l: "Tem B.O.?", w: 18, get: d => { const b = BO_FURTO_BY_PLACA[d.placa]; if (!b) return "Não"; const dt = fmtDataHora(b.data); return dt && dt !== "—" ? `Sim (${dt.slice(0, 10)})` : "Sim"; } },
     { k: "foto", l: "Foto do locatário", w: 14, get: d => { const f = LOCATARIO_FOTO_BY_PLACA[d.placa]; return f && f.url ? { text: "Ver foto", link: f.url } : ""; } },
     { k: "locatario", l: "Locatário", w: 30, get: d => (LOCATARIO_INFO[d.placa] || [])[0] || "" },
     { k: "cpf", l: "CPF", w: 17, get: d => (LOCATARIO_CONTATO_BY_PLACA[d.placa] || {}).cpf || "" },
