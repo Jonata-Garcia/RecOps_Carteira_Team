@@ -3924,11 +3924,13 @@ async function __iniciarAppComDados(__payload) {
     for (const placa of Object.keys(ENVIOS)) { const v = envioSaida(placa); if (v && !v.e.avisado && avisoDaCarteira(placa, v.e)) out.push({ placa, ...v }); }
     return out.sort(((a, b) => String(b.s.data || "").localeCompare(String(a.s.data || ""))));
   }
+  const motivoSaida = s => s.motivo === "150dias" && String(s.data || "") >= REGRA120_DESDE && !ehMxUf(String(s.uf || "")) ? "120dias" : s.motivo;
   function saidaQuem(e, s) {
     const nome = EMPRESA_NOME[e.empresa], por = s.recuperada_por;
     if (s.motivo === "recuperada") return por ? por.empresa === e.empresa ? `recuperada pela própria ${nome}` : `recuperada por ${por.nome}${por.desfecho === "pago" ? " (pagamento)" : ""}` : "recuperada sem acionamento de apoio";
     if (por && por.desfecho === "pago") return `pagou no acionamento de ${por.empresa === e.empresa ? nome : por.nome}`;
-    return s.motivo === "120dias" ? "passou para o time de Pós Ocorrência (121 dias)" : s.motivo === "150dias" ? "saiu por 150 dias de inadimplência" : `saiu da carteira · ${s.motivo_label || "mudança de situação"}`;
+    const mot = motivoSaida(s);
+    return mot === "120dias" ? "passou para o time de Pós Ocorrência (121 dias)" : mot === "150dias" ? "saiu por 150 dias de inadimplência" : `saiu da carteira · ${s.motivo_label || "mudança de situação"}`;
   }
   function saidaParaEmpresa(s) {
     const dia = ddmmIso(s.data);
