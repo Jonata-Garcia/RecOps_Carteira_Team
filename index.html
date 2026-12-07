@@ -239,6 +239,17 @@ main{ max-width:1520px; margin:0 auto; padding:28px 28px 110px; }
 .ov-k.zero b{ color:var(--text-faint); }
 .ov-k em{ font-style:normal; font-size:10.5px; line-height:1.25; color:var(--text-muted); }
 .ov-empty{ font-size:12px; color:var(--text-faint); }
+.ov-meta{ --mc:var(--ac); display:flex; flex-direction:column; gap:7px; margin-top:auto; padding:11px 12px 10px; border-radius:12px; background:linear-gradient(135deg, color-mix(in srgb, var(--mc) 17%, transparent), color-mix(in srgb, var(--mc) 4%, transparent)); border:1px solid color-mix(in srgb, var(--mc) 42%, transparent); box-shadow:0 0 24px -12px var(--mc); }
+.ov-meta.ok{ --mc:#FFC940; }
+.om-h{ display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
+.om-l{ display:inline-flex; align-items:center; gap:5px; min-width:0; font-family:var(--font-display); font-style:italic; font-weight:700; font-size:10.5px; letter-spacing:.5px; text-transform:uppercase; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.om-l .li{ color:var(--mc); }
+.om-p{ font-family:var(--font-display); font-style:italic; font-weight:800; font-size:30px; line-height:.85; padding-right:.06em; color:var(--mc); text-shadow:0 0 18px color-mix(in srgb, var(--mc) 45%, transparent); }
+.om-bar{ position:relative; height:10px; border-radius:99px; background:color-mix(in srgb, var(--mc) 12%, rgba(255,255,255,.06)); }
+.om-bar i{ position:absolute; inset:0 auto 0 0; width:var(--p); border-radius:inherit; background:linear-gradient(90deg, color-mix(in srgb, var(--mc) 50%, #000), var(--mc)); box-shadow:0 0 12px color-mix(in srgb, var(--mc) 60%, transparent); transition:width .8s var(--ease); }
+.om-bar u{ position:absolute; top:-3px; bottom:-3px; left:var(--r); width:2px; margin-left:-1px; border-radius:2px; background:var(--text-primary); opacity:.65; }
+.om-f{ display:flex; justify-content:space-between; gap:8px; font-size:11px; color:var(--text-muted); white-space:nowrap; }
+.om-f b{ color:var(--text-primary); font-weight:700; }
 
 .kpis{ display:grid; grid-template-columns:1.3fr repeat(3, 1fr) 1.3fr; gap:14px; margin-bottom:18px; }
 .kpi{ position:relative; display:flex; flex-direction:column; gap:14px; padding:18px; text-align:left; cursor:pointer; overflow:hidden; animation:rise .45s var(--ease) both; transition:border-color .2s, box-shadow .2s, transform .2s var(--ease); }
@@ -1779,6 +1790,8 @@ const I18N_D = {
 "Motos com ping do rastreador nas últimas 48h": "Motos con ping del rastreador en las últimas 48h",
 "Placas com FaceMatch sem sucesso pendente de revisão": "Placas con FaceMatch fallido pendiente de revisión",
 "Placas que entraram na carteira desde o dia 1º": "Placas que entraron a la cartera desde el día 1",
+"Meta do mês": "Meta del mes",
+"Meta batida": "Meta cumplida",
 "Placas que saíram por recuperação ou mudança de situação desde o dia 1º": "Placas que salieron por recuperación o cambio de situación desde el día 1",
 "Placas que completaram 150 dias e saíram da carteira desde o dia 1º": "Placas que cumplieron 150 días y salieron de la cartera desde el día 1",
 "Mês": "Mes",
@@ -2267,6 +2280,11 @@ const R = [
   [/^(.+) · (\d+) placas? \(você\)$/, m => `${m[1]} · ${m[2]} ${m[2] === "1" ? "placa" : "placas"} (tú)`],
   [/^Relatório de hoje · (.+)$/, m => `Informe de hoy · ${T(m[1])}`],
   [/^atualizado (\d\d:\d\d)$/, m => `actualizado ${m[1]}`],
+  [/^de (\d+) recuperadas$/, m => `de ${m[1]} recuperadas`],
+  [/^faltam (\d+)$/, m => `faltan ${m[1]}`],
+  [/^perdidas \((\d+)d\)$/, m => `perdidas (${m[1]}d)`],
+  [/^Placas que passaram de (\d+) dias e foram para Pós Ocorrência desde o dia 1º$/, m => `Placas que pasaron de ${m[1]} días y fueron a Pós Ocorrência desde el día 1`],
+  [/^Motos recuperadas no mês \(regularizada, apreendida, recolhida, acionada e recuperada\) · meta (\d+) · ritmo esperado até hoje: (\d+)$/, m => `Motos recuperadas en el mes (regularizada, decomisada, recogida, accionada y recuperada) · meta ${m[1]} · ritmo esperado hasta hoy: ${m[2]}`],
   [/^Saíram — limite de dias \(BR (\d+) · MX (\d+)\)$/, m => `Salieron — límite de días (BR ${m[1]} · MX ${m[2]})`],
   [/^📌 Nova regra · RecOps até (\d+) dias$/, m => `📌 Nueva regla · RecOps hasta ${m[1]} días`],
   [/^Placas com (\d+)–(\d+) dias \(com (\d+) passam para o time de Pós Ocorrência, no Brasil e no México\)(?: · (\d+)% do total)?$/, m => `Placas con ${m[1]}–${m[2]} días (con ${m[3]} pasan al equipo de Pós Ocorrência, en Brasil y México)${m[4] ? ` · ${m[4]}% del total` : ""}`],
@@ -2783,6 +2801,7 @@ async function __iniciarAppComDados(__payload) {
   };
   const ICONS = {
     search: `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
+    target: `<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>`,
     x: `<path d="M18 6 6 18M6 6l12 12"/>`,
     lock: `<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>`,
     alertTriangle: `<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>`,
@@ -4968,8 +4987,24 @@ async function __iniciarAppComDados(__payload) {
         const k = l.filter((d => d.uf === u)).length;
         const on = ufsSelDe(a).includes(u);
         return `<button type="button" class="ov-uf ${k ? "" : "no"} ${on ? "sel" : "off"}" data-uf-sel="${u}" data-ov-id="${a.id}" aria-pressed="${on}" title="${k ? `${k} placa${k > 1 ? "s" : ""}` : "sem placas neste snapshot"}">${u}</button>`;
-      })).join("")}</div></div></div>\n      <div class="ov-corpo">${ovCorpoHTML(a)}</div>\n    </div>`;
+      })).join("")}</div></div></div>\n      <div class="ov-corpo">${ovCorpoHTML(a)}</div>${metaRecHTML(a)}\n    </div>`;
     })).join("");
+  }
+  const META_RECUPERACAO = 44;
+  function metaRecHTML(a) {
+    const fm = typeof FLUXO_MES !== "undefined" ? FLUXO_MES : null;
+    if (!fm || !fm.rec || !fm.porUf) return "";
+    let n = 0;
+    for (const [u, v] of Object.entries(fm.porUf)) if (a.mx ? ehMxUf(u) : a.ufs.includes(u)) n += (v || [])[3] || 0;
+    const M = META_RECUPERACAO, p = Math.round(n / M * 100), ok = n >= M;
+    const ini = String(fm.inicio || ""), hoje = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+    const diasMes = new Date(+ini.slice(0, 4), +ini.slice(5, 7), 0).getDate();
+    const ritmo = hoje.slice(0, 7) === ini.slice(0, 7) ? Math.min(100, +hoje.slice(8, 10) / diasMes * 100) : 100, esp = Math.round(M * ritmo / 100);
+    return `<div class="ov-meta ${ok ? "ok" : ""}" style="--p:${Math.min(p, 100)}%;--r:${ritmo}%" title="Motos recuperadas no mês (regularizada, apreendida, recolhida, acionada e recuperada) · meta ${M} · ritmo esperado até hoje: ${esp}">
+      <div class="om-h"><span class="om-l">${ic("target")}Meta do mês</span><b class="om-p tnum">${p}%</b></div>
+      <div class="om-bar"><i></i><u></u></div>
+      <div class="om-f"><span><b class="tnum">${n}</b> de ${M} recuperadas</span><span>${ok ? "Meta batida" : `faltam ${M - n}`}</span></div>
+    </div>`;
   }
   const MESES_PT = [ "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro" ];
   function fluxoMesHTML(ufs) {
@@ -4982,7 +5017,7 @@ async function __iniciarAppComDados(__payload) {
     }
     const ini = String(fm.inicio || ""), mes = MESES_PT[+ini.slice(5, 7) - 1] || "Mês";
     const row = (cor, icon, val, rot, dica) => `<div class="fx-r" style="--fc:${cor}" title="${dica}"><i>${icon}</i><b class="tnum">${val}</b><span>${rot}</span></div>`;
-    return `<div class="fx"><div class="fx-h">${mes} · desde ${ini.slice(8, 10)}/${ini.slice(5, 7)}</div>\n    ${row("#FF5449", "↑", `+${s[0]}`, "entraram", "Placas que entraram na carteira desde o dia 1º")}\n    ${row("#00C853", "↓", `−${s[1]}`, "retiradas", "Placas que saíram por recuperação ou mudança de situação desde o dia 1º")}\n    ${row("#FF9F40", "⏱", `${s[2]}`, "perdidas (150d)", "Placas que completaram 150 dias e saíram da carteira desde o dia 1º")}</div>`;
+    return `<div class="fx"><div class="fx-h">${mes} · desde ${ini.slice(8, 10)}/${ini.slice(5, 7)}</div>\n    ${row("#FF5449", "↑", `+${s[0]}`, "entraram", "Placas que entraram na carteira desde o dia 1º")}\n    ${row("#00C853", "↓", `−${s[1]}`, "retiradas", "Placas que saíram por recuperação ou mudança de situação desde o dia 1º")}\n    ${row("#FF9F40", "⏱", `${s[2]}`, `perdidas (${rotLimite()}d)`, regra120() ? `Placas que passaram de ${LIMITE_BR} dias e foram para Pós Ocorrência desde o dia 1º` : "Placas que completaram 150 dias e saíram da carteira desde o dia 1º")}</div>`;
   }
   function renderKpis() {
     const l = escopo(), t = l.length, n = p => l.filter((d => d.prioridade === p)).length, nat = l.filter((d => d.ainda_nao_atuada)).length;
