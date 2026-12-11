@@ -2293,6 +2293,7 @@ const R = [
   [/^faltam (\d+)$/, m => `faltan ${m[1]}`],
   [/^perdidas \((\d+)d\)$/, m => `perdidas (${m[1]}d)`],
   [/^passadas \(\+(\d+)d\)$/, m => `pasadas (+${m[1]}d)`],
+  [/^Brasil · até (\d+) dias$/, m => `Brasil · hasta ${m[1]} días`],
   [/^Saíram — \+(\d+) dias$/, m => `Salieron — +${m[1]} días`],
   [/^\+(\d+) dias$/, m => `+${m[1]} días`],
   [/^Passaram para o analista da região · histórico de (.+)$/, m => `Pasaron al analista de la región · historial de ${m[1]}`],
@@ -4538,11 +4539,11 @@ async function __iniciarAppComDados(__payload) {
     } ].concat(ANALISTAS.map((a => ({
       ...a,
       n: DATA.filter((d => naCarteira(a, d))).length,
-      sub: a.ufs.length > 3 ? `${a.ufs.slice(0, 3).join(", ")} +${a.ufs.length - 3}` : a.ufs.join(", ")
+      sub: a.ateDias ? `Brasil · até ${a.ateDias} dias` : a.ufs.length > 3 ? `${a.ufs.slice(0, 3).join(", ")} +${a.ufs.length - 3}` : a.ufs.join(", ")
     }))));
     for (const sp of SUPS) tabs.push({ ...sp, nome: sp.curto, n: DATA.filter((d => doSup(d.placa, sp))).length, sub: "Placas puxadas de qualquer carteira", sup: true });
     const at = tabs.find((t => t.id === state.carteira)) || tabs[0];
-    $("#hubNav").innerHTML = `<button class="cs-btn" type="button" aria-haspopup="true" style="--ac:${at.cor}" title="${at.sup ? "Carteira do supervisor" : at.ufs ? at.ufs.join(", ") : "Todas as UFs"}"><span class="av">${at.ini}</span><span class="cs-tx"><small>Carteira</small><b>${esc(at.nome)}<em><b class="${at.n ? "" : "zero"}">${at.n}</b> placas</em></b></span>${ic("chevDown", "cs-ch")}</button>
+    $("#hubNav").innerHTML = `<button class="cs-btn" type="button" aria-haspopup="true" style="--ac:${at.cor}" title="${at.sup ? "Carteira do supervisor" : at.ateDias ? `Brasil · até ${at.ateDias} dias` : at.ufs ? at.ufs.join(", ") : "Todas as UFs"}"><span class="av">${at.ini}</span><span class="cs-tx"><small>Carteira</small><b>${esc(at.nome)}<em><b class="${at.n ? "" : "zero"}">${at.n}</b> placas</em></b></span>${ic("chevDown", "cs-ch")}</button>
       <div class="cs-menu" role="menu"><div class="cs-in"><div class="cs-hd">Trocar de carteira</div>${tabs.map(((t, k) => `${k === 1 ? `<div class="cs-sep"></div>` : ""}${t.sup && !tabs[k - 1].sup ? `<div class="cs-sep"></div><div class="cs-hd">Carteiras dos supervisores</div>` : ""}<a class="cs-op ${t.sup ? "cs-sup" : ""}" role="menuitem" href="#/${t.id}" style="--ac:${t.cor}" ${state.carteira === t.id ? `aria-current="page"` : ""}><span class="av">${t.ini}</span><span class="cs-op-t"><b>${esc(t.nome)}${t.sup ? `<i class="cs-sup-b">supervisor</i>` : ""}</b><span>${esc(t.sub)}</span></span><b class="cs-n ${t.n ? "" : "zero"}">${t.n}</b></a>`)).join("")}</div></div>`;
     renderMe();
   }
@@ -5253,7 +5254,7 @@ async function __iniciarAppComDados(__payload) {
     empty.hidden = lista.length > 0;
     if (!lista.length) {
       const a = carteiraAtual(), sp = supAtual();
-      empty.innerHTML = base.length === 0 && sp ? `${ic("inbox")}<b>Nenhuma placa com ${esc(sp.curto)}</b>As placas que ${esc(sp.curto)} puxar de qualquer carteira aparecem aqui.` : base.length === 0 && a ? `${ic("inbox")}<b>Carteira vazia neste snapshot</b>Nenhuma placa de ${a.ufs.join(", ")} nos dados atuais — elas aparecem aqui no próximo refresh.` : `${ic("search")}<b>Nenhuma placa para esses filtros</b><button class="link-btn" type="button" data-action="clear">Limpar filtros</button>`;
+      empty.innerHTML = base.length === 0 && sp ? `${ic("inbox")}<b>Nenhuma placa com ${esc(sp.curto)}</b>As placas que ${esc(sp.curto)} puxar de qualquer carteira aparecem aqui.` : base.length === 0 && a ? `${ic("inbox")}<b>Carteira vazia neste snapshot</b>Nenhuma placa ${a.ateDias ? `do Brasil com até ${a.ateDias} dias` : `de ${a.ufs.join(", ")}`} nos dados atuais — elas aparecem aqui no próximo refresh.` : `${ic("search")}<b>Nenhuma placa para esses filtros</b><button class="link-btn" type="button" data-action="clear">Limpar filtros</button>`;
     }
   }
   function detailHTML(d, estado = "") {
