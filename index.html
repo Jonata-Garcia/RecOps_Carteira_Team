@@ -4149,15 +4149,76 @@ async function __iniciarAppComDados(__payload) {
     if (!j) throw new Error("n8n respondeu sem JSON");
     return j;
   }
-  async function relOp(corpo) {
-    for (let t = 0; t < 4; t++) {
-      const j = await relApi({ data: REL.data, ...corpo });
-      if (j.ok) { if (j.data === REL.data) REL.relatorios = j.relatorios || {}; relIndexar(); relRender(); return j; }
-      if (!j.conflito) throw new Error(j.erro || "resposta inválida");
-      await new Promise((r => setTimeout(r, 250 + Math.random() * 500 * (t + 1))));
+  const REL_FILA = { fila: [], voando: null, rodando: false, erro: null, salvo: false, timer: null };
+  const relEspera = ms => new Promise((r => setTimeout(r, ms)));
+  function relAplicaLocal(p) {
+    if (p.data !== REL.data) return;
+    const r = REL.relatorios[p.analista] = REL.relatorios[p.analista] || { itens: {}, dispensados: [] };
+    r.itens = r.itens || {}; r.dispensados = Array.isArray(r.dispensados) ? r.dispensados : [];
+    if (p.op === "salvar") {
+      const c = p.campos || {}, it = r.itens[p.placa] || { origem: c.origem || "manual", add_em: p.em };
+      for (const k of [ "empresa", "status", "texto", "dias" ]) if (k in c) it[k] = c[k];
+      it.editado_em = p.em;
+      r.itens[p.placa] = it;
+      r.dispensados = r.dispensados.filter((x => x !== p.placa));
+    } else {
+      if (p.op === "remover") delete r.itens[p.placa];
+      if (!r.dispensados.includes(p.placa)) r.dispensados.push(p.placa);
     }
-    throw new Error("conflito ao gravar");
   }
+  const relReaplica = () => { for (const q of REL_FILA.voando ? [ REL_FILA.voando, ...REL_FILA.fila ] : REL_FILA.fila) relAplicaLocal(q); };
+  function relSalvoPinta() {
+    const s = document.querySelector("[data-rel-salvo]");
+    if (!s) return;
+    const pend = REL_FILA.fila.length || REL_FILA.voando;
+    if (pend && REL_FILA.erro && !REL_FILA.rodando) s.textContent = `Não salvou ainda (${REL_FILA.erro}) · tentando de novo sozinho`;
+    else if (pend) s.textContent = "Salvando…";
+    else if (REL_FILA.salvo) s.innerHTML = `${ic("check")}Salvo`;
+    else s.textContent = "";
+  }
+  function relEnfileira(op, analista, placa, campos = {}, opc = {}) {
+    const k = `${REL.data}|${analista}|${placa}`, ult = [ ...REL_FILA.fila ].reverse().find((q => q.k === k));
+    const p = { k, op, data: REL.data, analista, placa, em: new Date().toISOString(), campos: op === "salvar" ? { ...campos } : null };
+    if (op === "salvar" && ult && ult.op === "salvar") Object.assign(ult.campos, campos); else REL_FILA.fila.push(p);
+    relAplicaLocal(p);
+    if (opc.pinta !== false) { relIndexar(); relRender(); }
+    relSalvoPinta();
+    clearTimeout(REL_FILA.timer);
+    if (!REL_FILA.rodando) REL_FILA.timer = setTimeout(relDrena, opc.espera || 0);
+  }
+  async function relDrena() {
+    clearTimeout(REL_FILA.timer); REL_FILA.timer = null;
+    if (REL_FILA.rodando) return;
+    REL_FILA.rodando = true; relSalvoPinta();
+    while (REL_FILA.fila.length) {
+      const p = REL_FILA.voando = REL_FILA.fila.shift();
+      let j = null, erro = null;
+      for (let t = 0; t < 6; t++) {
+        try {
+          j = await relApi({ op: p.op, data: p.data, analista: p.analista, placa: p.placa, ...(p.campos ? { campos: p.campos } : {}) });
+          if (j.ok || !j.conflito) break;
+        } catch (err) { j = null; erro = err; if (/senha|inativo/.test(err.message)) break; }
+        await relEspera(300 + Math.random() * 600 * (t + 1));
+      }
+      REL_FILA.voando = null;
+      if (j && j.ok) {
+        REL_FILA.erro = null; REL_FILA.salvo = true;
+        if (j.data === REL.data && j.relatorios) { REL.relatorios = j.relatorios; relReaplica(); }
+      } else if (j && !j.conflito) {
+        toast(`Não salvou ${p.placa}: ${j.erro || "resposta inválida"}`);
+        if (j.data === REL.data && j.relatorios) { REL.relatorios = j.relatorios; relReaplica(); }
+      } else {
+        REL_FILA.erro = erro ? erro.message : "muita gente salvando ao mesmo tempo";
+        REL_FILA.fila.unshift(p);
+        break;
+      }
+      relIndexar(); relRender(); relSalvoPinta();
+    }
+    REL_FILA.rodando = false;
+    if (REL_FILA.fila.length) REL_FILA.timer = setTimeout(relDrena, 15e3);
+    relIndexar(); relRender(); relSalvoPinta();
+  }
+  window.addEventListener("beforeunload", (e => { if (REL_FILA.fila.length || REL_FILA.voando) { e.preventDefault(); e.returnValue = ""; } }));
   async function relCarregar(data = relHoje()) {
     if (typeof __WEBHOOK_URL === "undefined" || !__senhaAtual) return;
     REL.carregando = true; REL.erro = null; relRender();
@@ -4165,6 +4226,7 @@ async function __iniciarAppComDados(__payload) {
       const j = await relApi({ op: "listar", data });
       if (!j.ok) throw new Error(j.erro || "resposta inválida");
       REL = { ...REL, data: j.data, relatorios: j.relatorios || {}, auto: j.auto || {}, sugestoes: j.sugestoes || {}, erro_bq: j.erro_bq || null, carregado_em: Date.now() };
+      relReaplica();
     } catch (err) { REL.erro = err.message; console.error("[carteira] relatório:", err); }
     REL.carregando = false;
     relIndexar(); relRender();
@@ -4221,8 +4283,9 @@ async function __iniciarAppComDados(__payload) {
     if (!eu) { relAbrirPainel(true); toast("Escolha quem é você para montar o relatório"); return; }
     if (REL.data !== relHoje()) await relCarregar(relHoje());
     if (relTem(eu, placa)) { relAbrirPainel(true); toast(`${placa} já está no seu relatório de hoje`); return; }
-    try { await relOp({ op: "salvar", analista: eu, placa, campos: { origem: "manual", ...campos } }); toast(`${placa} adicionada ao relatório do dia`); if (typeof renderTable === "function") renderTable(); }
-    catch (err) { toast(`Não deu para adicionar: ${err.message}`); }
+    relEnfileira("salvar", eu, placa, { origem: "manual", ...campos });
+    toast(`${placa} adicionada ao relatório do dia`);
+    if (typeof renderTable === "function") renderTable();
   }
   const relBotaoHTML = d => { const eu = relEu(), tem = eu && relTem(eu, d.placa); return `<button class="btn act ai rel-act ${tem ? "rel-on" : ""}" style="--ac:#F5B94A;--af:#FFC861" type="button" data-action="rel-add" data-placa="${d.placa}">${ic(tem ? "check" : "plus")}${tem ? "No relatório do dia" : "Relatório do dia"}</button>`; };
   const relIdsVer = () => relVer === "todos" ? REL_ANALISTAS.map((a => a.id)) : [ relVer ];
@@ -4291,6 +4354,7 @@ async function __iniciarAppComDados(__payload) {
     const pos = l.findIndex((y => y.id === id && y.i.placa === i.placa)) + 1;
     foot.innerHTML = `<span>${pos} de ${l.length}</span><span class="rel-salvo" data-rel-salvo></span>${ro ? "" : `<button type="button" class="rw-rm" data-rel-tirar="${i.placa}">${relTirar === i.placa ? "Confirmar: tirar do relatório" : "Tirar do relatório"}</button>`}<button type="button" class="rv-b soft" data-rel-prox>Próxima ${ic("chevRight")}</button>`;
     const tx = body.querySelector(".rw-tx"); if (tx) relAutoAltura(tx);
+    relSalvoPinta();
   }
   const relAutoAltura = tx => { tx.style.height = "auto"; tx.style.height = Math.max(220, tx.scrollHeight + 2) + "px"; };
   function relMover(passo, pendente = false) {
@@ -4305,34 +4369,18 @@ async function __iniciarAppComDados(__payload) {
     const on = document.querySelector(".rw-it.on"); if (on) on.scrollIntoView({ block: "nearest" });
   }
   function relTelaPreview() { if (relAba === "previa") relTelaCorpo(); }
-  const relTimers = {};
   function relCampoMudou(el) {
     const card = el.closest("[data-rel-card]"), placa = card.dataset.relCard, eu = relEu();
     if (!eu || card.dataset.relDono !== eu) return;
     const k = el.dataset.relCampo, v = el.value, val = k === "dias" ? (v === "" ? null : Number(v)) : v;
-    const r = REL.relatorios[eu] = REL.relatorios[eu] || { itens: {}, dispensados: [] };
     const atual = relItens(eu).find((i => i.placa === placa)) || {};
-    r.itens = r.itens || {};
-    r.itens[placa] = { origem: atual.origem || "manual", add_em: atual.ordem && atual.ordem < 9e15 ? new Date(atual.ordem).toISOString() : new Date().toISOString(), ...(r.itens[placa] || {}), [k]: val };
+    relEnfileira("salvar", eu, placa, { origem: atual.origem || "manual", [k]: val }, { pinta: false, espera: k === "texto" ? 700 : 0 });
     if (k === "texto") relAutoAltura(el);
     if (k === "status") { const p = el.closest(".rw-pill"); p.className = `rw-pill st ${relStClasse(v)}`; }
     if (k === "empresa") el.size = Math.max(10, v.length + 1);
     if (k === "dias") el.style.width = `${v.length + 2}ch`;
     relTelaLista();
-    const s = document.querySelector("[data-rel-salvo]");
-    if (s) s.textContent = "Salvando…";
-    clearTimeout(relTimers[placa + k]);
-    relTimers[placa + k] = setTimeout((async () => {
-      try {
-        let j = await relApi({ op: "salvar", data: REL.data, analista: eu, placa, campos: { origem: atual.origem || "manual", [k]: val } });
-        if (!j.ok && j.conflito) { await new Promise((r => setTimeout(r, 400))); j = await relApi({ op: "salvar", data: REL.data, analista: eu, placa, campos: { [k]: val } }); }
-        if (!j.ok) throw new Error(j.erro || "conflito ao gravar");
-        const s2 = document.querySelector("[data-rel-salvo]"); if (s2) s2.innerHTML = `${ic("check")}Salvo agora`;
-        relIndexar();
-        const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b);
-        if (relAberto) document.getElementById("relPanelC").innerHTML = relPainelHTML();
-      } catch (err) { const s2 = document.querySelector("[data-rel-salvo]"); if (s2) s2.textContent = `Não salvou: ${err.message}`; }
-    }), 900);
+    const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b);
   }
   async function relClique(t) {
     if (t.closest("[data-rel-btn]")) { relAbrirPainel(); return true; }
@@ -4346,8 +4394,7 @@ async function __iniciarAppComDados(__payload) {
       const p = tir.dataset.relTirar;
       if (relTirar !== p) { relTirar = p; relRender(); if (document.querySelector(".rw")) relTelaCorpo(); return true; }
       relTirar = null;
-      try { await relOp({ op: "remover", analista: relEu(), placa: p }); toast(`${p} saiu do relatório do dia`); if (document.querySelector(".rw")) { if (relSel && relSel.placa === p) relSel = null; const l = relTodosItens(); if (!relSel && l.length) relSel = { id: l[0].id, placa: l[0].i.placa }; relTelaRender(); } if (typeof renderTable === "function") renderTable(); }
-      catch (err) { toast(`Não deu para tirar: ${err.message}`); }
+      relEnfileira("remover", relEu(), p); toast(`${p} saiu do relatório do dia`); if (document.querySelector(".rw")) { if (relSel && relSel.placa === p) relSel = null; const l = relTodosItens(); if (!relSel && l.length) relSel = { id: l[0].id, placa: l[0].i.placa }; relTelaRender(); } if (typeof renderTable === "function") renderTable();
       return true;
     }
     if (relTirar && t.closest("#relPanel, .rw")) { relTirar = null; relRender(); if (document.querySelector(".rw")) relTelaCorpo(); }
@@ -4359,7 +4406,7 @@ async function __iniciarAppComDados(__payload) {
     const sa = t.closest("[data-rel-sug-add]");
     if (sa) { const p = sa.dataset.relSugAdd, s = (REL.sugestoes[relEu()] || []).find((x => x.placa === p)); await relAdicionar(p, { origem: "sugestao", status: "Tratativa telefônica", texto: s ? s.texto : "" }); if (document.querySelector(".rw")) relTelaRender(); return true; }
     const sx = t.closest("[data-rel-sug-x]");
-    if (sx) { try { await relOp({ op: "dispensar", analista: relEu(), placa: sx.dataset.relSugX }); } catch (err) { toast(`Não deu para dispensar: ${err.message}`); } return true; }
+    if (sx) { relEnfileira("dispensar", relEu(), sx.dataset.relSugX); return true; }
     const sel = t.closest("[data-rel-sel]");
     if (sel) { const [ id, placa ] = sel.dataset.relSel.split("|"); relSel = { id, placa }; relAba = "escrever"; relTirar = null; relTelaRender(); return true; }
     const aba = t.closest("[data-rel-aba]");
