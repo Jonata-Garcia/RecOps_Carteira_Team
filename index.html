@@ -1407,14 +1407,14 @@ tr.row.puxada > td.pux-td{ padding-top:8px; padding-bottom:8px; }
 .btn.act.rel-act{ border-color:rgba(245,185,74,.45); }
 .btn.act.rel-act.rel-on{ border-color:#F5B94A; background:rgba(245,185,74,.1); }
 .rp, .rw{
-  --rv-bg:#0F1311; --rv-s1:#151A17; --rv-s2:#1B211D; --rv-s3:#232A25; --rv-line:rgba(255,255,255,.06); --rv-line2:rgba(255,255,255,.10);
-  --rv-t1:rgba(255,255,255,.92); --rv-t2:rgba(255,255,255,.64); --rv-t3:rgba(255,255,255,.42);
-  --rv-brand:#2BD46A; --rv-brand-soft:rgba(43,212,106,.12); --rv-brand-line:rgba(43,212,106,.28);
+  --rv-bg:#121212; --rv-s1:#171717; --rv-s2:#1E1E1E; --rv-s3:#272727; --rv-line:rgba(255,255,255,.07); --rv-line2:rgba(255,255,255,.12);
+  --rv-t1:#F7F7F7; --rv-t2:#C4C4C4; --rv-t3:#8F8F8F; --rv-ia:#C9A7FF;
+  --rv-brand:#00B131; --rv-brand-soft:rgba(0,177,49,.14); --rv-brand-line:rgba(0,177,49,.40);
   --rv-ok:#5BD08A; --rv-ok-bg:rgba(91,208,138,.10); --rv-bad:#F08A80; --rv-bad-bg:rgba(240,138,128,.10);
   --rv-run:#E8B866; --rv-run-bg:rgba(232,184,102,.10); --rv-tel:#9FA8F5; --rv-tel-bg:rgba(159,168,245,.10); --rv-neu:#B9B9B9; --rv-neu-bg:rgba(255,255,255,.06);
   color:var(--rv-t1); font-family:var(--font-body); letter-spacing:0;
 }
-.rv-pl{ font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight:650; letter-spacing:.02em; font-style:normal; }
+.rv-pl{ font-family:var(--font-display); font-weight:700; font-style:italic; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
 .rv-dot{ width:8px; height:8px; border-radius:50%; flex:none; background:var(--rv-run); }
 .rv-dot.ok{ background:var(--rv-ok); } .rv-dot.bad{ background:var(--rv-bad); } .rv-dot.tel{ background:var(--rv-tel); } .rv-dot.neu{ background:var(--rv-neu); }
 .rv-st{ margin-left:auto; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; color:var(--rv-run); background:var(--rv-run-bg); white-space:nowrap; }
@@ -1521,7 +1521,7 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
 .rp-eu .rv-av{ width:28px; height:28px; cursor:inherit; }
 .rp-eu em{ margin-left:auto; font-style:normal; font-size:11px; color:var(--rv-t3); }
 /* tela modo escrita */
-.modal.rel-modal{ width:min(1380px, 100%); padding:0; overflow:hidden; background:var(--rv-s1, #151A17); border-color:rgba(255,255,255,.10); }
+.modal.rel-modal{ width:min(1380px, 100%); padding:0; overflow:hidden; background:var(--rv-s1, #171717); border-color:rgba(255,255,255,.12); }
 .rw{ display:grid; grid-template-columns:320px minmax(0, 1fr); height:min(860px, calc(100vh - 64px)); }
 .rw-side{ display:flex; flex-direction:column; min-height:0; background:var(--rv-bg); border-right:1px solid var(--rv-line); }
 .rw-sh{ padding:22px 20px 6px; }
@@ -1561,7 +1561,11 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
 .rw-eh h1{ margin:0; font-size:28px; }
 .rw-or{ font-size:12.5px; color:var(--rv-t3); }
 .rw-ia{ font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:6px; border:1px solid var(--rv-line2); color:var(--rv-t2); }
-.rw-ia-btn{ margin-top:14px; }
+.rw-ia-btn{ margin-top:14px; display:inline-flex; align-items:center; gap:8px; }
+.ia-spin{ width:14px; height:14px; flex:none; border-radius:50%; border:2px solid rgba(201,167,255,.25); border-top-color:#C9A7FF; box-shadow:0 0 8px rgba(201,167,255,.45); animation:ia-spin .8s linear infinite; }
+@keyframes ia-spin{ to{ transform:rotate(360deg); } }
+.rw-ia-btn:has(.ia-spin){ opacity:1; color:#C9A7FF; border-color:rgba(201,167,255,.45); background:rgba(201,167,255,.08); cursor:progress; }
+@media (prefers-reduced-motion: reduce){ .ia-spin{ animation-duration:2.4s; } }
 .rw-dono{ padding:2px 9px; border-radius:6px; font-size:11.5px; font-weight:700; color:#0B0E0D; background:var(--ac); }
 .rw-pills{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 20px; }
 .rw-pill{ display:inline-flex; align-items:center; gap:6px; padding:0 12px; height:34px; border-radius:999px; background:var(--rv-s2); border:1px solid var(--rv-line); font-size:13px; color:var(--rv-t2); cursor:text; }
@@ -1629,6 +1633,121 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
 .rw-fo q{ display:block; margin-top:4px; padding:7px 9px; border-left:2px solid #C9A7FF; border-radius:0 8px 8px 0; background:rgba(201,167,255,.05); font-size:12px; line-height:1.45; color:var(--rv-t2); quotes:none; }
 .rw-fo-p{ display:flex; flex-direction:column; gap:1px; margin-top:6px; padding-top:6px; border-top:1px solid var(--rv-line); font-size:11.5px; color:var(--rv-t2); }
 @media (max-width:1200px){ .rw-dupla{ grid-template-columns:1fr; } .rw-fonte{ border-left:0; border-top:1px solid var(--rv-line); } }
+.rv-grp, .rw .rv-grp{ display:flex; align-items:center; gap:8px; padding:14px 10px 8px; font:800 italic 12.5px var(--font-display); letter-spacing:.08em; text-transform:uppercase; color:var(--rv-t1); }
+.rv-grp .c{ margin-left:auto; min-width:22px; height:18px; padding:0 6px; border-radius:6px; display:grid; place-items:center; background:var(--rv-s3); color:var(--rv-t2); font:700 italic 11.5px var(--font-display); letter-spacing:0; }
+.rv-grp.pend{ color:var(--rv-run); } .rv-grp.pend .c{ background:var(--rv-run-bg); color:var(--rv-run); }
+.rv-grp.ok{ color:var(--rv-ok); } .rv-grp.ok .c{ background:var(--rv-ok-bg); color:var(--rv-ok); }
+.rv-grp.ia{ color:var(--rv-ia); } .rv-grp.ia .c{ background:rgba(201,167,255,.16); color:var(--rv-ia); }
+.rv-div{ height:1px; margin:10px 10px 0; background:var(--rv-line2); }
+.rv-d{ margin-left:auto; font-size:12px; color:var(--rv-t3); font-variant-numeric:tabular-nums; flex:none; }
+.rv-dot{ width:7px; height:7px; }
+.feita .rv-dot{ background:transparent !important; box-shadow:inset 0 0 0 1.5px var(--rv-t3); }
+.feita .rv-pl{ color:var(--rv-t3); }
+.rv-sugs{ display:block; margin:12px 0 10px; padding:2px 4px 6px; max-height:none; overflow:visible; border-radius:12px; background:rgba(201,167,255,.08); border:1px solid rgba(201,167,255,.24); }
+.rv-sug{ display:flex; align-items:center; gap:12px; padding:8px 10px; border:0; border-radius:8px; background:none; cursor:default; }
+.rv-sug:hover{ background:rgba(201,167,255,.08); }
+.rv-sug-t{ display:flex; flex-direction:column; min-width:0; flex:1; }
+.rv-sug-t .rv-pl{ font-size:14px; color:var(--rv-t1); }
+.rv-sug-t span{ font-size:12px; color:var(--rv-t3); }
+.rv-mini{ display:grid; place-items:center; width:24px; height:24px; padding:0; border:0; border-radius:6px; background:none; color:var(--rv-t3); cursor:pointer; --is:14px; flex:none; }
+.rv-mini:not(.add){ opacity:0; }
+.rv-sug:hover .rv-mini, .rv-mini:focus-visible{ opacity:1; }
+.rv-mini:hover{ color:var(--rv-t1); background:rgba(255,255,255,.06); }
+.rv-mini.add:hover{ color:var(--rv-ia); background:rgba(201,167,255,.16); }
+.rw-sh{ padding:22px 20px 8px; }
+.rw-sh h2{ font:800 italic 20px var(--font-display); letter-spacing:.01em; }
+.rw-dia select{ margin-top:6px; padding:4px 6px 4px 0; border:0; background:none; color:var(--rv-t3); font-size:13px; cursor:pointer; }
+.rw-dia select:hover{ color:var(--rv-t1); }
+.rw-dia select option{ color:#111; }
+.rw-prog{ gap:14px; margin:8px 14px 6px; padding:14px; border-radius:14px; }
+.rw-ring{ width:46px; height:46px; }
+.rw-ring i{ width:37px; height:37px; font:700 italic 13px var(--font-display); }
+.rw-prog b{ font:800 italic 17px var(--font-display); line-height:1.15; letter-spacing:.01em; }
+.rw-prog b em{ font-style:italic; color:var(--rv-run); }
+.rw-list{ padding:0 10px 10px; }
+.rw-it{ gap:12px; margin:1px 0; padding:9px 10px; border-radius:8px; }
+.rw-it:hover{ background:var(--rv-s2); }
+.rw-it.on{ background:var(--rv-s3); box-shadow:none; }
+.rw-it-t .rv-pl{ font-size:15px; }
+.rw-kb{ display:none; }
+.rw-bar{ gap:8px; height:60px; padding:0 16px 0 28px; }
+.rw-tabs{ align-items:center; gap:2px; padding:0; border:0; background:none; }
+.rw-tabs button{ position:relative; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; font-size:13.5px; font-weight:500; color:var(--rv-t3); }
+.rw-tabs button:hover{ color:var(--rv-t1); }
+.rw-sep{ width:1px; height:18px; margin:0 8px; background:var(--rv-line2); }
+.rw-spark{ width:11px; height:11px; background:var(--rv-ia); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 5.8 3.6 8.9 9.5 9.5v1C15.6 11.1 12.6 14.2 12 20h-1c-.6-5.8-3.6-8.9-9.5-9.5v-1C7.4 8.9 10.4 5.8 11 0zM20 14c.3 2.6 1.4 3.7 4 4-2.6.3-3.7 1.4-4 4-.3-2.6-1.4-3.7-4-4 2.6-.3 3.7-1.4 4-4z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 5.8 3.6 8.9 9.5 9.5v1C15.6 11.1 12.6 14.2 12 20h-1c-.6-5.8-3.6-8.9-9.5-9.5v-1C7.4 8.9 10.4 5.8 11 0zM20 14c.3 2.6 1.4 3.7 4 4-2.6.3-3.7 1.4-4 4-.3-2.6-1.4-3.7-4-4 2.6-.3 3.7-1.4 4-4z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.rw-sp{ flex:1; }
+.rw-who{ position:relative; }
+.rw-who-b{ display:flex; align-items:center; gap:8px; height:34px; padding:0 10px 0 5px; border:0; border-radius:999px; background:none; color:var(--rv-t2); font-size:13.5px; cursor:pointer; --is:12px; }
+.rw-who-b:hover, .rw-who-b[aria-expanded="true"]{ background:var(--rv-s2); color:var(--rv-t1); }
+.rw-who-b .rv-av.sm{ width:24px; height:24px; font-size:10px; cursor:inherit; }
+.rw-who-b svg{ color:var(--rv-t3); }
+.rw-who-m{ position:absolute; top:calc(100% + 6px); right:0; z-index:30; width:230px; padding:6px; border-radius:12px; background:var(--rv-s2); border:1px solid var(--rv-line2); box-shadow:0 20px 40px rgba(0,0,0,.6); }
+.rw-who-m[hidden]{ display:none; }
+.rw-who-m hr, .rw-dsf-m hr{ height:1px; margin:5px 4px; border:0; background:var(--rv-line); }
+.rw-who-o{ display:flex; align-items:center; gap:10px; width:100%; padding:7px 10px; border:0; border-radius:7px; background:none; color:var(--rv-t2); font-size:13.5px; cursor:pointer; text-align:left; }
+.rw-who-o:hover, .rw-who-o.on{ background:var(--rv-s3); color:var(--rv-t1); }
+.rw-who-o .rv-av.sm{ cursor:inherit; }
+.rw-who-o em{ font-style:normal; font-size:11.5px; color:var(--rv-t3); }
+.rw-who-o .c{ margin-left:auto; font-size:12px; color:var(--rv-t3); }
+.rw-copy{ height:32px; padding:0 14px; border-radius:8px; color:#000; font-weight:500; }
+.rw-ed{ max-width:820px; padding:44px 72px 24px; }
+.rw-eh{ align-items:center; gap:12px; }
+.rw-eh h1{ font-size:34px; font-weight:800; }
+.rw-or{ display:inline-grid; place-items:center; color:var(--rv-t3); --is:18px; cursor:help; }
+.rw-ia{ border-color:rgba(201,167,255,.4); color:var(--rv-ia); background:rgba(201,167,255,.08); }
+.rw-props{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:16px 0 26px -10px; }
+.rw-pr{ display:inline-flex; align-items:center; gap:8px; height:30px; padding:0 10px; border:0; border-radius:8px; background:none; color:var(--rv-t2); font:13.5px var(--font-body); cursor:text; --is:14px; }
+.rw-pr:hover, .rw-pr:focus-within{ background:var(--rv-s2); color:var(--rv-t1); }
+.rw-pr > svg{ color:var(--rv-t3); flex:none; }
+.rw-pr input{ border:0; outline:0; padding:0; background:none; color:inherit; font:inherit; }
+.rw-pr input[type=number]{ -moz-appearance:textfield; text-align:right; }
+.rw-pr input[type=number]::-webkit-inner-spin-button{ display:none; }
+.rw-pr input::placeholder{ color:var(--rv-t3); }
+.rw-pr :disabled{ color:inherit; opacity:1; }
+.rw-pr .rw-auto{ color:var(--rv-brand); --is:12px; }
+.rw-dsf-b{ min-width:0; height:30px; padding:0 10px; border:0; border-radius:8px; background:none; color:var(--dc); cursor:pointer; gap:8px; }
+.rw-dsf-b:hover:not(:disabled), .rw-dsf-b[aria-expanded="true"]{ background:var(--rv-s2); border:0; }
+.rw-dsf-b .rv-dot{ width:8px; height:8px; }
+.rw-dsf-m{ width:230px; padding:6px; border-radius:12px; background:var(--rv-s2); box-shadow:0 20px 40px rgba(0,0,0,.6); }
+.rw-dsf-o{ width:100%; gap:10px; padding:7px 10px; border:0; border-radius:7px; background:none; color:var(--rv-t2); font-size:13.5px; --is:14px; }
+.rw-dsf-o:hover{ background:var(--rv-s3); color:var(--rv-t1); border:0; }
+.rw-dsf-o.on{ background:var(--rv-s3); color:var(--rv-t1); border:0; }
+.rw-dsf-o.on > :last-child{ margin-left:auto; color:var(--rv-brand); }
+.rw-dsf-o .rv-dot{ width:8px; height:8px; }
+.rw-tx{ display:block; width:100%; min-height:260px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; color:var(--rv-t1); font:15.5px/1.7 var(--font-body); }
+.rw-tx:focus{ border:0; box-shadow:none; }
+.rw-src{ border-style:solid; border-color:var(--rv-line); background:var(--rv-bg); }
+.rw-foot{ gap:10px; height:56px; padding:0 16px 0 62px; }
+.rw-foot .rw-rm{ margin-left:0; }
+.rw-foot .rel-salvo{ margin-left:auto; }
+.rw-next{ display:inline-flex; align-items:center; gap:10px; height:32px; padding:0 6px 0 14px; border:0; border-radius:8px; background:var(--rv-s3); color:var(--rv-t1); font-size:13.5px; cursor:pointer; }
+.rw-next:hover{ background:#303030; }
+.rw-next .rv-k{ font-weight:400; color:var(--rv-t3); }
+.rp-id{ gap:12px; padding:18px 14px 16px 20px; border-bottom:0; }
+.rp-id .av{ width:36px; height:36px; padding:0; border:0; font:800 italic 13px var(--font-display); cursor:pointer; }
+.rp-id .av:hover{ box-shadow:0 0 0 2px var(--rv-s1), 0 0 0 4px var(--rv-line2); }
+.rp-id .nm b{ font-size:15px; font-weight:500; }
+.rp-id .rv-ic{ margin-left:0; }
+.rv-ic.gira svg{ animation:ia-spin .9s linear infinite; }
+.rp-kpi{ grid-template-columns:repeat(3, 1fr); gap:0; margin:0 20px 6px; padding:14px 0; border-top:1px solid var(--rv-line); border-bottom:1px solid var(--rv-line); }
+.rp-kpi > div{ padding:0; border:0; border-radius:0; background:none; font-size:12px; color:var(--rv-t3); }
+.rp-kpi b{ font:800 italic 26px var(--font-display); line-height:1.1; color:var(--rv-t1); margin:0; }
+.rp-kpi .pend b{ color:var(--rv-run); }
+.rp-drop{ padding:2px 0; margin:0 10px; }
+.rp-row{ gap:12px; padding:9px 10px; border-radius:8px; }
+.rp-row + .rp-row{ box-shadow:none; }
+.rp-row:hover{ background:var(--rv-s2); }
+.rp-rt{ flex:1; }
+.rp-rt .rv-pl{ font-size:15px; }
+.rp-row .rv-d{ margin-left:0; }
+.rp-alvo{ display:none; }
+.rp-drop.vazio .rp-alvo, body.rel-arrastando .rp-alvo{ display:block; }
+.rp-foot{ padding:12px 16px 16px; }
+.rp-cta{ height:42px; padding:0 14px; border:0; border-radius:10px; background:var(--rv-brand); color:#000; font-weight:500; }
+.rp-cta:hover{ background:var(--rv-brand); filter:brightness(1.08); }
+.rp-cta .n{ padding:0 7px; border-radius:6px; background:rgba(0,0,0,.18); font-size:12.5px; }
+.rp-cta.off{ border:1px solid var(--rv-line2); }
 .rw-pill :disabled{ cursor:default; color:inherit; opacity:1; }
 .rw-paper{ display:block; width:100%; box-sizing:border-box; padding:20px 22px; border-radius:14px; background:var(--rv-s2); border:1px solid var(--rv-line); color:var(--rv-t1); font:15px/1.7 var(--font-body); }
 .rw-tx{ min-height:220px; resize:none; outline:0; overflow:hidden; }
@@ -2375,7 +2494,7 @@ const D = Object.assign({}, I18N_D, {
   "Placas enviadas numa planilha que saíram da carteira antes de o envio vencer. Copie o aviso, mande para a empresa e marque como avisado.": "Placas enviadas en una planilla que salieron de la cartera antes de que venciera el envío. Copia el aviso, envíalo a la empresa y márcalo como avisado.",
   "Nenhum aviso pendente. Tudo em dia.": "Ningún aviso pendiente. Todo al día.",
   "Ocorrência aberta": "Incidencia abierta",
-  "Escrever": "Escribir", "Prévia": "Vista previa", "Relatório 18h50": "Informe 18h50", "Geral 19h": "General 19h", "Relatório de IA": "Informe de IA", "Do analista": "Del analista", "sai às 18h50": "sale a las 18h50", "sai às 19h": "sale a las 19h", "Geral": "General", "Mudou de situação": "Cambió de situación", "Desfecho": "Desenlace", "Resultado": "Resultado", "Ainda em curso": "Aún en curso", "Encerrado sem ação": "Cerrado sin acción", "Outro": "Otro", "do acionamento de hoje": "de la activación de hoy", "De onde veio cada texto": "De dónde vino cada texto", "De onde veio cada parte": "De dónde vino cada parte", "Só você vê. Não vai no relatório copiado.": "Solo tú lo ves. No va en el informe copiado.", "Tem comentário no sistema · a IA escreve às 18h50": "Tiene comentario en el sistema · la IA escribe a las 18h50", "Tem comentário no sistema · use Pedir rascunho à IA agora": "Tiene comentario en el sistema · usa Pedir borrador a la IA ahora", "Sem comentário no sistema · escreva na aba Escrever": "Sin comentario en el sistema · escribe en la pestaña Escribir", "Seu texto": "Tu texto", "Texto do analista": "Texto del analista", "Sem texto": "Sin texto", "Este relatório usa o que você escreveu na carteira.": "Este informe usa lo que escribiste en la cartera.", "Este relatório usa o que foi escrito na carteira.": "Este informe usa lo que se escribió en la cartera.", "A IA só escreve nas placas que ficaram sem texto, a partir do comentário do acionamento ou do comentário do dia no sistema.": "La IA solo escribe en las placas que quedaron sin texto, a partir del comentario de la activación o del comentario del día en el sistema.", "Os números vêm da esteira de inadimplência.": "Los números vienen de la cola de morosidad.", "Esteira": "Cola", "Analistas": "Analistas", "Relatório de IA pronto": "Informe de IA listo", "Gerar agora": "Generar ahora", "Gerar de novo agora": "Generar de nuevo ahora", "O relatório geral sai sozinho às 19h.": "El informe general sale solo a las 19h.", "rascunho da IA": "borrador de la IA", "Pedir rascunho à IA agora": "Pedir borrador a la IA ahora", "A IA está escrevendo…": "La IA está escribiendo…", "Exatamente o que será copiado": "Exactamente lo que se copiará",
+  "Escrever": "Escribir", "Prévia": "Vista previa", "Relatório 18h50": "Informe 18h50", "Geral 19h": "General 19h", "Relatório de IA": "Informe de IA", "Do analista": "Del analista", "sai às 18h50": "sale a las 18h50", "sai às 19h": "sale a las 19h", "Geral": "General", "Mudou de situação": "Cambió de situación", "Desfecho": "Desenlace", "Resultado": "Resultado", "Ainda em curso": "Aún en curso", "Encerrado sem ação": "Cerrado sin acción", "Outro": "Otro", "do acionamento de hoje": "de la activación de hoy", "De onde veio cada texto": "De dónde vino cada texto", "De onde veio cada parte": "De dónde vino cada parte", "Só você vê. Não vai no relatório copiado.": "Solo tú lo ves. No va en el informe copiado.", "Tem comentário no sistema · a IA escreve às 18h50": "Tiene comentario en el sistema · la IA escribe a las 18h50", "Tem comentário no sistema · use Pedir rascunho à IA agora": "Tiene comentario en el sistema · usa Pedir borrador a la IA ahora", "Sem comentário no sistema · escreva na aba Escrever": "Sin comentario en el sistema · escribe en la pestaña Escribir", "Seu texto": "Tu texto", "Texto do analista": "Texto del analista", "Sem texto": "Sin texto", "Este relatório usa o que você escreveu na carteira.": "Este informe usa lo que escribiste en la cartera.", "Este relatório usa o que foi escrito na carteira.": "Este informe usa lo que se escribió en la cartera.", "A IA só escreve nas placas que ficaram sem texto, a partir do comentário do acionamento ou do comentário do dia no sistema.": "La IA solo escribe en las placas que quedaron sin texto, a partir del comentario de la activación o del comentario del día en el sistema.", "Os números vêm da esteira de inadimplência.": "Los números vienen de la cola de morosidad.", "Esteira": "Cola", "Analistas": "Analistas", "Relatório de IA pronto": "Informe de IA listo", "Gerar agora": "Generar ahora", "Para escrever": "Por escribir", "Prontas": "Listas", "Comentou hoje": "Comentaste hoy", "Tudo escrito": "Todo escrito", "placas para escrever": "placas por escribir", "placa para escrever": "placa por escribir", "Escreva…": "Escribe…", "Copiar": "Copiar", "Todos": "Todos", "você": "tú", "motos": "motos", "recuperadas": "recuperadas", "recuperada": "recuperada", "a escrever": "por escribir", "Escrever relatório": "Escribir informe", "Revisar e copiar": "Revisar y copiar", "Trocar analista": "Cambiar analista", "Empresa do acionamento de hoje": "Empresa de la activación de hoy", "Dias de inadimplência": "Días de morosidad", "Sem empresa": "Sin empresa", "Todos os analistas": "Todos los analistas", "Gerando…": "Generando…", "Gerar de novo agora": "Generar de nuevo ahora", "O relatório geral sai sozinho às 19h.": "El informe general sale solo a las 19h.", "rascunho da IA": "borrador de la IA", "Pedir rascunho à IA agora": "Pedir borrador a la IA ahora", "A IA está escrevendo…": "La IA está escribiendo…", "Exatamente o que será copiado": "Exactamente lo que se copiará",
   "para escrever": "por escribir", "Copie quando todas estiverem prontas": "Copia cuando todas estén listas",
   "Próxima": "Siguiente", "próxima": "siguiente", "trocar de placa ·": "cambiar de placa ·", "Salvo agora": "Guardado ahora",
   "Tirar do relatório": "Quitar del informe", "adicionada por você": "agregada por ti",
@@ -4439,9 +4558,10 @@ async function __iniciarAppComDados(__payload) {
   function relIaVisto(aba) { if (!relIaNovo(aba)) return; const v = store.get(REL_VISTO_KEY, {}) || {}; v[aba] = relHoje(); store.set(REL_VISTO_KEY, v); const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b); }
   const REL_DSF = [ [ "Resultado", [ "RECUPERADA", "Pago", "Sem sucesso", "Mudou de situação" ] ], [ "Ainda em curso", [ "Em andamento", "Tratativa telefônica" ] ], [ "Encerrado sem ação", [ "Cancelado", "Falso positivo" ] ] ];
   function relDsfHTML(i, ro) {
-    const cls = relStClasse(i.status), grupos = REL_DSF.some((([ , l ]) => l.includes(i.status))) ? REL_DSF : [ ...REL_DSF, [ "Outro", [ i.status ] ] ];
-    const op = s => `<button type="button" role="option" aria-selected="${s === i.status}" class="rw-dsf-o ${s === i.status ? "on" : ""}" data-rel-dsf-op="${esc(s)}"><span class="rv-dot ${relStClasse(s)}"></span>${esc(relStRotulo(s) === "Telefone" ? "Tratativa telefônica" : relStRotulo(s))}</button>`;
-    return `<div class="rw-dsf ${cls}" data-rel-dsf><button type="button" class="rw-dsf-b" data-rel-dsf-abrir aria-haspopup="listbox" aria-expanded="false" ${ro ? "disabled" : ""}><span class="rv-dot ${cls}"></span><span class="rw-dsf-t"><small>Desfecho</small><b>${esc(relStRotulo(i.status) === "Telefone" ? "Tratativa telefônica" : relStRotulo(i.status))}</b></span>${ro ? "" : ic("chevDown")}</button><div class="rw-dsf-m" role="listbox" hidden>${grupos.map((([ g, l ]) => `<div class="rw-dsf-g">${esc(g)}</div><div class="rw-dsf-l">${l.map(op).join("")}</div>`)).join("")}</div></div>`;
+    const cls = relStClasse(i.status), rot = s => relStRotulo(s) === "Telefone" ? "Tratativa telefônica" : relStRotulo(s);
+    const grupos = REL_DSF.some((([ , l ]) => l.includes(i.status))) ? REL_DSF : [ ...REL_DSF, [ "Outro", [ i.status ] ] ];
+    const op = s => `<button type="button" role="option" aria-selected="${s === i.status}" class="rw-dsf-o ${s === i.status ? "on" : ""}" data-rel-dsf-op="${esc(s)}"><span class="rv-dot ${relStClasse(s)}"></span>${esc(rot(s))}${s === i.status ? ic("check") : ""}</button>`;
+    return `<div class="rw-dsf ${cls}" data-rel-dsf><button type="button" class="rw-pr rw-dsf-b" data-rel-dsf-abrir aria-haspopup="listbox" aria-expanded="false" aria-label="Desfecho" ${ro ? "disabled" : ""}><span class="rv-dot ${cls}"></span>${esc(rot(i.status))}</button><div class="rw-dsf-m" role="listbox" hidden>${grupos.map((([ , l ]) => l.map(op).join(""))).join("<hr>")}</div></div>`;
   }
   function relBtnHTML() {
     const eu = relEu(), a = eu && REL_POR_ID[eu], n = eu && REL.data === relHoje() ? relItens(eu).length : 0, sg = eu ? relSugestoes(eu).length : 0;
@@ -4464,20 +4584,23 @@ async function __iniciarAppComDados(__payload) {
   function relEscolhaHTML() {
     return `<div class="rp-eu">${REL_ANALISTAS.map((a => `<button type="button" data-rel-sou="${a.id}" style="--ac:${a.cor}"><span class="rv-av">${a.ini}</span>${esc(a.nome)}${a.mx ? ` <em>México</em>` : ""}</button>`)).join("")}</div>`;
   }
-  const relSugHTML = sug => sug.length ? `<div class="rv-sugs">${sug.map((s => `<div class="rv-sug"><b>Você comentou hoje · ${esc(s.placa)} <time>${esc(s.hora)}</time></b><p>“${esc(s.texto.length > 120 ? s.texto.slice(0, 120) + "…" : s.texto)}”</p><div class="rv-sug-a"><button type="button" class="rv-b soft" data-rel-sug-add="${s.placa}">Adicionar</button><button type="button" class="rv-b ghost" data-rel-sug-x="${s.placa}">Dispensar</button></div></div>`)).join("")}</div>` : "";
+  const relSugHTML = sug => sug.length ? `<div class="rv-sugs"><div class="rv-grp ia">Comentou hoje<span class="c">${sug.length}</span></div>${sug.map((s => `<div class="rv-sug" title="${esc(s.texto)}"><span class="rv-dot tel"></span><div class="rv-sug-t"><b class="rv-pl">${esc(s.placa)}</b><span>${esc(s.hora)}</span></div><button type="button" class="rv-mini" data-rel-sug-x="${s.placa}" title="Dispensar" aria-label="Dispensar">${ic("x")}</button><button type="button" class="rv-mini add" data-rel-sug-add="${s.placa}" title="Adicionar" aria-label="Adicionar">${ic("plus")}</button></div>`)).join("")}</div>` : "";
+  const relDiasTx = i => i.dias != null && i.dias !== "" ? `${i.dias}d` : "";
+  const relEmpTx = i => i.empresa || (i.status === "Tratativa telefônica" ? "Tratativa telefônica" : "Sem empresa");
   function relPainelHTML() {
     const eu = relEu(), a = eu && REL_POR_ID[eu];
     const fechar = `<button class="rv-x" type="button" data-rel-fechar aria-label="Fechar">${ic("x")}</button>`;
-    if (!a) return `<div class="rp-id"><span class="av q">?</span><div class="nm"><b>Quem é você?</b><small>Escolha uma vez · fica salvo neste navegador</small></div>${fechar}</div>${relEscolhaHTML()}`;
+    if (!a) return `<div class="rp-id"><span class="av q">?</span><div class="nm"><b>Quem é você?</b></div>${fechar}</div>${relEscolhaHTML()}`;
     const hoje = REL.data === relHoje(), itens = hoje ? relItens(eu) : [], sug = hoje ? relSugestoes(eu) : [];
-    const falta = itens.filter((i => !relPronta(i))).length, rec = itens.filter((i => relStClasse(i.status) === "ok")).length, sem = itens.filter((i => i.status === "Sem sucesso")).length;
-    const info = REL.carregando ? "atualizando…" : REL.erro ? "" : REL.carregado_em ? `atualizado ${relHora(REL.carregado_em)}` : "";
-    const head = `<div class="rp-id"><span class="av" style="--ac:${a.cor}">${a.ini}</span><div class="nm"><b>${esc(a.nome)}</b><small>Relatório de hoje${info ? ` · ${info}` : ""}</small></div><button class="rv-ic" type="button" data-rel-atualizar title="Atualizar" aria-label="Atualizar">${ic("refresh")}</button><button class="rp-tr" type="button" data-rel-trocar>Trocar</button>${fechar}</div>`;
+    const pend = itens.filter((i => !relPronta(i))), ok = itens.filter(relPronta), rec = itens.filter((i => relStClasse(i.status) === "ok")).length;
+    const info = REL.carregando ? "Atualizando…" : REL.carregado_em ? `Atualizado às ${relHora(REL.carregado_em)}` : "Atualizar";
+    const head = `<div class="rp-id"><button class="av" type="button" style="--ac:${a.cor}" data-rel-trocar title="Trocar analista" aria-label="Trocar analista">${a.ini}</button><div class="nm"><b>${esc(a.curto)}</b></div><button class="rv-ic ${REL.carregando ? "gira" : ""}" type="button" data-rel-atualizar title="${esc(info)}" aria-label="${esc(info)}">${ic("refresh")}</button>${fechar}</div>`;
     const erros = `${REL.erro ? `<div class="rv-err">${esc(REL.erro)}</div>` : ""}${REL.erro_bq ? `<div class="rv-err">Acionamentos automáticos indisponíveis: ${esc(REL.erro_bq)}</div>` : ""}`;
-    const stats = `<div class="rp-kpi"><div class="main"><b>${itens.length}</b>${itens.length === 1 ? "moto hoje" : "motos hoje"}</div><div><b>${rec}</b>recuperada${rec === 1 ? "" : "s"}</div><div><b>${sem}</b>sem sucesso</div><div class="${falta ? "pend" : ""}"><b>${falta}</b>para escrever</div></div><div class="rp-ld">Suas placas de hoje</div>`;
-    const linha = i => { const conf = relTirar === i.placa; return `<div class="rp-row" data-rel-abrir="${i.placa}" role="button" tabindex="0"><span class="rv-dot ${relStClasse(i.status)}"></span><div class="rp-rt"><b class="rv-pl">${esc(i.placa)}</b><span>${esc(i.empresa || (i.status === "Tratativa telefônica" ? "Tratativa telefônica" : "Sem empresa"))}${i.dias != null && i.dias !== "" ? ` · ${i.dias} dias` : ""}</span></div>${relPronta(i) ? `<span class="rv-ok" title="Texto escrito">${ic("check")}</span>` : `<span class="rv-st ${relStClasse(i.status)}">${esc(relStRotulo(i.status))}</span>`}<button class="rp-x ${conf ? "confirma" : ""}" type="button" data-rel-tirar="${i.placa}" aria-label="Tirar do relatório">${conf ? "Tirar" : ic("x")}</button></div>`; };
-    const lista = itens.length ? `<div class="rp-list">${itens.map(linha).join("")}</div>` : `<div class="rp-vazio"><b>Nenhuma placa ainda</b><span>Acionamento que você criar hoje entra sozinho. Para tratativas por conta própria, arraste a placa ou use <em>+ Relatório do dia</em> na placa aberta.</span></div>`;
-    return `${head}${erros}${stats}<div class="rp-drop" data-rel-drop>${lista}<div class="rp-alvo">Arraste uma placa da carteira para cá</div></div>${relSugHTML(sug)}<div class="rp-foot"><button class="rp-cta ${itens.length ? "" : "off"}" type="button" data-rel-tela>${ic("clipboard")}${!itens.length ? "Abrir relatório" : falta ? `Escrever relatório · ${falta} pendente${falta === 1 ? "" : "s"}` : "Revisar e copiar relatório"}</button></div>`;
+    const stats = `<div class="rp-kpi"><div><b>${itens.length}</b>motos</div><div><b>${rec}</b>recuperada${rec === 1 ? "" : "s"}</div><div class="${pend.length ? "pend" : ""}"><b>${pend.length}</b>a escrever</div></div>`;
+    const linha = i => { const conf = relTirar === i.placa; return `<div class="rp-row ${relPronta(i) ? "feita" : ""}" data-rel-abrir="${i.placa}" role="button" tabindex="0"><span class="rv-dot ${relStClasse(i.status)}"></span><div class="rp-rt"><b class="rv-pl">${esc(i.placa)}</b><span>${esc(relEmpTx(i))}</span></div><span class="rv-d">${relDiasTx(i)}</span><button class="rp-x ${conf ? "confirma" : ""}" type="button" data-rel-tirar="${i.placa}" aria-label="Tirar do relatório">${conf ? "Tirar" : ic("x")}</button></div>`; };
+    const lista = (pend.length ? `<div class="rv-grp pend">Para escrever<span class="c">${pend.length}</span></div>${pend.map(linha).join("")}` : "") + (ok.length ? `${pend.length ? `<div class="rv-div"></div>` : ""}<div class="rv-grp ok">Prontas<span class="c">${ok.length}</span></div>${ok.map(linha).join("")}` : "");
+    const cta = !itens.length ? "Abrir relatório" : pend.length ? `Escrever relatório<span class="n">${pend.length}</span>` : "Revisar e copiar";
+    return `${head}${erros}${stats}<div class="rp-drop ${itens.length ? "" : "vazio"}" data-rel-drop>${lista ? `<div class="rp-list">${lista}</div>` : ""}<div class="rp-alvo">Arraste uma placa da carteira para cá</div>${relSugHTML(sug)}</div><div class="rp-foot"><button class="rp-cta ${itens.length ? "" : "off"}" type="button" data-rel-tela>${cta}</button></div>`;
   }
   function relAbrirPainel(abrir = !relAberto) {
     relAberto = abrir; relTirar = null; relRender();
@@ -4509,28 +4632,27 @@ async function __iniciarAppComDados(__payload) {
   function relTelaLista() {
     const side = document.querySelector(".rw-side");
     if (!side) return;
-    const eu = relEu(), l = relTodosItens(), feitas = l.filter((x => relPronta(x.i))).length, tot = l.length, pct = tot ? Math.round(feitas / tot * 100) : 0;
+    const eu = relEu(), l = relTodosItens(), feitas = l.filter((x => relPronta(x.i))).length, tot = l.length, pct = tot ? Math.round(feitas / tot * 100) : 0, falta = tot - feitas;
     const dias = [ ...Array(8) ].map(((_, k) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ_SP }).format(new Date(Date.now() - k * 864e5))));
-    const quem = relVer === "todos" ? "Todos os analistas" : REL_POR_ID[relVer].curto + (relVer === eu ? "" : " · só leitura");
-    const item = x => { const on = relSel && relSel.id === x.id && relSel.placa === x.i.placa; return `<div class="rw-it ${on ? "on" : ""}" data-rel-sel="${x.id}|${x.i.placa}" role="button" tabindex="0"><span class="rv-dot ${relStClasse(x.i.status)}"></span><div class="rw-it-t"><b class="rv-pl">${esc(x.i.placa)}</b><span>${esc(x.i.empresa || (x.i.status === "Tratativa telefônica" ? "Tratativa telefônica" : "Sem empresa"))}${x.i.dias != null && x.i.dias !== "" ? ` · ${x.i.dias} dias` : ""}</span></div><span class="rw-chk ${relPronta(x.i) ? "done" : ""}">${relPronta(x.i) ? ic("check") : ""}</span></div>`; };
+    const quem = relVer === "todos" ? "Todos os analistas" : REL_POR_ID[relVer].curto + " · só leitura";
+    const item = x => { const on = relSel && relSel.id === x.id && relSel.placa === x.i.placa; return `<div class="rw-it ${on ? "on" : ""} ${relPronta(x.i) ? "feita" : ""}" data-rel-sel="${x.id}|${x.i.placa}" role="button" tabindex="0"><span class="rv-dot ${relStClasse(x.i.status)}"></span><div class="rw-it-t"><b class="rv-pl">${esc(x.i.placa)}</b><span>${esc(relEmpTx(x.i))}</span></div><span class="rv-d">${relDiasTx(x.i)}</span></div>`; };
     let lista;
-    if (relVer === "todos") lista = REL_ANALISTAS.map((a => { const g = l.filter((x => x.id === a.id)); return g.length ? `<div class="rw-grp"><span class="rv-av sm" style="--ac:${a.cor}">${a.ini}</span>${esc(a.curto)} · ${g.length}</div>${g.map(item).join("")}` : ""; })).join("");
-    else { const pend = l.filter((x => !relPronta(x.i))), ok = l.filter((x => relPronta(x.i))); lista = (pend.length ? `<div class="rw-grp">Para escrever · ${pend.length}</div>${pend.map(item).join("")}` : "") + (ok.length ? `<div class="rw-grp">Prontas · ${ok.length}</div>${ok.map(item).join("")}` : ""); }
+    if (relVer === "todos") lista = REL_ANALISTAS.map((a => { const g = l.filter((x => x.id === a.id)); return g.length ? `<div class="rv-grp"><span class="rv-av sm" style="--ac:${a.cor}">${a.ini}</span>${esc(a.curto)}<span class="c">${g.length}</span></div>${g.map(item).join("")}` : ""; })).filter(Boolean).join(`<div class="rv-div"></div>`);
+    else { const pend = l.filter((x => !relPronta(x.i))), ok = l.filter((x => relPronta(x.i))); lista = (pend.length ? `<div class="rv-grp pend">Para escrever<span class="c">${pend.length}</span></div>${pend.map(item).join("")}` : "") + (ok.length ? `${pend.length ? `<div class="rv-div"></div>` : ""}<div class="rv-grp ok">Prontas<span class="c">${ok.length}</span></div>${ok.map(item).join("")}` : ""); }
     const sug = relVer === eu && REL.data === relHoje() ? relSugestoes(eu) : [];
-    side.innerHTML = `<div class="rw-sh"><h2>Relatório do dia</h2><div class="rw-sub">${esc(quem)}</div><label class="rw-dia"><select data-rel-dia aria-label="Dia">${dias.map((d => `<option value="${d}" ${d === REL.data ? "selected" : ""}>${esc(relDiaRotulo(d))}</option>`)).join("")}</select></label></div>
-      ${tot ? `<div class="rw-prog"><div class="rw-ring" style="--p:${pct}"><i>${feitas}/${tot}</i></div><div><b>${tot - feitas ? `${tot - feitas} placa${tot - feitas === 1 ? "" : "s"} para escrever` : "Tudo escrito"}</b><span>${tot - feitas ? "Copie quando todas estiverem prontas" : "Pronto para copiar"}</span></div></div>` : ""}
-      <div class="rw-list">${lista || `<div class="rw-vazio">${REL.carregando ? "Carregando…" : "Nenhuma placa neste dia."}</div>`}</div>${relSugHTML(sug)}
-      <div class="rw-kb"><span class="rv-k">↑</span><span class="rv-k">↓</span> trocar de placa · <span class="rv-k">Ctrl</span>+<span class="rv-k">↵</span> próxima</div>`;
+    side.innerHTML = `<div class="rw-sh"><h2>Relatório do dia</h2>${relVer === eu ? "" : `<div class="rw-sub">${esc(quem)}</div>`}<label class="rw-dia"><select data-rel-dia aria-label="Dia">${dias.map((d => `<option value="${d}" ${d === REL.data ? "selected" : ""}>${esc(relDiaRotulo(d))}</option>`)).join("")}</select></label></div>
+      ${tot ? `<div class="rw-prog"><div class="rw-ring" style="--p:${pct}"><i>${feitas}/${tot}</i></div><b>${falta ? `<em>${falta}</em> placa${falta === 1 ? "" : "s"} para escrever` : "Tudo escrito"}</b></div>` : ""}
+      <div class="rw-list">${lista || `<div class="rw-vazio">${REL.carregando ? "Carregando…" : "Nenhuma placa neste dia."}</div>`}${relSugHTML(sug)}</div>`;
   }
   function relTelaBarra() {
     const bar = document.querySelector(".rw-bar");
     if (!bar) return;
     relPingSig = `${relIaNovo("r18")}|${relIaNovo("geral")}`;
-    const eu = relEu();
-    const avs = REL_ANALISTAS.map((a => { const n = relItens(a.id).length; return `<button type="button" class="rv-av ${relVer === a.id ? "on" : ""} ${n ? "" : "vazio"}" style="--ac:${a.cor}" data-rel-ver="${a.id}" title="${esc(a.nome)} · ${n} placa${n === 1 ? "" : "s"}${a.id === eu ? " (você)" : ""}">${a.ini}${n ? `<i>${n}</i>` : ""}</button>`; })).join("");
-    bar.innerHTML = `<div class="rw-tabs" role="tablist"><button type="button" role="tab" aria-selected="${relAba === "escrever"}" data-rel-aba="escrever">Escrever</button><button type="button" role="tab" aria-selected="${relAba === "previa"}" data-rel-aba="previa">Prévia</button><div class="rw-iag" role="group" aria-label="Relatório de IA"><span class="rw-iag-l">Relatório de IA</span><button type="button" role="tab" aria-selected="${relAba === "r18"}" data-rel-aba="r18">Do analista<small>sai às 18h50</small>${relIaNovo("r18") ? `<i class="rw-ping"></i>` : ""}</button><button type="button" role="tab" aria-selected="${relAba === "geral"}" data-rel-aba="geral">Geral<small>sai às 19h</small>${relIaNovo("geral") ? `<i class="rw-ping"></i>` : ""}</button></div></div>
-      <div class="rw-avs">${avs}<button type="button" class="rw-todos ${relVer === "todos" ? "on" : ""}" data-rel-ver="todos">Todos</button></div>
-      <button class="rw-copy" type="button" data-rel-copiar>${ic("copy")}Copiar relatório</button><button class="rv-x" type="button" data-action="close-modal" aria-label="Fechar">${ic("x")}</button>`;
+    const eu = relEu(), a = relVer === "todos" ? null : REL_POR_ID[relVer];
+    const tab = (k, rot, ia) => `<button type="button" role="tab" aria-selected="${relAba === k}" data-rel-aba="${k}">${ia ? `<span class="rw-spark"></span>` : ""}${rot}${ia && relIaNovo(k) ? `<i class="rw-ping"></i>` : ""}</button>`;
+    const op = x => { const n = relItens(x.id).length; return `<button type="button" class="rw-who-o ${relVer === x.id ? "on" : ""}" data-rel-ver="${x.id}"><span class="rv-av sm" style="--ac:${x.cor}">${x.ini}</span>${esc(x.curto)}${x.id === eu ? `<em>você</em>` : ""}<span class="c">${n || ""}</span></button>`; };
+    const who = `<div class="rw-who" data-rel-who-w><button type="button" class="rw-who-b" data-rel-who aria-haspopup="menu" aria-expanded="false">${a ? `<span class="rv-av sm" style="--ac:${a.cor}">${a.ini}</span>${esc(a.curto)}` : "Todos"}${ic("chevDown")}</button><div class="rw-who-m" role="menu" hidden>${REL_ANALISTAS.map(op).join("")}<hr><button type="button" class="rw-who-o ${relVer === "todos" ? "on" : ""}" data-rel-ver="todos">Todos</button></div></div>`;
+    bar.innerHTML = `<div class="rw-tabs" role="tablist">${tab("escrever", "Escrever")}${tab("previa", "Prévia")}<span class="rw-sep"></span>${tab("r18", "18h50", 1)}${tab("geral", "Geral 19h", 1)}</div><span class="rw-sp"></span>${who}<button class="rw-copy" type="button" data-rel-copiar>${ic("copy")}Copiar</button><button class="rv-x" type="button" data-action="close-modal" aria-label="Fechar">${ic("x")}</button>`;
   }
   function relSelItem() { const l = relTodosItens(); return relSel && l.find((x => x.id === relSel.id && x.i.placa === relSel.placa)) || null; }
   function relTelaCorpo() {
@@ -4542,7 +4664,7 @@ async function __iniciarAppComDados(__payload) {
       const quando = g && g.gerado_em ? new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(g.gerado_em)) : "";
       const topo = G.carregando ? "Carregando…" : G.gerando ? "Montando o relatório geral com os dados de agora…" : G.erro ? `Não carregou (${G.erro})` : g ? `Gerado em ${quando}${g.ia_falhou ? " · a IA não respondeu, as pendentes saíram sem o ↳" : ""}` : REL.data === relHoje() ? "O relatório geral sai sozinho às 19h." : "Não há relatório geral guardado para este dia.";
       const ban = `<div class="rw-ban"><b>Os números vêm da esteira de inadimplência.</b><span>A IA só escreve o ↳ do que falta em cada placa pendente. O resto é conta feita com os dados.</span></div>`;
-      body.innerHTML = `<div class="rw-dupla"><div class="rw-prev">${ban}<div class="rw-pk">${esc(topo)}</div>${g ? `<pre class="rw-paper rel-pre" data-no-i18n>${esc(g.texto)}</pre>` : ""}<button type="button" class="rv-b line rw-ia-btn" data-rel-geral-gerar ${G.gerando || G.carregando ? "disabled" : ""}>${g ? "Gerar de novo agora" : "Gerar agora"}</button></div>${relFonteGeralHTML(g)}</div>`;
+      body.innerHTML = `<div class="rw-dupla"><div class="rw-prev">${ban}<div class="rw-pk">${esc(topo)}</div>${g ? `<pre class="rw-paper rel-pre" data-no-i18n>${esc(g.texto)}</pre>` : ""}<button type="button" class="rv-b line rw-ia-btn" data-rel-geral-gerar ${G.gerando || G.carregando ? "disabled" : ""}>${G.gerando ? `<span class="ia-spin" aria-hidden="true"></span>Gerando…` : g ? "Gerar de novo agora" : "Gerar agora"}</button></div>${relFonteGeralHTML(g)}</div>`;
       foot.innerHTML = "";
       if (G.data !== REL.data && !G.carregando) relGeral("ler");
       return;
@@ -4553,7 +4675,7 @@ async function __iniciarAppComDados(__payload) {
       const podeIa = relVer !== "todos" && relVer === relEu() && sem;
       const nVc = l.length - sem - nIa, voce = relVer === relEu();
       const ban = l.length ? `<div class="rw-ban"><b>Este relatório usa o que ${voce ? "você escreveu" : "foi escrito"} na carteira.</b><span>A IA só escreve nas placas que ficaram sem texto, a partir do comentário do acionamento ou do comentário do dia no sistema.</span><div class="rw-ban-n"><span class="rw-chip voce">${nVc} ${voce ? "escrita" + (nVc === 1 ? "" : "s") + " por você" : "do analista"}</span><span class="rw-chip ia">${nIa} escrita${nIa === 1 ? "" : "s"} pela IA</span><span class="rw-chip sem">${sem} sem texto</span></div></div>` : "";
-      body.innerHTML = `<div class="rw-dupla"><div class="rw-prev">${ban}<div class="rw-pk">${sem ? `${sem} placa${sem === 1 ? "" : "s"} sem descrição${antes ? " · a IA escreve o rascunho às 18h50" : ""}` : "Exatamente o que será copiado"}${nIa ? ` · ${nIa} com rascunho da IA, revise antes de copiar` : ""}</div><pre class="rw-paper rel-pre" data-no-i18n>${esc(t || "Nada para copiar ainda.")}</pre>${podeIa ? `<button type="button" class="rv-b line rw-ia-btn" data-rel-ia ${relIaRodando ? "disabled" : ""}>${relIaRodando ? "A IA está escrevendo…" : "Pedir rascunho à IA agora"}</button>` : ""}</div>${relFonte18HTML(l)}</div>`;
+      body.innerHTML = `<div class="rw-dupla"><div class="rw-prev">${ban}<div class="rw-pk">${sem ? `${sem} placa${sem === 1 ? "" : "s"} sem descrição${antes ? " · a IA escreve o rascunho às 18h50" : ""}` : "Exatamente o que será copiado"}${nIa ? ` · ${nIa} com rascunho da IA, revise antes de copiar` : ""}</div><pre class="rw-paper rel-pre" data-no-i18n>${esc(t || "Nada para copiar ainda.")}</pre>${podeIa ? `<button type="button" class="rv-b line rw-ia-btn" data-rel-ia ${relIaRodando ? "disabled" : ""}>${relIaRodando ? `<span class="ia-spin" aria-hidden="true"></span>A IA está escrevendo…` : "Pedir rascunho à IA agora"}</button>` : ""}</div>${relFonte18HTML(l)}</div>`;
       foot.innerHTML = `<span>${l.length} placa${l.length === 1 ? "" : "s"}</span>`;
       return;
     }
@@ -4566,19 +4688,18 @@ async function __iniciarAppComDados(__payload) {
     const x = relSelItem();
     if (!x) { body.innerHTML = `<div class="rw-empty">${l.length ? "Escolha uma placa na lista." : "Nenhuma placa no relatório deste dia."}</div>`; foot.innerHTML = ""; return; }
     const { id, i } = x, ro = !relPodeEditar(id), fonte = (i.acion && i.acion.comentario) || (i.sug && i.sug.texto) || "";
-    const origem = i.origem === "auto" ? `entrou sozinha · acionamento${i.acion && i.acion.criado ? ` das ${i.acion.criado.slice(11, 16)}` : ""}` : i.origem === "sugestao" ? "veio de um comentário seu" : "adicionada por você";
+    const origem = i.origem === "auto" ? `Entrou sozinha · acionamento${i.acion && i.acion.criado ? ` das ${i.acion.criado.slice(11, 16)}` : ""}` : i.origem === "sugestao" ? "Veio de um comentário seu" : "Adicionada por você";
     body.innerHTML = `<div class="rw-ed" data-rel-card="${i.placa}" data-rel-dono="${id}">
-      <div class="rw-eh"><h1 class="rv-pl">${esc(i.placa)}</h1><span class="rw-or">${esc(origem)}</span>${i.ia ? `<span class="rw-ia" title="Texto escrito pela IA às 18h50. Ao editar, vira seu.">rascunho da IA</span>` : ""}${relVer === "todos" || ro ? `<span class="rw-dono" style="--ac:${REL_POR_ID[id].cor}">${esc(REL_POR_ID[id].curto)}</span>` : ""}</div>
-      <div class="rw-pills">
-        <label class="rw-pill ${i.empresaAuto ? "auto" : ""}"><input data-rel-campo="empresa" value="${esc(i.empresa || "")}" placeholder="Sem empresa" size="${Math.max(10, (i.empresa || "").length + 1)}" ${ro ? "disabled" : ""} aria-label="Empresa">${i.empresaAuto ? `<span class="rw-auto" title="Veio do acionamento criado hoje para esta placa. Pode trocar.">${ic("check")}do acionamento de hoje</span>` : ""}</label>
+      <div class="rw-eh"><h1 class="rv-pl">${esc(i.placa)}</h1><span class="rw-or" title="${esc(origem)}" aria-label="${esc(origem)}">${ic(i.origem === "auto" ? "monitorCheck" : i.origem === "sugestao" ? "msg" : "plus")}</span>${i.ia ? `<span class="rw-ia" title="Texto escrito pela IA às 18h50. Ao editar, vira seu.">rascunho da IA</span>` : ""}${relVer === "todos" || ro ? `<span class="rw-dono" style="--ac:${REL_POR_ID[id].cor}">${esc(REL_POR_ID[id].curto)}</span>` : ""}</div>
+      <div class="rw-props">
+        <label class="rw-pr ${i.empresaAuto ? "auto" : ""}" title="${i.empresaAuto ? "Empresa do acionamento de hoje" : "Empresa"}">${ic("guincho")}<input data-rel-campo="empresa" value="${esc(i.empresa || "")}" placeholder="Sem empresa" size="${Math.max(8, (i.empresa || "").length + 1)}" ${ro ? "disabled" : ""} aria-label="Empresa">${i.empresaAuto ? `<span class="rw-auto">${ic("check")}</span>` : ""}</label>
         ${relDsfHTML(i, ro)}
-        <label class="rw-pill"><input type="number" min="0" data-rel-campo="dias" value="${i.dias == null ? "" : esc(i.dias)}" ${ro ? "disabled" : ""} aria-label="Dias de inadimplência" style="width:${String(i.dias ?? "").length + 2}ch"> dias</label>
+        <label class="rw-pr" title="Dias de inadimplência">${ic("hourglass")}<input type="number" min="0" data-rel-campo="dias" value="${i.dias == null ? "" : esc(i.dias)}" ${ro ? "disabled" : ""} aria-label="Dias de inadimplência" style="width:${String(i.dias ?? "").length + 1}ch">dias</label>
       </div>
-      <textarea class="rw-paper rw-tx" data-rel-campo="texto" placeholder="O que foi feito e descoberto nesta placa hoje…" ${ro ? "disabled" : ""}>${esc(i.texto || "")}</textarea>
+      <textarea class="rw-tx" data-rel-campo="texto" placeholder="Escreva…" ${ro ? "disabled" : ""}>${esc(i.texto || "")}</textarea>
       ${fonte ? `<div class="rw-src"><div class="rw-src-h">${i.acion && i.acion.comentario ? "Comentário do acionamento" : "Seu comentário de hoje"}</div><p>${esc(fonte)}</p>${ro ? "" : `<button type="button" class="rv-b line" data-rel-usar="${i.placa}">Inserir no texto</button>`}</div>` : ""}
     </div>`;
-    const pos = l.findIndex((y => y.id === id && y.i.placa === i.placa)) + 1;
-    foot.innerHTML = `<span>${pos} de ${l.length}</span><span class="rel-salvo" data-rel-salvo></span>${ro ? "" : `<button type="button" class="rw-rm" data-rel-tirar="${i.placa}">${relTirar === i.placa ? "Confirmar: tirar do relatório" : "Tirar do relatório"}</button>`}<button type="button" class="rv-b soft" data-rel-prox>Próxima ${ic("chevRight")}</button>`;
+    foot.innerHTML = `${ro ? "" : `<button type="button" class="rw-rm" data-rel-tirar="${i.placa}">${relTirar === i.placa ? "Confirmar: tirar do relatório" : "Tirar do relatório"}</button>`}<span class="rel-salvo" data-rel-salvo></span><button type="button" class="rw-next" data-rel-prox>Próxima<span class="rv-k">Ctrl ↵</span></button>`;
     const tx = body.querySelector(".rw-tx"); if (tx) relAutoAltura(tx);
     relSalvoPinta();
   }
@@ -4631,7 +4752,7 @@ async function __iniciarAppComDados(__payload) {
     const atual = relItens(eu).find((i => i.placa === placa)) || {};
     relEnfileira("salvar", eu, placa, { origem: atual.origem || "manual", [k]: val }, { pinta: false, espera: k === "texto" ? 700 : 0 });
     if (k === "texto") relAutoAltura(el);
-    if (k === "status") { const p = el.closest(".rw-pill"); p.className = `rw-pill st ${relStClasse(v)}`; }
+
     if (k === "empresa") el.size = Math.max(10, v.length + 1);
     if (k === "dias") el.style.width = `${v.length + 2}ch`;
     relTelaLista();
@@ -4640,6 +4761,10 @@ async function __iniciarAppComDados(__payload) {
   async function relClique(t) {
     const dsfM = document.querySelector(".rw-dsf-m:not([hidden])");
     if (dsfM && !t.closest("[data-rel-dsf]")) { dsfM.hidden = true; const b = dsfM.parentElement.querySelector("[data-rel-dsf-abrir]"); if (b) b.setAttribute("aria-expanded", "false"); }
+    const whoM = document.querySelector(".rw-who-m:not([hidden])");
+    if (whoM && !t.closest("[data-rel-who-w]")) { whoM.hidden = true; }
+    const whoB = t.closest("[data-rel-who]");
+    if (whoB) { const m = whoB.parentElement.querySelector(".rw-who-m"); m.hidden = !m.hidden; whoB.setAttribute("aria-expanded", String(!m.hidden)); return true; }
     const dsfA = t.closest("[data-rel-dsf-abrir]");
     if (dsfA) { const m = dsfA.parentElement.querySelector(".rw-dsf-m"); m.hidden = !m.hidden; dsfA.setAttribute("aria-expanded", String(!m.hidden)); return true; }
     const dsfO = t.closest("[data-rel-dsf-op]");
