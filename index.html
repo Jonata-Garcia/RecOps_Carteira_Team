@@ -660,6 +660,39 @@ tr.row.flip.out{ transition-duration:.32s; }
 .col h4{ display:flex; align-items:center; gap:9px; margin:0; font-family:var(--font-display); font-style:italic; font-weight:800; font-size:15px; text-transform:uppercase; letter-spacing:.4px; --is:19px; }
 .col h4 .li{ color:var(--cc); }
 .col h4 > span:not(.li){ margin-left:auto; font-family:var(--font-body); font-style:normal; font-weight:400; font-size:11px; color:var(--text-muted); text-transform:none; }
+.ia-box{ border-radius:12px; border:1px solid color-mix(in srgb, var(--cc) 35%, transparent); background:linear-gradient(165deg, color-mix(in srgb, var(--cc) 10%, transparent), rgba(0,0,0,.2) 70%); overflow:hidden; }
+.ia-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 13px; border-bottom:1px solid var(--line); }
+.ia-tag{ font-family:var(--font-display); font-style:italic; font-weight:800; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--cc); padding:2px 8px; border-radius:6px; border:1px solid color-mix(in srgb, var(--cc) 45%, transparent); }
+.ia-meta{ margin-left:auto; font-size:10.5px; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+.ia-body{ padding:11px 13px 13px; display:grid; gap:13px; }
+.ia-sec h5{ margin:0 0 7px; font-family:var(--font-display); font-style:italic; font-weight:800; font-size:11.5px; letter-spacing:.8px; text-transform:uppercase; color:var(--text-muted); }
+.ia-story p, .ia-sug p{ margin:0 0 8px; font-size:13px; line-height:1.65; color:var(--text-secondary); }
+.ia-story p:last-child, .ia-sug p:last-child{ margin-bottom:0; }
+.ia-story b, .ia-sug b{ color:var(--text-primary); font-weight:700; }
+.ia-fontes{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.ia-fontes li{ display:grid; grid-template-columns:auto 1fr; gap:9px; align-items:start; font-size:12px; line-height:1.5; color:var(--text-secondary); }
+.ia-src{ font-family:var(--font-display); font-style:italic; font-weight:700; font-size:10px; letter-spacing:.5px; text-transform:uppercase; padding:2px 7px; border-radius:6px; white-space:nowrap; border:1px solid var(--line-2); color:var(--text-secondary); background:rgba(255,255,255,.04); }
+.ia-src-visual_moto{ color:#FFCA8A; border-color:rgba(255,159,64,.4); }
+.ia-src-terceiro{ color:#D9A3FF; border-color:rgba(186,85,255,.4); }
+.ia-src-locatario{ color:#9ECBFF; border-color:rgba(64,158,255,.4); }
+.ia-src-familia{ color:#F9A8D4; border-color:rgba(244,114,182,.4); }
+.ia-src-endereco{ color:#86E6AD; border-color:rgba(46,204,113,.4); }
+.ia-src-empresa_parceira{ color:#5EEAD4; border-color:rgba(20,184,166,.4); }
+.ia-dados{ display:grid; gap:6px; }
+.ia-row{ display:grid; grid-template-columns:86px 1fr; gap:10px; font-size:12.5px; align-items:baseline; }
+.ia-row .k{ font-size:10.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.6px; }
+.ia-row .v{ color:var(--text-primary); font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.ia-row .v small{ font-weight:400; color:var(--text-muted); }
+.ia-mapa{ color:var(--mottu-green-70); text-decoration:none; font-weight:500; font-size:11.5px; margin-left:6px; white-space:nowrap; }
+.ia-mapa:hover{ text-decoration:underline; }
+.ia-qth{ color:#86E6AD; font-weight:700; text-decoration:none; border-bottom:1px dashed rgba(134,230,173,.5); }
+.ia-qth::before{ content:""; display:inline-block; width:9px; height:11px; margin-right:3px; vertical-align:-1px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0C5.4 0 0 5.4 0 12c0 9 12 18 12 18s12-9 12-18C24 5.4 18.6 0 12 0zm0 16.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0C5.4 0 0 5.4 0 12c0 9 12 18 12 18s12-9 12-18C24 5.4 18.6 0 12 0zm0 16.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.ia-qth:hover{ color:#B6F5CF; border-bottom-style:solid; }
+.ia-sug{ --cc:var(--mottu-green-70); margin-top:14px; border-radius:12px; overflow:hidden; background:linear-gradient(165deg, rgba(0,177,49,.14), rgba(0,0,0,.2) 75%); border:1px solid var(--mottu-green-line); }
+.ia-sug .ia-top{ border-bottom:0; padding-bottom:2px; }
+.ia-sug p{ padding:0 14px; }
+.ia-sug p:last-child{ padding-bottom:12px; }
+.ia-prep{ padding:9px 12px; border-radius:10px; font-size:12px; color:var(--text-muted); border:1px dashed var(--line-2); }
 .interp{ padding:10px 12px; border-radius:10px; font-size:12.5px; line-height:1.55; color:var(--text-secondary); background:color-mix(in srgb, var(--cc) 8%, transparent); border-left:2px solid var(--cc); }
 .interp b{ display:block; margin-bottom:4px; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--cc); }
 .disclosure{ display:flex; align-items:center; gap:8px; width:100%; padding:6px 0; border:0; background:none; cursor:pointer; color:var(--text-secondary); font-size:13px; text-align:left; --is:14px; }
@@ -1941,6 +1974,19 @@ const I18N_D = {
 "RecOps": "RecOps",
 "Interpretação": "Interpretación",
 "Relatório consolidado": "Reporte consolidado",
+"Resumo da IA": "Resumen de la IA",
+"A história até aqui": "La historia hasta ahora",
+"De onde veio cada informação": "De dónde vino cada información",
+"Dados para investigação": "Datos para la investigación",
+"Sugestão de continuação": "Sugerencia de continuación",
+"Resumo em preparação": "Resumen en preparación",
+"Visual da moto": "Visual de la moto",
+"Família": "Familia",
+"Empresa parceira": "Empresa aliada",
+"Endereço": "Dirección",
+"Telefone": "Teléfono",
+"Coordenada": "Coordenada",
+"Abrir no Google Maps": "Abrir en Google Maps",
 "Histórico de recusas": "Historial de rechazos",
 "Histórico de comentários": "Historial de comentarios",
 "Ver comentário completo": "Ver comentario completo",
@@ -2280,6 +2326,8 @@ const T = s => { const r = tr(norm(s)); return r == null ? s : r; };
 const M = s => I18N_MOTIVO[String(s).toLowerCase()] || s;
 const SCORE = [["eventos c/ sinal forte", "eventos c/ señal fuerte"], ["GPS ativo força Alta", "GPS activo fuerza Alta"], ["Inadimplência", "Morosidad"], ["Sem atuação", "Sin actuación"], ["sem atuação", "sin actuación"]];
 const R = [
+  [/^gerado em (\d\d\/\d\d) · (\d+) (recusas?|comentários?)$/, m => `generado el ${m[1]} · ${m[2]} ${m[3].startsWith("recusa") ? (m[2] === "1" ? "rechazo" : "rechazos") : (m[2] === "1" ? "comentario" : "comentarios")}`],
+  [/^considera Field \+ RecOps(?: · mais recente: (.+))?$/, m => `considera Field + RecOps${m[1] ? ` · más reciente: ${m[1]}` : ""}`],
   [/^(\d+) placas? enviadas? sa(?:í|i)(?:ram|u) da carteira$/, m => `${m[1]} ${m[1] === "1" ? "placa enviada salió" : "placas enviadas salieron"} de la cartera`],
   [/^(\d+) placas? para avisar$/, m => `${m[1]} ${m[1] === "1" ? "placa" : "placas"} por avisar`],
   [/^(\d+) placas? para avisar · (.+?)( · UF não identificada)?$/, m => `${m[1]} ${m[1] === "1" ? "placa" : "placas"} por avisar · ${m[2]}${m[3] ? " · UF no identificada" : ""}`],
@@ -2682,6 +2730,7 @@ async function __iniciarAppComDados(__payload) {
   const FACEMATCH_BY_PLACA = __obj(__payload.FACEMATCH_BY_PLACA);
   const BO_FURTO_BY_PLACA = __obj(__payload.BO_FURTO_BY_PLACA);
   const RECOPS_OCORRENCIA_BY_PLACA = __obj(__payload.RECOPS_OCORRENCIA_BY_PLACA);
+  const RESUMO_IA_BY_PLACA = __obj(__payload.RESUMO_IA_BY_PLACA);
   const SAIDAS = __arr(__payload.SAIDAS);
   const ENTRADAS = __arr(__payload.ENTRADAS);
   const LOCATARIO_CONTATO_BY_PLACA = __obj(__payload.LOCATARIO_CONTATO_BY_PLACA);
@@ -5395,7 +5444,7 @@ async function __iniciarAppComDados(__payload) {
   function detailHTML(d, estado = "") {
     const loc = LOCATARIO_INFO[d.placa], mod = MODELO_INFO[d.placa], foto = LOCATARIO_FOTO_BY_PLACA[d.placa], ct = LOCATARIO_CONTATO_BY_PLACA[d.placa] || {};
     const fact = (icon, v, pend) => `<div class="${pend ? "pend" : ""}">${ic(icon)}${v}</div>`;
-    return `<tr class="detail ${estado}" data-detail="${d.placa}"><td colspan="${colunasVisiveis().length}"><div class="panel">\n    ${d.aprovadaViaSolicitacaoGestores ? `<div class="gest-banner"><span class="ic">${ic("clipboard", "live")}</span><div class="tx"><b>Origem: Solicitação de Gestores</b><span class="mot"><em>Motivo</em><strong>${esc(d.motivoSolicitacao)}</strong></span></div>\n      <a class="btn sm warn ai" href="${KANBAN_GESTORES_URL}${encodeURIComponent(d.placa)}" target="_blank" rel="noopener">Ver na Solicitação de Gestores ${ic("external")}</a></div>` : ""}\n    <div class="panel-grid">\n      <div class="who">\n        <div class="who-top">${foto ? `<img class="who-photo" src="${esc(foto.url)}" alt="Foto do locatário" loading="lazy" data-photo="${esc(foto.url)}" data-photo-date="${esc(foto.data)}">` : `<div class="who-photo">${ic("user")}</div>`}\n          <div><div class="who-name">${esc(loc ? loc[0] : "Locatário não identificado")}</div></div></div>\n        <div class="facts">\n          ${fact("building", esc(loc ? loc[1] : "—"))}\n          ${fact("bike", mod ? `${esc(mod[0])} · ${mod[1]}` : "—")}\n          ${fact("idcard", ct.cpf ? esc(ct.cpf) : `${ehMx(d) ? "Documento" : "CPF"} <em>aguardando endpoint</em>`, !ct.cpf)}\n          ${fact("phone", ct.celular ? esc(ct.celular) : `Celular <em>aguardando endpoint</em>`, !ct.celular)}\n          ${fact("clock", `Último ping ${esc(ultimaAtualizacaoTexto(d.placa).split(" — ")[1] || "—")}`)}\n        </div>\n      </div>\n      ${fieldColHTML(d)}${recopsColHTML(d)}\n    </div>\n    <div class="acts">\n      <div class="mon-wrap"><a class="btn act ai" style="--ac:var(--mottu-green);--af:#7CE38F" href="${monitorUrl(d.placa)}" target="_blank" rel="noopener" title="${d.evt_gps || d.evt_ping ? "Sinal ativo agora" : "Sem GPS/Ping ativo no momento"}">${mottuMark()}Ver no Monitor</a>${monitorMenuHTML(d)}</div>\n      <button class="btn act ai" style="--ac:var(--sig-cel);--af:var(--sig-cel-fg)" type="button" data-action="mymaps" data-placa="${d.placa}">${ic("mapPinPlus")}Criar MyMaps</button>\n      ${relBotaoHTML(d)}\n      <span class="grow"></span>\n      <button class="btn pri solicit ai" type="button" data-action="solicitar" data-placa="${d.placa}">${ic("send")}Solicitar acionamento</button>\n    </div>\n  </div></td></tr>`;
+    return `<tr class="detail ${estado}" data-detail="${d.placa}"><td colspan="${colunasVisiveis().length}"><div class="panel">\n    ${d.aprovadaViaSolicitacaoGestores ? `<div class="gest-banner"><span class="ic">${ic("clipboard", "live")}</span><div class="tx"><b>Origem: Solicitação de Gestores</b><span class="mot"><em>Motivo</em><strong>${esc(d.motivoSolicitacao)}</strong></span></div>\n      <a class="btn sm warn ai" href="${KANBAN_GESTORES_URL}${encodeURIComponent(d.placa)}" target="_blank" rel="noopener">Ver na Solicitação de Gestores ${ic("external")}</a></div>` : ""}\n    <div class="panel-grid">\n      <div class="who">\n        <div class="who-top">${foto ? `<img class="who-photo" src="${esc(foto.url)}" alt="Foto do locatário" loading="lazy" data-photo="${esc(foto.url)}" data-photo-date="${esc(foto.data)}">` : `<div class="who-photo">${ic("user")}</div>`}\n          <div><div class="who-name">${esc(loc ? loc[0] : "Locatário não identificado")}</div></div></div>\n        <div class="facts">\n          ${fact("building", esc(loc ? loc[1] : "—"))}\n          ${fact("bike", mod ? `${esc(mod[0])} · ${mod[1]}` : "—")}\n          ${fact("idcard", ct.cpf ? esc(ct.cpf) : `${ehMx(d) ? "Documento" : "CPF"} <em>aguardando endpoint</em>`, !ct.cpf)}\n          ${fact("phone", ct.celular ? esc(ct.celular) : `Celular <em>aguardando endpoint</em>`, !ct.celular)}\n          ${fact("clock", `Último ping ${esc(ultimaAtualizacaoTexto(d.placa).split(" — ")[1] || "—")}`)}\n        </div>\n      </div>\n      ${fieldColHTML(d)}${recopsColHTML(d)}\n    </div>\n    ${iaSugestaoHTML(d)}\n    <div class="acts">\n      <div class="mon-wrap"><a class="btn act ai" style="--ac:var(--mottu-green);--af:#7CE38F" href="${monitorUrl(d.placa)}" target="_blank" rel="noopener" title="${d.evt_gps || d.evt_ping ? "Sinal ativo agora" : "Sem GPS/Ping ativo no momento"}">${mottuMark()}Ver no Monitor</a>${monitorMenuHTML(d)}</div>\n      <button class="btn act ai" style="--ac:var(--sig-cel);--af:var(--sig-cel-fg)" type="button" data-action="mymaps" data-placa="${d.placa}">${ic("mapPinPlus")}Criar MyMaps</button>\n      ${relBotaoHTML(d)}\n      <span class="grow"></span>\n      <button class="btn pri solicit ai" type="button" data-action="solicitar" data-placa="${d.placa}">${ic("send")}Solicitar acionamento</button>\n    </div>\n  </div></td></tr>`;
   }
   const DISP_CLASSES = {
     A: {
@@ -5841,13 +5890,48 @@ async function __iniciarAppComDados(__payload) {
       return `<li class="cm ${longo ? "longo" : ""}" style="--ca:${cor}">\n        <div class="cm-h"><span class="rc-ic" aria-hidden="true">${ic("guincho")}</span><span class="rc-n">Recusa <b>#${rec.length - i}</b></span>\n          <span class="cm-when"><b>${esc(fmtDataRecusaBR(x.data))}</b><small>${esc(relativoDe(x.data))}</small></span></div>\n        <div class="cm-t tag" style="--tc:${cor}">${esc(x.motivo || "Recusa sem motivo")}</div>\n        ${origem || sub ? `<div class="rc-chips">${origem ? `<span class="rc-chip">${esc(origem)}</span>` : ""}${sub ? `<span class="rc-chip">${esc(sub)}</span>` : ""}</div>` : ""}\n        ${corpo ? `<div class="cm-b">${negritoZap(corpo)}</div>` : `<div class="cm-b vazio">Sem comentário do agente.</div>`}\n        ${longo ? `<button class="cm-more" type="button" data-cm-more aria-expanded="false">Ver comentário completo</button>` : ""}\n        ${mapa ? `<div><a class="rc-map" href="${mapa}" target="_blank" rel="noopener">${ic("pin")}Ver no mapa</a></div>` : ""}</li>`;
     })).join("")}</ul></div>`;
   }
+  const IA_FONTES = { visual_moto: "Visual da moto", terceiro: "Terceiro", locatario: "Locatário", familia: "Família", endereco: "Endereço", empresa_parceira: "Empresa parceira" };
+  const iaMapa = alvo => {
+    const s = String(alvo || "").trim(), m = s.match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+    return `https://www.google.com/maps?q=${m ? `${m[1]},${m[2]}` : encodeURIComponent(s)}`;
+  };
+  const iaNegrito = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, "");
+  function iaTexto(txt) {
+    const s = String(txt || ""), re = /\[\[QTH:\s*([^\]]+?)\s*\]\]/g;
+    let out = "", i = 0, m;
+    while ((m = re.exec(s))) {
+      const [rotulo, alvo] = m[1].split("|").map((x => x.trim()));
+      out += iaNegrito(s.slice(i, m.index)) + `<a class="ia-qth" href="${esc(iaMapa(alvo || rotulo))}" target="_blank" rel="noopener" title="Abrir no Google Maps">${esc(rotulo)}</a>`;
+      i = re.lastIndex;
+    }
+    return (out + iaNegrito(s.slice(i))).split(/\n{2,}/).map((p => `<p>${p.replace(/\n/g, "<br>")}</p>`)).join("");
+  }
+  const iaDiaMes = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" }); };
+  function iaBoxHTML(res, b, rotuloQtd) {
+    if (!b || !b.historia) return "";
+    const fontes = (b.fontes || []).map((x => `<li><span class="ia-src ia-src-${esc(x.fonte)}">${esc(IA_FONTES[x.fonte] || x.fonte || "Relato")}</span><span>${esc(x.texto)}</span></li>`)).join("");
+    const dados = (b.dados || []).map((x => {
+      const alvo = x.lat != null && x.lon != null ? `${x.lat},${x.lon}` : x.tipo === "endereco" ? x.valor : null;
+      return `<div class="ia-row"><span class="k">${esc({ endereco: "Endereço", telefone: "Telefone", documento: "Documento", coordenada: "Coordenada" }[x.tipo] || x.tipo)}</span><span class="v">${esc(x.valor)}${x.de_quem ? ` <small>· ${esc(x.de_quem)}</small>` : ""}${alvo ? `<a class="ia-mapa" href="${esc(iaMapa(alvo))}" target="_blank" rel="noopener">Ver no mapa</a>` : ""}</span></div>`;
+    })).join("");
+    return `<div class="ia-box"><div class="ia-top"><span class="ia-tag">Resumo da IA</span><span class="ia-meta">gerado em ${esc(iaDiaMes(res.geradoEm))} · ${esc(rotuloQtd)}</span></div>
+      <div class="ia-body"><div class="ia-sec ia-story"><h5>A história até aqui</h5>${iaTexto(b.historia)}</div>
+      ${fontes ? `<div class="ia-sec"><h5>De onde veio cada informação</h5><ul class="ia-fontes">${fontes}</ul></div>` : ""}
+      ${dados ? `<div class="ia-sec"><h5>Dados para investigação</h5><div class="ia-dados">${dados}</div></div>` : ""}</div></div>`;
+  }
+  function iaSugestaoHTML(d) {
+    const res = RESUMO_IA_BY_PLACA[d.placa], s = res && res.sugestao;
+    if (!s || !s.texto) return "";
+    return `<div class="ia-sug"><div class="ia-top"><span class="ia-tag">Sugestão de continuação</span><span class="ia-meta">considera Field + RecOps${s.fato_base_data ? ` · mais recente: ${esc(s.fato_base_data)}` : ""}</span></div>${iaTexto(s.texto)}</div>`;
+  }
+  const iaPreparo = `<div class="ia-prep">Resumo em preparação</div>`;
   function fieldColHTML(d) {
     const r = RECUSAS_BY_PLACA[d.placa], rec = r && r.recusas ? [ ...r.recusas ].reverse() : [];
-    return `<section class="col" style="--cc:var(--sig-cel)"><h4>${ic("hardhat")}Field<span>${rec.length} recusa${rec.length === 1 ? "" : "s"} de campo</span></h4>\n    ${r && r.interpretacao ? `<div class="interp"><b>Interpretação</b>${esc(r.interpretacao)}</div>` : ""}\n    ${rec.length ? recusasHTML("f-" + d.placa, rec) : `<div class="empty-note">Nenhuma recusa de campo registrada.</div>`}</section>`;
+    return `<section class="col" style="--cc:var(--sig-cel)"><h4>${ic("hardhat")}Field<span>${rec.length} recusa${rec.length === 1 ? "" : "s"} de campo</span></h4>\n    ${(res => res && res.field && res.field.historia ? iaBoxHTML(res, res.field, `${res.nRecusas ?? rec.length} recusa${(res.nRecusas ?? rec.length) === 1 ? "" : "s"}`) : res ? "" : r && r.interpretacao ? `<div class="interp"><b>Interpretação</b>${esc(r.interpretacao)}</div>` : rec.length ? iaPreparo : "")(RESUMO_IA_BY_PLACA[d.placa])}\n    ${rec.length ? recusasHTML("f-" + d.placa, rec) : `<div class="empty-note">Nenhuma recusa de campo registrada.</div>`}</section>`;
   }
   function recopsColHTML(d) {
     const ro = RECOPS_OCORRENCIA_BY_PLACA[d.placa], coms = ro && ro.comentarios ? [ ...ro.comentarios ].reverse() : [];
-    return `<section class="col" style="--cc:var(--mottu-green-70)"><h4>${ic("clipboard")}RecOps<span>${coms.length} comentário${coms.length === 1 ? "" : "s"}</span></h4>\n    ${ro && ro.interpretacao ? `<div class="interp"><b>Relatório consolidado</b>${esc(ro.interpretacao)}</div>` : ""}\n    ${coms.length ? comentariosHTML("r-" + d.placa, coms) : `<div class="empty-note">Nenhum histórico de tratativa RecOps registrado.</div>`}</section>`;
+    return `<section class="col" style="--cc:var(--mottu-green-70)"><h4>${ic("clipboard")}RecOps<span>${coms.length} comentário${coms.length === 1 ? "" : "s"}</span></h4>\n    ${(res => res && res.recops && res.recops.historia ? iaBoxHTML(res, res.recops, `${res.nComentarios ?? coms.length} comentário${(res.nComentarios ?? coms.length) === 1 ? "" : "s"}`) : res ? "" : ro && ro.interpretacao ? `<div class="interp"><b>Relatório consolidado</b>${esc(ro.interpretacao)}</div>` : coms.length ? iaPreparo : "")(RESUMO_IA_BY_PLACA[d.placa])}\n    ${coms.length ? comentariosHTML("r-" + d.placa, coms) : `<div class="empty-note">Nenhum histórico de tratativa RecOps registrado.</div>`}</section>`;
   }
   const movAberto = new Set;
   const TZ_SP = "America/Sao_Paulo";
