@@ -1563,7 +1563,7 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
 .rw-ia{ font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:6px; border:1px solid var(--rv-line2); color:var(--rv-t2); }
 .rw-ia-btn{ margin-top:14px; }
 .rw-dono{ padding:2px 9px; border-radius:6px; font-size:11.5px; font-weight:700; color:#0B0E0D; background:var(--ac); }
-.rw-pills{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px; }
+.rw-pills{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 20px; }
 .rw-pill{ display:inline-flex; align-items:center; gap:6px; padding:0 12px; height:34px; border-radius:999px; background:var(--rv-s2); border:1px solid var(--rv-line); font-size:13px; color:var(--rv-t2); cursor:text; }
 .rw-pill:focus-within{ border-color:var(--rv-brand-line); }
 .rw-pill input, .rw-pill select{ border:0; outline:0; background:none; color:var(--rv-t1); font:inherit; font-weight:600; padding:0; }
@@ -1574,6 +1574,61 @@ body.rel-arrastando .rp-alvo{ color:var(--rv-brand); border-color:var(--rv-brand
 .rw-pill.st select{ cursor:pointer; color:inherit; padding-right:2px; }
 .rw-pill.st select option{ color:#111; }
 .rw-pill.st.ok{ color:var(--rv-ok); background:var(--rv-ok-bg); } .rw-pill.st.bad{ color:var(--rv-bad); background:var(--rv-bad-bg); } .rw-pill.st.run{ color:var(--rv-run); background:var(--rv-run-bg); } .rw-pill.st.tel{ color:var(--rv-tel); background:var(--rv-tel-bg); } .rw-pill.st.neu{ color:var(--rv-neu); background:var(--rv-neu-bg); }
+.rv-dot.mud{ background:#6FC3FF; } .rv-st.mud{ color:#6FC3FF; background:rgba(111,195,255,.10); }
+.rw-pill.auto{ height:auto; min-height:34px; padding:4px 12px; }
+.rw-auto{ display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:600; color:var(--rv-brand); white-space:nowrap; --is:11px; }
+.rw-dsf{ position:relative; --dc:var(--rv-run); --db:var(--rv-run-bg); }
+.rw-dsf.ok{ --dc:var(--rv-ok); --db:var(--rv-ok-bg); } .rw-dsf.bad{ --dc:var(--rv-bad); --db:var(--rv-bad-bg); } .rw-dsf.tel{ --dc:var(--rv-tel); --db:var(--rv-tel-bg); } .rw-dsf.neu{ --dc:var(--rv-neu); --db:var(--rv-neu-bg); } .rw-dsf.mud{ --dc:#6FC3FF; --db:rgba(111,195,255,.10); }
+.rw-dsf-b{ display:flex; align-items:center; gap:10px; min-width:200px; height:40px; padding:0 12px 0 14px; border-radius:12px; border:1px solid color-mix(in srgb, var(--dc) 45%, transparent); background:var(--db); color:var(--dc); cursor:pointer; font-family:var(--font-body); text-align:left; --is:14px; }
+.rw-dsf-b:hover:not(:disabled){ border-color:var(--dc); }
+.rw-dsf-b:disabled{ cursor:default; }
+.rw-dsf-b .rv-dot{ width:10px; height:10px; background:var(--dc); }
+.rw-dsf-t{ display:flex; flex-direction:column; line-height:1.1; }
+.rw-dsf-t small{ font-size:9.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--rv-t3); }
+.rw-dsf-t b{ font-size:13.5px; font-weight:650; }
+.rw-dsf-b svg{ margin-left:auto; color:var(--rv-t2); }
+.rw-dsf-m{ position:absolute; top:calc(100% + 6px); left:0; z-index:20; width:420px; padding:8px 10px 10px; border-radius:14px; background:var(--rv-s3); border:1px solid var(--rv-line2); box-shadow:0 18px 40px rgba(0,0,0,.55); }
+.rw-dsf-m[hidden]{ display:none; }
+.rw-dsf-g{ margin:8px 4px 6px; font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--rv-t3); }
+.rw-dsf-l{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.rw-dsf-o{ display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:10px; border:1px solid var(--rv-line); background:var(--rv-s2); color:var(--rv-t1); font:13px var(--font-body); cursor:pointer; text-align:left; }
+.rw-dsf-o:hover{ border-color:var(--rv-line2); background:#28302a; }
+.rw-dsf-o.on{ border-color:var(--rv-brand-line); background:var(--rv-brand-soft); }
+.rw-iag{ display:flex; align-items:center; gap:2px; margin-left:4px; padding:2px 2px 2px 10px; border-radius:9px; background:linear-gradient(90deg, rgba(201,167,255,.14), rgba(201,167,255,.04)); border:1px solid rgba(201,167,255,.35); }
+.rw-iag-l{ display:flex; align-items:center; gap:6px; margin-right:6px; font:800 italic 11px var(--font-display); letter-spacing:.06em; text-transform:uppercase; color:#C9A7FF; white-space:nowrap; }
+.rw-iag-l::before{ content:""; width:12px; height:12px; background:#C9A7FF; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 5.8 3.6 8.9 9.5 9.5v1C15.6 11.1 12.6 14.2 12 20h-1c-.6-5.8-3.6-8.9-9.5-9.5v-1C7.4 8.9 10.4 5.8 11 0zM20 14c.3 2.6 1.4 3.7 4 4-2.6.3-3.7 1.4-4 4-.3-2.6-1.4-3.7-4-4 2.6-.3 3.7-1.4 4-4z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 5.8 3.6 8.9 9.5 9.5v1C15.6 11.1 12.6 14.2 12 20h-1c-.6-5.8-3.6-8.9-9.5-9.5v-1C7.4 8.9 10.4 5.8 11 0zM20 14c.3 2.6 1.4 3.7 4 4-2.6.3-3.7 1.4-4 4-.3-2.6-1.4-3.7-4-4 2.6-.3 3.7-1.4 4-4z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.rw-iag button{ position:relative; display:flex; flex-direction:column; align-items:flex-start; line-height:1.1; padding:4px 12px; }
+.rw-iag button small{ margin-top:2px; font-size:10px; font-weight:400; color:var(--rv-t3); }
+.rw-iag button[aria-selected="true"]{ background:rgba(201,167,255,.18); color:#fff; }
+.rw-ping, .pf .pf-ia{ position:absolute; width:8px; height:8px; border-radius:50%; background:#C9A7FF; }
+.rw-ping{ top:4px; right:4px; }
+.pf .pf-ia{ top:2px; left:4px; box-shadow:0 0 0 2px #0B0C0B; }
+.rw-ping::after, .pf .pf-ia::after{ content:""; position:absolute; inset:0; border-radius:50%; background:#C9A7FF; animation:rw-ping 1.6s ease-out infinite; }
+@keyframes rw-ping{ to{ transform:scale(3.2); opacity:0; } }
+@media (prefers-reduced-motion: reduce){ .rw-ping::after, .pf .pf-ia::after{ animation:none; } }
+.rw-dupla{ display:grid; grid-template-columns:minmax(0, 1fr) 320px; min-height:100%; }
+.rw-dupla .rw-prev{ max-width:none; }
+.rw-ban{ margin-bottom:14px; padding:12px 14px; border-radius:12px; background:rgba(201,167,255,.08); border:1px solid rgba(201,167,255,.28); }
+.rw-ban b{ display:block; font-size:13.5px; }
+.rw-ban span{ font-size:12.5px; color:var(--rv-t2); }
+.rw-ban-n{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.rw-chip{ display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; border:1px solid var(--rv-line2); font-size:11.5px; font-weight:500; color:var(--rv-t3); white-space:nowrap; }
+.rw-chip.voce{ color:var(--rv-brand); border-color:var(--rv-brand-line); background:var(--rv-brand-soft); }
+.rw-chip.ia{ color:#C9A7FF; border-color:rgba(201,167,255,.4); background:rgba(201,167,255,.08); }
+.rw-chip.esteira{ color:#6FC3FF; border-color:rgba(111,195,255,.35); background:rgba(111,195,255,.08); }
+.rw-fonte{ padding:22px 16px; background:var(--rv-s2); border-left:1px solid var(--rv-line); }
+.rw-fonte h3{ margin:0 0 2px; font:800 italic 13px var(--font-display); letter-spacing:.04em; text-transform:uppercase; }
+.rw-fonte-s{ margin-bottom:12px; font-size:11.5px; color:var(--rv-t3); }
+.rw-fo{ margin-bottom:8px; padding:9px 10px; border-radius:10px; border:1px solid var(--rv-line); background:var(--rv-s1); }
+.rw-fo[data-rel-sel]{ cursor:pointer; }
+.rw-fo[data-rel-sel]:hover{ border-color:var(--rv-line2); }
+.rw-fo-h{ display:flex; align-items:center; gap:8px; }
+.rw-fo-h b{ font-size:13px; }
+.rw-fo-h .rw-chip{ margin-left:auto; }
+.rw-fo-l{ margin-top:6px; font-size:11.5px; line-height:1.45; color:var(--rv-t3); }
+.rw-fo q{ display:block; margin-top:4px; padding:7px 9px; border-left:2px solid #C9A7FF; border-radius:0 8px 8px 0; background:rgba(201,167,255,.05); font-size:12px; line-height:1.45; color:var(--rv-t2); quotes:none; }
+.rw-fo-p{ display:flex; flex-direction:column; gap:1px; margin-top:6px; padding-top:6px; border-top:1px solid var(--rv-line); font-size:11.5px; color:var(--rv-t2); }
+@media (max-width:1200px){ .rw-dupla{ grid-template-columns:1fr; } .rw-fonte{ border-left:0; border-top:1px solid var(--rv-line); } }
 .rw-pill :disabled{ cursor:default; color:inherit; opacity:1; }
 .rw-paper{ display:block; width:100%; box-sizing:border-box; padding:20px 22px; border-radius:14px; background:var(--rv-s2); border:1px solid var(--rv-line); color:var(--rv-t1); font:15px/1.7 var(--font-body); }
 .rw-tx{ min-height:220px; resize:none; outline:0; overflow:hidden; }
@@ -2320,7 +2375,7 @@ const D = Object.assign({}, I18N_D, {
   "Placas enviadas numa planilha que saíram da carteira antes de o envio vencer. Copie o aviso, mande para a empresa e marque como avisado.": "Placas enviadas en una planilla que salieron de la cartera antes de que venciera el envío. Copia el aviso, envíalo a la empresa y márcalo como avisado.",
   "Nenhum aviso pendente. Tudo em dia.": "Ningún aviso pendiente. Todo al día.",
   "Ocorrência aberta": "Incidencia abierta",
-  "Escrever": "Escribir", "Prévia": "Vista previa", "Relatório 18h50": "Informe 18h50", "Geral 19h": "General 19h", "Gerar agora": "Generar ahora", "Gerar de novo agora": "Generar de nuevo ahora", "O relatório geral sai sozinho às 19h.": "El informe general sale solo a las 19h.", "rascunho da IA": "borrador de la IA", "Pedir rascunho à IA agora": "Pedir borrador a la IA ahora", "A IA está escrevendo…": "La IA está escribiendo…", "Exatamente o que será copiado": "Exactamente lo que se copiará",
+  "Escrever": "Escribir", "Prévia": "Vista previa", "Relatório 18h50": "Informe 18h50", "Geral 19h": "General 19h", "Relatório de IA": "Informe de IA", "Do analista": "Del analista", "sai às 18h50": "sale a las 18h50", "sai às 19h": "sale a las 19h", "Geral": "General", "Mudou de situação": "Cambió de situación", "Desfecho": "Desenlace", "Resultado": "Resultado", "Ainda em curso": "Aún en curso", "Encerrado sem ação": "Cerrado sin acción", "Outro": "Otro", "do acionamento de hoje": "de la activación de hoy", "De onde veio cada texto": "De dónde vino cada texto", "De onde veio cada parte": "De dónde vino cada parte", "Só você vê. Não vai no relatório copiado.": "Solo tú lo ves. No va en el informe copiado.", "Tem comentário no sistema · a IA escreve às 18h50": "Tiene comentario en el sistema · la IA escribe a las 18h50", "Tem comentário no sistema · use Pedir rascunho à IA agora": "Tiene comentario en el sistema · usa Pedir borrador a la IA ahora", "Sem comentário no sistema · escreva na aba Escrever": "Sin comentario en el sistema · escribe en la pestaña Escribir", "Seu texto": "Tu texto", "Texto do analista": "Texto del analista", "Sem texto": "Sin texto", "Este relatório usa o que você escreveu na carteira.": "Este informe usa lo que escribiste en la cartera.", "Este relatório usa o que foi escrito na carteira.": "Este informe usa lo que se escribió en la cartera.", "A IA só escreve nas placas que ficaram sem texto, a partir do comentário do acionamento ou do comentário do dia no sistema.": "La IA solo escribe en las placas que quedaron sin texto, a partir del comentario de la activación o del comentario del día en el sistema.", "Os números vêm da esteira de inadimplência.": "Los números vienen de la cola de morosidad.", "Esteira": "Cola", "Analistas": "Analistas", "Relatório de IA pronto": "Informe de IA listo", "Gerar agora": "Generar ahora", "Gerar de novo agora": "Generar de nuevo ahora", "O relatório geral sai sozinho às 19h.": "El informe general sale solo a las 19h.", "rascunho da IA": "borrador de la IA", "Pedir rascunho à IA agora": "Pedir borrador a la IA ahora", "A IA está escrevendo…": "La IA está escribiendo…", "Exatamente o que será copiado": "Exactamente lo que se copiará",
   "para escrever": "por escribir", "Copie quando todas estiverem prontas": "Copia cuando todas estén listas",
   "Próxima": "Siguiente", "próxima": "siguiente", "trocar de placa ·": "cambiar de placa ·", "Salvo agora": "Guardado ahora",
   "Tirar do relatório": "Quitar del informe", "adicionada por você": "agregada por ti",
@@ -4176,7 +4231,7 @@ async function __iniciarAppComDados(__payload) {
   ];
   const REL_POR_ID = Object.fromEntries(REL_ANALISTAS.map((a => [ a.id, a ])));
   const REL_EU_KEY = "recops_eu";
-  const REL_STATUS = [ "RECUPERADA", "Sem sucesso", "Pago", "Em andamento", "Tratativa telefônica", "Cancelado", "Falso positivo" ];
+  const REL_STATUS = [ "RECUPERADA", "Sem sucesso", "Mudou de situação", "Pago", "Em andamento", "Tratativa telefônica", "Cancelado", "Falso positivo" ];
   const relHoje = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ_SP }).format(new Date);
   const relEu = () => { const id = store.get(REL_EU_KEY, null); return REL_POR_ID[id] ? id : null; };
   let REL = { data: "", relatorios: {}, auto: {}, sugestoes: {}, erro_bq: null, carregado_em: 0, carregando: false, erro: null };
@@ -4200,12 +4255,18 @@ async function __iniciarAppComDados(__payload) {
     for (const [ placa, x ] of Object.entries(salvos)) {
       const sug = (REL.sugestoes[id] || []).find((s => s.placa === placa));
       const base = out.get(placa) || { placa, origem: x.origem || "manual", empresa: "", status: x.origem === "sugestao" ? "Tratativa telefônica" : "Em andamento", dias: relDias(placa, sug ? sug.dias : null), texto: "", ordem: relMs(x.add_em) };
-      const it = { ...base, sug, editado: !!x.editado_em };
+      const it = { ...base, sug, editado: !!x.editado_em, empresaSalva: "empresa" in x };
       for (const k of [ "empresa", "status", "texto", "dias" ]) if (k in x) it[k] = x[k];
       it.ia = x.origem_texto === "ia" && !!String(x.texto || "").trim();
       out.set(placa, it);
     }
+    for (const it of out.values()) if (!it.empresa && !it.empresaSalva) { const e = relEmpresaDia(it.placa); if (e) { it.empresa = e; it.empresaAuto = true; } }
     return [ ...out.values() ].sort(((a, b) => a.ordem - b.ordem));
+  }
+  function relEmpresaDia(placa) {
+    let melhor = null;
+    for (const l of Object.values(REL.auto || {})) for (const a of l || []) if (a.placa === placa && relEmpresaCurta(a.empresa) && (!melhor || String(a.criado || "") > String(melhor.criado || ""))) melhor = a;
+    return melhor ? relEmpresaCurta(melhor.empresa) : "";
   }
   function relSugestoes(id) {
     const tem = new Set(relItens(id).map((i => i.placa))), disp = (REL.relatorios[id] || {}).dispensados || [];
@@ -4226,14 +4287,14 @@ async function __iniciarAppComDados(__payload) {
     if (ids.length === 1) return (blocos[0] ? blocos[0][1] : []).map(relTextoItem).join("\n\n\n");
     return blocos.map((([ id, l ]) => `*${REL_POR_ID[id].nome}*\n\n${l.map(relTextoItem).join("\n\n\n")}`)).join("\n\n\n\n");
   }
-  const REL_EMOJI = { RECUPERADA: "✅", "Sem sucesso": "❌", "Em andamento": "⏳", "Tratativa telefônica": "📱", Pago: "💰", Cancelado: "🚫", "Falso positivo": "⚪" };
-  const REL_ORDEM18 = { RECUPERADA: 0, "Sem sucesso": 1, "Em andamento": 2 };
+  const REL_EMOJI = { RECUPERADA: "✅", "Sem sucesso": "❌", "Mudou de situação": "🔄", "Em andamento": "⏳", "Tratativa telefônica": "📱", Pago: "💰", Cancelado: "🚫", "Falso positivo": "⚪" };
+  const REL_ORDEM18 = { RECUPERADA: 0, "Sem sucesso": 1, "Mudou de situação": 2, "Em andamento": 3 };
   const relDiaSemana = iso => new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, weekday: "long" }).format(new Date(`${iso}T12:00:00-03:00`)).replace(/-feira$/, "");
   function relTexto18(id) {
-    const l = relItens(id).map(((i, k) => ({ i, k }))).sort(((a, b) => (REL_ORDEM18[a.i.status] ?? 3) - (REL_ORDEM18[b.i.status] ?? 3) || a.k - b.k)).map((x => x.i));
+    const l = relItens(id).map(((i, k) => ({ i, k }))).sort(((a, b) => (REL_ORDEM18[a.i.status] ?? 4) - (REL_ORDEM18[b.i.status] ?? 4) || a.k - b.k)).map((x => x.i));
     const n = st => l.filter((i => i.status === st)).length, d = REL.data;
     const linhas = l.map((i => { const t = String(i.texto || "").replace(/\s*\n+\s*/g, " ").trim(); return `${REL_EMOJI[i.status] || "•"} ${i.placa}${i.dias != null && i.dias !== "" ? ` – ${i.dias} dias` : ""} – ${relStRotulo(i.status) === "Telefone" ? "Tratativa telefônica" : relStRotulo(i.status)}${t ? `\n  ↳ ${t}` : ""}`; }));
-    return [ `RELATÓRIO RECOPS – ${REL_POR_ID[id].nome} – ${d.slice(8, 10)}/${d.slice(5, 7)} (${relDiaSemana(d)})`, "", `📞 Acionamentos: ${(REL.auto[id] || []).length}`, `✅ Recuperadas: ${n("RECUPERADA")}`, `❌ Sem sucesso: ${n("Sem sucesso")}`, ...linhas.length ? [ "", linhas.join("\n\n") ] : [] ].join("\n");
+    return [ `RELATÓRIO RECOPS – ${REL_POR_ID[id].nome} – ${d.slice(8, 10)}/${d.slice(5, 7)} (${relDiaSemana(d)})`, "", `📞 Acionamentos: ${(REL.auto[id] || []).length}`, `✅ Recuperadas: ${n("RECUPERADA")}`, `❌ Sem sucesso: ${n("Sem sucesso")}`, ...n("Mudou de situação") ? [ `🔄 Mudou de situação: ${n("Mudou de situação")}` ] : [], ...linhas.length ? [ "", linhas.join("\n\n") ] : [] ].join("\n");
   }
   const relTexto18Ver = () => relIdsVer().filter((id => relItens(id).length || (REL.auto[id] || []).length)).map(relTexto18).join("\n\n\n");
   const relDiaRotulo = iso => { const h = relHoje(), o = new Intl.DateTimeFormat("en-CA", { timeZone: TZ_SP }).format(new Date(Date.now() - 864e5)); const d = new Date(`${iso}T12:00:00-03:00`); const dd = new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, weekday: "short", day: "2-digit", month: "2-digit" }).format(d).replace(".", ""); return iso === h ? `Hoje · ${dd}` : iso === o ? `Ontem · ${dd}` : dd; };
@@ -4362,15 +4423,30 @@ async function __iniciarAppComDados(__payload) {
     if (typeof renderTable === "function") renderTable();
   }
   const relPronta = i => !!String(i.texto || "").trim();
-  const relStClasse = s => s === "RECUPERADA" || s === "Pago" ? "ok" : s === "Sem sucesso" || s === "Cancelado" ? "bad" : s === "Tratativa telefônica" ? "tel" : s === "Falso positivo" ? "neu" : "run";
+  const relStClasse = s => s === "RECUPERADA" || s === "Pago" ? "ok" : s === "Sem sucesso" || s === "Cancelado" ? "bad" : s === "Tratativa telefônica" ? "tel" : s === "Mudou de situação" ? "mud" : s === "Falso positivo" ? "neu" : "run";
   const relStRotulo = s => s === "RECUPERADA" ? "Recuperada" : s === "Tratativa telefônica" ? "Telefone" : s;
   const relHora = t => t ? new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, hour: "2-digit", minute: "2-digit" }).format(new Date(t)) : "";
   const relDiaLongo = iso => new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, weekday: "long", day: "2-digit", month: "2-digit" }).format(new Date(`${iso}T12:00:00-03:00`));
-  let relSel = null, relAba = "escrever";
+  let relSel = null, relAba = "escrever", relPingSig = "";
+  const REL_VISTO_KEY = "recops_ia_visto";
+  const relAgoraHM = () => Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ_SP, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date).replace(/\D/g, ""));
+  function relIaNovo(aba) {
+    const h = relHoje(), eu = relEu();
+    if (!eu || relAgoraHM() < (aba === "r18" ? 1850 : 1900)) return false;
+    if ((store.get(REL_VISTO_KEY, {}) || {})[aba] === h) return false;
+    return aba === "r18" ? REL.data === h && relItens(eu).length > 0 : true;
+  }
+  function relIaVisto(aba) { if (!relIaNovo(aba)) return; const v = store.get(REL_VISTO_KEY, {}) || {}; v[aba] = relHoje(); store.set(REL_VISTO_KEY, v); const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b); }
+  const REL_DSF = [ [ "Resultado", [ "RECUPERADA", "Pago", "Sem sucesso", "Mudou de situação" ] ], [ "Ainda em curso", [ "Em andamento", "Tratativa telefônica" ] ], [ "Encerrado sem ação", [ "Cancelado", "Falso positivo" ] ] ];
+  function relDsfHTML(i, ro) {
+    const cls = relStClasse(i.status), grupos = REL_DSF.some((([ , l ]) => l.includes(i.status))) ? REL_DSF : [ ...REL_DSF, [ "Outro", [ i.status ] ] ];
+    const op = s => `<button type="button" role="option" aria-selected="${s === i.status}" class="rw-dsf-o ${s === i.status ? "on" : ""}" data-rel-dsf-op="${esc(s)}"><span class="rv-dot ${relStClasse(s)}"></span>${esc(relStRotulo(s) === "Telefone" ? "Tratativa telefônica" : relStRotulo(s))}</button>`;
+    return `<div class="rw-dsf ${cls}" data-rel-dsf><button type="button" class="rw-dsf-b" data-rel-dsf-abrir aria-haspopup="listbox" aria-expanded="false" ${ro ? "disabled" : ""}><span class="rv-dot ${cls}"></span><span class="rw-dsf-t"><small>Desfecho</small><b>${esc(relStRotulo(i.status) === "Telefone" ? "Tratativa telefônica" : relStRotulo(i.status))}</b></span>${ro ? "" : ic("chevDown")}</button><div class="rw-dsf-m" role="listbox" hidden>${grupos.map((([ g, l ]) => `<div class="rw-dsf-g">${esc(g)}</div><div class="rw-dsf-l">${l.map(op).join("")}</div>`)).join("")}</div></div>`;
+  }
   function relBtnHTML() {
     const eu = relEu(), a = eu && REL_POR_ID[eu], n = eu && REL.data === relHoje() ? relItens(eu).length : 0, sg = eu ? relSugestoes(eu).length : 0;
     if (!a) return `<span class="av">?</span><span class="pf-tx"><b>Quem é você?</b><small>Toque para entrar</small></span>${ic("chevDown", "cs-ch")}`;
-    return `<span class="av" style="--ac:${a.cor}">${a.ini}</span>${sg ? `<i class="pf-s" title="${sg} sugestão(ões)"></i>` : ""}<span class="pf-tx"><b>${esc(a.curto)}</b><small><em>${n}</em> ${n === 1 ? "moto hoje" : "motos hoje"}</small></span>${ic("chevDown", "cs-ch")}`;
+    return `<span class="av" style="--ac:${a.cor}">${a.ini}</span>${sg ? `<i class="pf-s" title="${sg} sugestão(ões)"></i>` : ""}${relIaNovo("r18") || relIaNovo("geral") ? `<i class="pf-ia" title="Relatório de IA pronto"></i>` : ""}<span class="pf-tx"><b>${esc(a.curto)}</b><small><em>${n}</em> ${n === 1 ? "moto hoje" : "motos hoje"}</small></span>${ic("chevDown", "cs-ch")}`;
   }
   function relBtnPinta(b) {
     const h = relBtnHTML();
@@ -4449,9 +4525,10 @@ async function __iniciarAppComDados(__payload) {
   function relTelaBarra() {
     const bar = document.querySelector(".rw-bar");
     if (!bar) return;
+    relPingSig = `${relIaNovo("r18")}|${relIaNovo("geral")}`;
     const eu = relEu();
     const avs = REL_ANALISTAS.map((a => { const n = relItens(a.id).length; return `<button type="button" class="rv-av ${relVer === a.id ? "on" : ""} ${n ? "" : "vazio"}" style="--ac:${a.cor}" data-rel-ver="${a.id}" title="${esc(a.nome)} · ${n} placa${n === 1 ? "" : "s"}${a.id === eu ? " (você)" : ""}">${a.ini}${n ? `<i>${n}</i>` : ""}</button>`; })).join("");
-    bar.innerHTML = `<div class="rw-tabs" role="tablist"><button type="button" role="tab" aria-selected="${relAba === "escrever"}" data-rel-aba="escrever">Escrever</button><button type="button" role="tab" aria-selected="${relAba === "previa"}" data-rel-aba="previa">Prévia</button><button type="button" role="tab" aria-selected="${relAba === "r18"}" data-rel-aba="r18">Relatório 18h50</button><button type="button" role="tab" aria-selected="${relAba === "geral"}" data-rel-aba="geral">Geral 19h</button></div>
+    bar.innerHTML = `<div class="rw-tabs" role="tablist"><button type="button" role="tab" aria-selected="${relAba === "escrever"}" data-rel-aba="escrever">Escrever</button><button type="button" role="tab" aria-selected="${relAba === "previa"}" data-rel-aba="previa">Prévia</button><div class="rw-iag" role="group" aria-label="Relatório de IA"><span class="rw-iag-l">Relatório de IA</span><button type="button" role="tab" aria-selected="${relAba === "r18"}" data-rel-aba="r18">Do analista<small>sai às 18h50</small>${relIaNovo("r18") ? `<i class="rw-ping"></i>` : ""}</button><button type="button" role="tab" aria-selected="${relAba === "geral"}" data-rel-aba="geral">Geral<small>sai às 19h</small>${relIaNovo("geral") ? `<i class="rw-ping"></i>` : ""}</button></div></div>
       <div class="rw-avs">${avs}<button type="button" class="rw-todos ${relVer === "todos" ? "on" : ""}" data-rel-ver="todos">Todos</button></div>
       <button class="rw-copy" type="button" data-rel-copiar>${ic("copy")}Copiar relatório</button><button class="rv-x" type="button" data-action="close-modal" aria-label="Fechar">${ic("x")}</button>`;
   }
@@ -4464,7 +4541,8 @@ async function __iniciarAppComDados(__payload) {
       const G = REL_GERAL, g = G.data === REL.data ? G.geral : null;
       const quando = g && g.gerado_em ? new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(g.gerado_em)) : "";
       const topo = G.carregando ? "Carregando…" : G.gerando ? "Montando o relatório geral com os dados de agora…" : G.erro ? `Não carregou (${G.erro})` : g ? `Gerado em ${quando}${g.ia_falhou ? " · a IA não respondeu, as pendentes saíram sem o ↳" : ""}` : REL.data === relHoje() ? "O relatório geral sai sozinho às 19h." : "Não há relatório geral guardado para este dia.";
-      body.innerHTML = `<div class="rw-prev"><div class="rw-pk">${esc(topo)}</div>${g ? `<pre class="rw-paper rel-pre" data-no-i18n>${esc(g.texto)}</pre>` : ""}<button type="button" class="rv-b line rw-ia-btn" data-rel-geral-gerar ${G.gerando || G.carregando ? "disabled" : ""}>${g ? "Gerar de novo agora" : "Gerar agora"}</button></div>`;
+      const ban = `<div class="rw-ban"><b>Os números vêm da esteira de inadimplência.</b><span>A IA só escreve o ↳ do que falta em cada placa pendente. O resto é conta feita com os dados.</span></div>`;
+      body.innerHTML = `<div class="rw-dupla"><div class="rw-prev">${ban}<div class="rw-pk">${esc(topo)}</div>${g ? `<pre class="rw-paper rel-pre" data-no-i18n>${esc(g.texto)}</pre>` : ""}<button type="button" class="rv-b line rw-ia-btn" data-rel-geral-gerar ${G.gerando || G.carregando ? "disabled" : ""}>${g ? "Gerar de novo agora" : "Gerar agora"}</button></div>${relFonteGeralHTML(g)}</div>`;
       foot.innerHTML = "";
       if (G.data !== REL.data && !G.carregando) relGeral("ler");
       return;
@@ -4473,7 +4551,9 @@ async function __iniciarAppComDados(__payload) {
       const t = relTexto18Ver(), sem = l.filter((x => !String(x.i.texto || "").trim())).length, nIa = l.filter((x => x.i.ia)).length;
       const antes = REL.data === relHoje() && Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ_SP, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date).replace(/\D/g, "")) < 1850;
       const podeIa = relVer !== "todos" && relVer === relEu() && sem;
-      body.innerHTML = `<div class="rw-prev"><div class="rw-pk">${sem ? `${sem} placa${sem === 1 ? "" : "s"} sem descrição${antes ? " · a IA escreve o rascunho às 18h50" : ""}` : "Exatamente o que será copiado"}${nIa ? ` · ${nIa} com rascunho da IA, revise antes de copiar` : ""}</div><pre class="rw-paper rel-pre" data-no-i18n>${esc(t || "Nada para copiar ainda.")}</pre>${podeIa ? `<button type="button" class="rv-b line rw-ia-btn" data-rel-ia ${relIaRodando ? "disabled" : ""}>${relIaRodando ? "A IA está escrevendo…" : "Pedir rascunho à IA agora"}</button>` : ""}</div>`;
+      const nVc = l.length - sem - nIa, voce = relVer === relEu();
+      const ban = l.length ? `<div class="rw-ban"><b>Este relatório usa o que ${voce ? "você escreveu" : "foi escrito"} na carteira.</b><span>A IA só escreve nas placas que ficaram sem texto, a partir do comentário do acionamento ou do comentário do dia no sistema.</span><div class="rw-ban-n"><span class="rw-chip voce">${nVc} ${voce ? "escrita" + (nVc === 1 ? "" : "s") + " por você" : "do analista"}</span><span class="rw-chip ia">${nIa} escrita${nIa === 1 ? "" : "s"} pela IA</span><span class="rw-chip sem">${sem} sem texto</span></div></div>` : "";
+      body.innerHTML = `<div class="rw-dupla"><div class="rw-prev">${ban}<div class="rw-pk">${sem ? `${sem} placa${sem === 1 ? "" : "s"} sem descrição${antes ? " · a IA escreve o rascunho às 18h50" : ""}` : "Exatamente o que será copiado"}${nIa ? ` · ${nIa} com rascunho da IA, revise antes de copiar` : ""}</div><pre class="rw-paper rel-pre" data-no-i18n>${esc(t || "Nada para copiar ainda.")}</pre>${podeIa ? `<button type="button" class="rv-b line rw-ia-btn" data-rel-ia ${relIaRodando ? "disabled" : ""}>${relIaRodando ? "A IA está escrevendo…" : "Pedir rascunho à IA agora"}</button>` : ""}</div>${relFonte18HTML(l)}</div>`;
       foot.innerHTML = `<span>${l.length} placa${l.length === 1 ? "" : "s"}</span>`;
       return;
     }
@@ -4490,8 +4570,8 @@ async function __iniciarAppComDados(__payload) {
     body.innerHTML = `<div class="rw-ed" data-rel-card="${i.placa}" data-rel-dono="${id}">
       <div class="rw-eh"><h1 class="rv-pl">${esc(i.placa)}</h1><span class="rw-or">${esc(origem)}</span>${i.ia ? `<span class="rw-ia" title="Texto escrito pela IA às 18h50. Ao editar, vira seu.">rascunho da IA</span>` : ""}${relVer === "todos" || ro ? `<span class="rw-dono" style="--ac:${REL_POR_ID[id].cor}">${esc(REL_POR_ID[id].curto)}</span>` : ""}</div>
       <div class="rw-pills">
-        <label class="rw-pill"><input data-rel-campo="empresa" value="${esc(i.empresa || "")}" placeholder="Sem empresa" size="${Math.max(10, (i.empresa || "").length + 1)}" ${ro ? "disabled" : ""} aria-label="Empresa"></label>
-        <label class="rw-pill st ${relStClasse(i.status)}"><select data-rel-campo="status" ${ro ? "disabled" : ""} aria-label="Status">${[ ...new Set([ i.status, ...REL_STATUS ]) ].map((s => `<option value="${esc(s)}" ${s === i.status ? "selected" : ""}>${esc(relStRotulo(s))}</option>`)).join("")}</select></label>
+        <label class="rw-pill ${i.empresaAuto ? "auto" : ""}"><input data-rel-campo="empresa" value="${esc(i.empresa || "")}" placeholder="Sem empresa" size="${Math.max(10, (i.empresa || "").length + 1)}" ${ro ? "disabled" : ""} aria-label="Empresa">${i.empresaAuto ? `<span class="rw-auto" title="Veio do acionamento criado hoje para esta placa. Pode trocar.">${ic("check")}do acionamento de hoje</span>` : ""}</label>
+        ${relDsfHTML(i, ro)}
         <label class="rw-pill"><input type="number" min="0" data-rel-campo="dias" value="${i.dias == null ? "" : esc(i.dias)}" ${ro ? "disabled" : ""} aria-label="Dias de inadimplência" style="width:${String(i.dias ?? "").length + 2}ch"> dias</label>
       </div>
       <textarea class="rw-paper rw-tx" data-rel-campo="texto" placeholder="O que foi feito e descoberto nesta placa hoje…" ${ro ? "disabled" : ""}>${esc(i.texto || "")}</textarea>
@@ -4501,6 +4581,35 @@ async function __iniciarAppComDados(__payload) {
     foot.innerHTML = `<span>${pos} de ${l.length}</span><span class="rel-salvo" data-rel-salvo></span>${ro ? "" : `<button type="button" class="rw-rm" data-rel-tirar="${i.placa}">${relTirar === i.placa ? "Confirmar: tirar do relatório" : "Tirar do relatório"}</button>`}<button type="button" class="rv-b soft" data-rel-prox>Próxima ${ic("chevRight")}</button>`;
     const tx = body.querySelector(".rw-tx"); if (tx) relAutoAltura(tx);
     relSalvoPinta();
+  }
+  const relCorta = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; };
+  function relFonte18HTML(l) {
+    if (!l.length) return "";
+    const voce = relVer === relEu();
+    const it = ({ id, i }) => {
+      const base = [];
+      if (i.acion && String(i.acion.comentario || "").trim()) base.push([ `Comentário do acionamento${i.acion.criado ? ` · ${i.acion.criado.slice(11, 16)}` : ""}`, i.acion.comentario ]);
+      if (i.sug && String(i.sug.texto || "").trim()) base.push([ `Comentário do dia no sistema${i.sug.hora ? ` · ${i.sug.hora}` : ""}`, i.sug.texto ]);
+      const tipo = !relPronta(i) ? "sem" : i.ia ? "ia" : "voce";
+      const chip = tipo === "ia" ? "IA" : tipo === "sem" ? "Sem texto" : voce ? "Seu texto" : "Texto do analista";
+      const corpo = tipo === "voce" ? "" : tipo === "ia" ? base.map((([ r, t ]) => `<div class="rw-fo-l">Baseado no ${esc(r.charAt(0).toLowerCase() + r.slice(1))}</div><q title="${esc(t)}">${esc(relCorta(t, 240))}</q>`)).join("") : `<div class="rw-fo-l">${base.length ? (REL.data === relHoje() && relAgoraHM() < 1850 ? "Tem comentário no sistema · a IA escreve às 18h50" : "Tem comentário no sistema · use Pedir rascunho à IA agora") : "Sem comentário no sistema · escreva na aba Escrever"}</div>`;
+      return `<div class="rw-fo ${tipo}" data-rel-sel="${id}|${i.placa}" role="button" tabindex="0"><div class="rw-fo-h">${relVer === "todos" ? `<span class="rv-av sm" style="--ac:${REL_POR_ID[id].cor}">${REL_POR_ID[id].ini}</span>` : ""}<b class="rv-pl">${esc(i.placa)}</b><span class="rw-chip ${tipo}">${chip}</span></div>${corpo}</div>`;
+    };
+    return `<aside class="rw-fonte"><h3>De onde veio cada texto</h3><div class="rw-fonte-s">Só você vê. Não vai no relatório copiado.</div>${l.map(it).join("")}</aside>`;
+  }
+  function relFonteGeralHTML(g) {
+    if (!g) return "";
+    const ind = g.indicadores || {}, pend = ind.pendentes || [], dm = s => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : "";
+    const bl = (t, chip, cls, tx, extra = "") => `<div class="rw-fo ${cls}"><div class="rw-fo-h"><b>${esc(t)}</b><span class="rw-chip ${cls}">${esc(chip)}</span></div><div class="rw-fo-l">${esc(tx)}</div>${extra}</div>`;
+    const pl = pend.map((p => `<div class="rw-fo-p"><b class="rv-pl">${esc(p.placa)}</b><span>${p.analista ? `marcada como Recuperada por ${esc(p.analista)}` : "acionamento finalizado como recuperada"}${p.desde ? ` em ${dm(p.desde)}` : ""}</span></div>`)).join("");
+    const iaTx = g.ia_falhou ? "A IA não respondeu nesta geração: as pendentes saíram sem o ↳." : "O ↳ de cada pendente foi escrito pela IA, a partir da situação da moto, do card no Monitor, do último acionamento e do texto do analista.";
+    return `<aside class="rw-fonte"><h3>De onde veio cada parte</h3><div class="rw-fonte-s">Só você vê. Não vai no relatório copiado.</div>
+      ${bl("Recuperadas computadas", "Esteira", "esteira", "Placas que saíram da carteira como recuperadas no dia, pela esteira de inadimplência.")}
+      ${bl("Recuperadas, mas pendentes", "Analistas", "voce", "Placas que um analista marcou como Recuperada (no relatório do dia ou no acionamento) e que a esteira ainda não contou.", pl)}
+      ${pend.length ? bl("O que falta (↳)", "IA", "ia", iaTx) : ""}
+      ${bl("Perdidas no dia", "Esteira", "esteira", "Placas que passaram de 120 dias de inadimplência no dia.")}
+      ${bl("Risco de perda", "Esteira", "esteira", "Placas da carteira entre 115 e 119 dias.")}
+      ${bl("Base de perda, semana e mês", "Esteira", "esteira", "Contagem da esteira contra as metas fixas: 12 por dia, 60 por semana e 240 por mês.")}</aside>`;
   }
   const relAutoAltura = tx => { tx.style.height = "auto"; tx.style.height = Math.max(220, tx.scrollHeight + 2) + "px"; };
   function relMover(passo, pendente = false) {
@@ -4529,6 +4638,16 @@ async function __iniciarAppComDados(__payload) {
     const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b);
   }
   async function relClique(t) {
+    const dsfM = document.querySelector(".rw-dsf-m:not([hidden])");
+    if (dsfM && !t.closest("[data-rel-dsf]")) { dsfM.hidden = true; const b = dsfM.parentElement.querySelector("[data-rel-dsf-abrir]"); if (b) b.setAttribute("aria-expanded", "false"); }
+    const dsfA = t.closest("[data-rel-dsf-abrir]");
+    if (dsfA) { const m = dsfA.parentElement.querySelector(".rw-dsf-m"); m.hidden = !m.hidden; dsfA.setAttribute("aria-expanded", String(!m.hidden)); return true; }
+    const dsfO = t.closest("[data-rel-dsf-op]");
+    if (dsfO) {
+      const card = dsfO.closest("[data-rel-card]"), eu = relEu(), v = dsfO.dataset.relDsfOp;
+      if (card && eu && card.dataset.relDono === eu) { const placa = card.dataset.relCard, atual = relItens(eu).find((i => i.placa === placa)) || {}; relEnfileira("salvar", eu, placa, { origem: atual.origem || "manual", status: v }, { pinta: false }); relTelaLista(); relTelaCorpo(); const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b); }
+      return true;
+    }
     if (t.closest("[data-rel-btn]")) { relAbrirPainel(); return true; }
     if (t.closest("[data-rel-fechar]")) { relAbrirPainel(false); return true; }
     const sou = t.closest("[data-rel-sou]");
@@ -4556,7 +4675,7 @@ async function __iniciarAppComDados(__payload) {
     const sel = t.closest("[data-rel-sel]");
     if (sel) { const [ id, placa ] = sel.dataset.relSel.split("|"); relSel = { id, placa }; relAba = "escrever"; relTirar = null; relTelaRender(); return true; }
     const aba = t.closest("[data-rel-aba]");
-    if (aba) { relAba = aba.dataset.relAba; relTelaBarra(); relTelaCorpo(); return true; }
+    if (aba) { relAba = aba.dataset.relAba; if (relAba === "r18" || relAba === "geral") relIaVisto(relAba); relTelaBarra(); relTelaCorpo(); return true; }
     const ver = t.closest("[data-rel-ver]");
     if (ver) { relVer = ver.dataset.relVer; const l = relTodosItens(); const a = l.find((x => !relPronta(x.i))) || l[0]; relSel = a ? { id: a.id, placa: a.i.placa } : null; relTelaRender(); return true; }
     if (t.closest("[data-rel-prox]")) { relMover(1, true); return true; }
@@ -4574,6 +4693,7 @@ async function __iniciarAppComDados(__payload) {
     if (cp) { const txt = relAba === "geral" ? (REL_GERAL.data === REL.data && REL_GERAL.geral ? REL_GERAL.geral.texto : "") : relAba === "r18" ? relTexto18Ver() : relTexto(relIdsVer()); if (txt && await copyText(txt)) { toast("Relatório copiado"); cp.innerHTML = `${ic("check")}Copiado`; setTimeout((() => { cp.innerHTML = `${ic("copy")}Copiar relatório`; }), 1800); } else if (!txt) toast("Nada para copiar ainda"); return true; }
     return false;
   }
+  setInterval((() => { const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b); if (document.querySelector(".rw-bar") && relPingSig !== `${relIaNovo("r18")}|${relIaNovo("geral")}`) relTelaBarra(); }), 6e4);
   function relTeclado(e) {
     if (!document.querySelector(".rw")) return;
     const emCampo = e.target.closest && e.target.closest("input, textarea, select");
