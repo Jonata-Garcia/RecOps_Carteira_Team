@@ -2498,7 +2498,7 @@ const D = Object.assign({}, I18N_D, {
   "para escrever": "por escribir", "Copie quando todas estiverem prontas": "Copia cuando todas estén listas",
   "Próxima": "Siguiente", "próxima": "siguiente", "trocar de placa ·": "cambiar de placa ·", "Salvo agora": "Guardado ahora",
   "Tirar do relatório": "Quitar del informe", "adicionada por você": "agregada por ti",
-  "Em andamento": "En curso", "Sem sucesso": "Sin éxito", "sem sucesso": "sin éxito", "Sem empresa": "Sin empresa",
+  "Em andamento": "En curso", "Sem sucesso": "Sin éxito", "Sem prévia de PR": "Sin previsión de PR", "sem sucesso": "sin éxito", "Sem empresa": "Sin empresa",
   "Escrever relatório": "Escribir informe", "Arraste uma placa da carteira para cá": "Arrastra una placa de la cartera hasta aquí",
   "Fica salvo neste navegador. Dá para trocar depois.": "Queda guardado en este navegador. Puedes cambiarlo después.",
   "Você · relatório do dia": "Tú · informe del día", "Trocar analista": "Cambiar analista",
@@ -4350,7 +4350,7 @@ async function __iniciarAppComDados(__payload) {
   ];
   const REL_POR_ID = Object.fromEntries(REL_ANALISTAS.map((a => [ a.id, a ])));
   const REL_EU_KEY = "recops_eu";
-  const REL_STATUS = [ "RECUPERADA", "Sem sucesso", "Mudou de situação", "Pago", "Em andamento", "Tratativa telefônica", "Cancelado", "Falso positivo" ];
+  const REL_STATUS = [ "RECUPERADA", "Sem sucesso", "Sem prévia de PR", "Mudou de situação", "Pago", "Em andamento", "Tratativa telefônica", "Cancelado", "Falso positivo" ];
   const relHoje = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ_SP }).format(new Date);
   const relEu = () => { const id = store.get(REL_EU_KEY, null); return REL_POR_ID[id] ? id : null; };
   let REL = { data: "", relatorios: {}, auto: {}, sugestoes: {}, erro_bq: null, carregado_em: 0, carregando: false, erro: null };
@@ -4406,14 +4406,14 @@ async function __iniciarAppComDados(__payload) {
     if (ids.length === 1) return (blocos[0] ? blocos[0][1] : []).map(relTextoItem).join("\n\n\n");
     return blocos.map((([ id, l ]) => `*${REL_POR_ID[id].nome}*\n\n${l.map(relTextoItem).join("\n\n\n")}`)).join("\n\n\n\n");
   }
-  const REL_EMOJI = { RECUPERADA: "✅", "Sem sucesso": "❌", "Mudou de situação": "🔄", "Em andamento": "⏳", "Tratativa telefônica": "📱", Pago: "💰", Cancelado: "🚫", "Falso positivo": "⚪" };
-  const REL_ORDEM18 = { RECUPERADA: 0, "Sem sucesso": 1, "Mudou de situação": 2, "Em andamento": 3 };
+  const REL_EMOJI = { RECUPERADA: "✅", "Sem sucesso": "❌", "Sem prévia de PR": "⛔", "Mudou de situação": "🔄", "Em andamento": "⏳", "Tratativa telefônica": "📱", Pago: "💰", Cancelado: "🚫", "Falso positivo": "⚪" };
+  const REL_ORDEM18 = { RECUPERADA: 0, "Sem sucesso": 1, "Sem prévia de PR": 2, "Mudou de situação": 3, "Em andamento": 4 };
   const relDiaSemana = iso => new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, weekday: "long" }).format(new Date(`${iso}T12:00:00-03:00`)).replace(/-feira$/, "");
   function relTexto18(id) {
-    const l = relItens(id).map(((i, k) => ({ i, k }))).sort(((a, b) => (REL_ORDEM18[a.i.status] ?? 4) - (REL_ORDEM18[b.i.status] ?? 4) || a.k - b.k)).map((x => x.i));
+    const l = relItens(id).map(((i, k) => ({ i, k }))).sort(((a, b) => (REL_ORDEM18[a.i.status] ?? 5) - (REL_ORDEM18[b.i.status] ?? 5) || a.k - b.k)).map((x => x.i));
     const n = st => l.filter((i => i.status === st)).length, d = REL.data;
     const linhas = l.map((i => { const t = String(i.texto || "").replace(/\s*\n+\s*/g, " ").trim(); return `${REL_EMOJI[i.status] || "•"} ${i.placa}${i.dias != null && i.dias !== "" ? ` – ${i.dias} dias` : ""} – ${relStRotulo(i.status) === "Telefone" ? "Tratativa telefônica" : relStRotulo(i.status)}${t ? `\n  ↳ ${t}` : ""}`; }));
-    return [ `RELATÓRIO RECOPS – ${REL_POR_ID[id].nome} – ${d.slice(8, 10)}/${d.slice(5, 7)} (${relDiaSemana(d)})`, "", `📞 Acionamentos: ${(REL.auto[id] || []).length}`, `✅ Recuperadas: ${n("RECUPERADA")}`, `❌ Sem sucesso: ${n("Sem sucesso")}`, ...n("Mudou de situação") ? [ `🔄 Mudou de situação: ${n("Mudou de situação")}` ] : [], ...linhas.length ? [ "", linhas.join("\n\n") ] : [] ].join("\n");
+    return [ `RELATÓRIO RECOPS – ${REL_POR_ID[id].nome} – ${d.slice(8, 10)}/${d.slice(5, 7)} (${relDiaSemana(d)})`, "", `📞 Acionamentos: ${(REL.auto[id] || []).length}`, `✅ Recuperadas: ${n("RECUPERADA")}`, `❌ Sem sucesso: ${n("Sem sucesso")}`, ...n("Sem prévia de PR") ? [ `⛔ Sem prévia de PR: ${n("Sem prévia de PR")}` ] : [], ...n("Mudou de situação") ? [ `🔄 Mudou de situação: ${n("Mudou de situação")}` ] : [], ...linhas.length ? [ "", linhas.join("\n\n") ] : [] ].join("\n");
   }
   const relTexto18Ver = () => relIdsVer().filter((id => relItens(id).length || (REL.auto[id] || []).length)).map(relTexto18).join("\n\n\n");
   const relDiaRotulo = iso => { const h = relHoje(), o = new Intl.DateTimeFormat("en-CA", { timeZone: TZ_SP }).format(new Date(Date.now() - 864e5)); const d = new Date(`${iso}T12:00:00-03:00`); const dd = new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, weekday: "short", day: "2-digit", month: "2-digit" }).format(d).replace(".", ""); return iso === h ? `Hoje · ${dd}` : iso === o ? `Ontem · ${dd}` : dd; };
@@ -4542,7 +4542,7 @@ async function __iniciarAppComDados(__payload) {
     if (typeof renderTable === "function") renderTable();
   }
   const relPronta = i => !!String(i.texto || "").trim();
-  const relStClasse = s => s === "RECUPERADA" || s === "Pago" ? "ok" : s === "Sem sucesso" || s === "Cancelado" ? "bad" : s === "Tratativa telefônica" ? "tel" : s === "Mudou de situação" ? "mud" : s === "Falso positivo" ? "neu" : "run";
+  const relStClasse = s => s === "RECUPERADA" || s === "Pago" ? "ok" : s === "Sem sucesso" || s === "Sem prévia de PR" || s === "Cancelado" ? "bad" : s === "Tratativa telefônica" ? "tel" : s === "Mudou de situação" ? "mud" : s === "Falso positivo" ? "neu" : "run";
   const relStRotulo = s => s === "RECUPERADA" ? "Recuperada" : s === "Tratativa telefônica" ? "Telefone" : s;
   const relHora = t => t ? new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, hour: "2-digit", minute: "2-digit" }).format(new Date(t)) : "";
   const relDiaLongo = iso => new Intl.DateTimeFormat("pt-BR", { timeZone: TZ_SP, weekday: "long", day: "2-digit", month: "2-digit" }).format(new Date(`${iso}T12:00:00-03:00`));
@@ -4556,7 +4556,7 @@ async function __iniciarAppComDados(__payload) {
     return aba === "r18" ? REL.data === h && relItens(eu).length > 0 : true;
   }
   function relIaVisto(aba) { if (!relIaNovo(aba)) return; const v = store.get(REL_VISTO_KEY, {}) || {}; v[aba] = relHoje(); store.set(REL_VISTO_KEY, v); const b = document.getElementById("perfilBtn"); if (b) relBtnPinta(b); }
-  const REL_DSF = [ [ "Resultado", [ "RECUPERADA", "Pago", "Sem sucesso", "Mudou de situação" ] ], [ "Ainda em curso", [ "Em andamento", "Tratativa telefônica" ] ], [ "Encerrado sem ação", [ "Cancelado", "Falso positivo" ] ] ];
+  const REL_DSF = [ [ "Resultado", [ "RECUPERADA", "Pago", "Sem sucesso", "Sem prévia de PR", "Mudou de situação" ] ], [ "Ainda em curso", [ "Em andamento", "Tratativa telefônica" ] ], [ "Encerrado sem ação", [ "Cancelado", "Falso positivo" ] ] ];
   function relDsfHTML(i, ro) {
     const cls = relStClasse(i.status), rot = s => relStRotulo(s) === "Telefone" ? "Tratativa telefônica" : relStRotulo(s);
     const grupos = REL_DSF.some((([ , l ]) => l.includes(i.status))) ? REL_DSF : [ ...REL_DSF, [ "Outro", [ i.status ] ] ];
